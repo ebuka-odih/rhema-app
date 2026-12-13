@@ -40,7 +40,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <View style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Security</Text>
                 <View style={{ width: 40 }} />
@@ -72,7 +72,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <TextInput
                                 style={styles.modalInput}
                                 placeholder="Current Password"
-                                placeholderTextColor="#666"
+                                placeholderTextColor="#8A8279"
                                 secureTextEntry
                                 value={passwords.current}
                                 onChangeText={(text) => setPasswords({ ...passwords, current: text })}
@@ -80,7 +80,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <TextInput
                                 style={styles.modalInput}
                                 placeholder="New Password"
-                                placeholderTextColor="#666"
+                                placeholderTextColor="#8A8279"
                                 secureTextEntry
                                 value={passwords.new}
                                 onChangeText={(text) => setPasswords({ ...passwords, new: text })}
@@ -88,7 +88,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <TextInput
                                 style={styles.modalInput}
                                 placeholder="Confirm New Password"
-                                placeholderTextColor="#666"
+                                placeholderTextColor="#8A8279"
                                 secureTextEntry
                                 value={passwords.confirm}
                                 onChangeText={(text) => setPasswords({ ...passwords, confirm: text })}
@@ -106,7 +106,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                     onPress={handleChangePassword}
                                     disabled={loading}
                                 >
-                                    {loading ? <ActivityIndicator color="#FFF" /> : <Text style={styles.saveButtonText}>Update</Text>}
+                                    {loading ? <ActivityIndicator color="#F4EFE8" /> : <Text style={styles.saveButtonText}>Update</Text>}
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -124,8 +124,8 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             </View>
                         </View>
                         <Switch
-                            trackColor={{ false: '#333333', true: '#E8503A' }}
-                            thumbColor="#FFFFFF"
+                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
+                            thumbColor="#F4EFE8"
                             value={biometricEnabled}
                             onValueChange={setBiometricEnabled}
                         />
@@ -176,14 +176,14 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 20,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     content: {
         padding: 24,
@@ -191,14 +191,14 @@ const styles = StyleSheet.create({
     sectionHeader: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#666666',
+        color: '#8A8279',
         textTransform: 'uppercase',
         letterSpacing: 1,
         marginBottom: 12,
         marginLeft: 4,
     },
     card: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
@@ -220,16 +220,16 @@ const styles = StyleSheet.create({
     itemText: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     itemSubtext: {
         fontSize: 12,
-        color: '#666666',
+        color: '#8A8279',
         marginTop: 2,
     },
     itemValue: {
         fontSize: 12,
-        color: '#444444',
+        color: '#3A3530',
     },
     divider: {
         height: 1,
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
         padding: 24,
     },
     modalContent: {
-        backgroundColor: '#111',
+        backgroundColor: '#161412',
         borderRadius: 24,
         padding: 24,
         borderWidth: 1,
@@ -272,15 +272,15 @@ const styles = StyleSheet.create({
     modalTitle: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#FFF',
+        color: '#F4EFE8',
         marginBottom: 20,
         textAlign: 'center',
     },
     modalInput: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 12,
         padding: 16,
-        color: '#FFF',
+        color: '#F4EFE8',
         marginBottom: 12,
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.05)',
@@ -298,17 +298,17 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     cancelButton: {
-        backgroundColor: '#222',
+        backgroundColor: '#1F1C19',
     },
     saveButton: {
         backgroundColor: '#E8503A',
     },
     cancelButtonText: {
-        color: '#999',
+        color: '#A39B91',
         fontWeight: '600',
     },
     saveButtonText: {
-        color: '#FFF',
+        color: '#F4EFE8',
         fontWeight: 'bold',
     },
 });

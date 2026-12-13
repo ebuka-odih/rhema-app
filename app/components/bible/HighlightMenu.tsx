@@ -93,14 +93,14 @@ export const HighlightMenu: React.FC<HighlightMenuProps> = ({
                         style={({ pressed }) => [styles.iconBtn, pressed && styles.pressedIcon]}
                         onPress={() => handleAction(onRemove, Haptics.ImpactFeedbackStyle.Medium)}
                     >
-                        <IconTrash size={20} color="#999999" />
+                        <IconTrash size={20} color="#A39B91" />
                     </Pressable>
                     <View style={styles.divider} />
                     <Pressable
                         style={({ pressed }) => [styles.iconBtn, pressed && styles.pressedIcon]}
                         onPress={() => handleAction(onClose, Haptics.ImpactFeedbackStyle.Light)}
                     >
-                        <IconClose size={20} color="#FFFFFF" />
+                        <IconClose size={20} color="#F4EFE8" />
                     </Pressable>
                 </View>
 
@@ -109,7 +109,7 @@ export const HighlightMenu: React.FC<HighlightMenuProps> = ({
                         style={({ pressed }) => [styles.actionButton, pressed && styles.pressedAction]}
                         onPress={() => handleAction(onShare, Haptics.ImpactFeedbackStyle.Medium)}
                     >
-                        <IconShare size={20} color="#FFFFFF" />
+                        <IconShare size={20} color="#F4EFE8" />
                     </Pressable>
                     <Pressable
                         style={({ pressed }) => [
@@ -119,13 +119,13 @@ export const HighlightMenu: React.FC<HighlightMenuProps> = ({
                         ]}
                         onPress={() => handleAction(onBookmark, Haptics.ImpactFeedbackStyle.Medium)}
                     >
-                        <IconStar size={20} color={isBookmarked ? '#FDE047' : '#FFFFFF'} />
+                        <IconStar size={20} color={isBookmarked ? '#FDE047' : '#F4EFE8'} />
                     </Pressable>
                     <Pressable
                         style={({ pressed }) => [styles.actionButton, pressed && styles.pressedAction]}
                         onPress={() => handleAction(onComment, Haptics.ImpactFeedbackStyle.Medium)}
                     >
-                        <IconComment size={20} color="#FFFFFF" />
+                        <IconComment size={20} color="#F4EFE8" />
                     </Pressable>
                 </View>
             </View>
@@ -142,7 +142,7 @@ const styles = StyleSheet.create({
         zIndex: 1000,
     },
     menu: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 20,
         padding: 16,
         shadowColor: '#000',
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
         borderColor: 'rgba(255, 255, 255, 0.05)',
     },
     pressedAction: {
-        backgroundColor: '#333333',
+        backgroundColor: '#2A2622',
         transform: [{ scale: 0.95 }],
     },
     activeActionButton: {

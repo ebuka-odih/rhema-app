@@ -65,7 +65,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
         >
             <View style={styles.header}>
                 <TouchableOpacity onPress={onCancel} style={styles.backButton}>
-                    <IconChevronLeft size={24} color="#FFFFFF" />
+                    <IconChevronLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <View style={styles.headerTitleContainer}>
                     <Text style={styles.headerSubtitle}>{activeCategory}</Text>
@@ -78,7 +78,7 @@ export const JournalEditor: React.FC<JournalEditorProps> = ({
                         </TouchableOpacity>
                     )}
                     <TouchableOpacity onPress={() => onSave(activeCategory)} style={styles.saveAction}>
-                        <IconCheck size={20} color="#FFFFFF" />
+                        <IconCheck size={20} color="#F4EFE8" />
                     </TouchableOpacity>
                 </View>
             </View>

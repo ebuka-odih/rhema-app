@@ -81,7 +81,7 @@ const SwipeablePrayerItem: React.FC<{
                     resetSwipe();
                 }}
             >
-                <IconTrash size={20} color="#FFFFFF" />
+                <IconTrash size={20} color="#F4EFE8" />
             </TouchableOpacity>
 
             <Animated.View
@@ -96,7 +96,7 @@ const SwipeablePrayerItem: React.FC<{
                     onPress={() => onToggleStatus(prayer.id, prayer.status)}
                 >
                     {prayer.status === 'done' ? (
-                        <IconCheck size={12} color="#FFFFFF" />
+                        <IconCheck size={12} color="#F4EFE8" />
                     ) : (
                         <View style={styles.todoDot} />
                     )}
@@ -106,7 +106,7 @@ const SwipeablePrayerItem: React.FC<{
                         {prayer.request}
                     </Text>
                     <View style={styles.todoMeta}>
-                        <IconClock size={10} color="#999999" />
+                        <IconClock size={10} color="#A39B91" />
                         <Text style={styles.todoTime}>{prayer.time}</Text>
                         {prayer.reminder_enabled && (
                             <View style={styles.reminderDot} />
@@ -114,7 +114,7 @@ const SwipeablePrayerItem: React.FC<{
                     </View>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.todoActionButton} onPress={onPress}>
-                    <IconChevronRight size={18} color="#444444" />
+                    <IconChevronRight size={18} color="#3A3530" />
                 </TouchableOpacity>
             </Animated.View>
         </View>
@@ -180,7 +180,7 @@ const styles = StyleSheet.create({
     activePrayerTodo: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
         borderRadius: 24,
         padding: 18,
         borderWidth: 1,
@@ -211,13 +211,13 @@ const styles = StyleSheet.create({
     todoText: {
         fontSize: 15,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 4,
         lineHeight: 20,
     },
     todoTextDone: {
         textDecorationLine: 'line-through',
-        color: '#444444',
+        color: '#3A3530',
     },
     todoMeta: {
         flexDirection: 'row',
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
     },
     todoTime: {
         fontSize: 11,
-        color: '#555555',
+        color: '#3A3530',
         fontWeight: '600',
     },
     todoActionButton: {

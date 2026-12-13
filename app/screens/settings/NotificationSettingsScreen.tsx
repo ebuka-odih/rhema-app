@@ -23,9 +23,9 @@ const NotificationToggle: React.FC<NotificationToggleProps> = ({ icon, title, de
             </View>
         </View>
         <Switch
-            trackColor={{ false: '#333333', true: '#E8503A' }}
-            thumbColor={isEnabled ? '#FFFFFF' : '#999999'}
-            ios_backgroundColor="#333333"
+            trackColor={{ false: '#2A2622', true: '#E8503A' }}
+            thumbColor={isEnabled ? '#F4EFE8' : '#A39B91'}
+            ios_backgroundColor="#2A2622"
             onValueChange={onToggle}
             value={isEnabled}
         />
@@ -90,7 +90,7 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
         <View style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Notifications</Text>
                 <View style={{ width: 40 }} />
@@ -149,7 +149,7 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
                     disabled={loading}
                 >
                     {loading ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color="#F4EFE8" />
                     ) : (
                         <Text style={styles.saveButtonText}>Save Preferences</Text>
                     )}
@@ -178,14 +178,14 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 20,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     content: {
         padding: 20,
@@ -193,14 +193,14 @@ const styles = StyleSheet.create({
     sectionHeader: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#666666',
+        color: '#8A8279',
         textTransform: 'uppercase',
         letterSpacing: 1,
         marginBottom: 12,
         marginLeft: 4,
     },
     card: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
@@ -234,11 +234,11 @@ const styles = StyleSheet.create({
     toggleTitle: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     toggleDescription: {
         fontSize: 12,
-        color: '#666666',
+        color: '#8A8279',
     },
     divider: {
         height: 1,
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
         marginTop: 12,
     },
     saveButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         fontWeight: 'bold',
     },

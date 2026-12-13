@@ -1,18 +1,22 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
-import { Sermon } from '../../types/sermon';
-import { IconArrowLeft, IconTrash } from '../Icons';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert, Share } from 'react-native';
+import { Sermon, SermonTab } from '../../types/sermon';
+import { IconArrowLeft, IconTrash, IconShare, IconBible, IconChevronRight } from '../Icons';
 import { TabNavigator } from './TabNavigator';
 import { BibleReferenceHandler } from '../bible/BibleReferenceHandler';
 import { BibleVerseModal } from '../bible/BibleVerseModal';
+import {
+    extractKeyPoints, extractOverview, extractReferences, parseReference, sermonDateParts,
+} from '../../services/sermonService';
+import { colors, fonts, radius, eyebrow } from '../../theme/tokens';
 
 interface SermonDetailProps {
     sermon: Sermon;
-    activeTab: 'SUMMARY' | 'TRANSCRIPTION';
+    activeTab: SermonTab;
     onBack: () => void;
     onDelete: () => void;
-    onTabChange: (tab: 'SUMMARY' | 'TRANSCRIPTION') => void;
-    onNavigateToBible?: (book: string, chapter: number) => void;
+    onTabChange: (tab: SermonTab) => void;
+    onNavigateToBible?: (book: string, chapter: number, verse?: number) => void;
     onReprocess?: (id: string) => Promise<void>;
 }
 
@@ -23,21 +27,22 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
     onDelete,
     onTabChange,
     onNavigateToBible,
-    onReprocess
+    onReprocess,
 }) => {
     const [selectedVerse, setSelectedVerse] = React.useState<string | null>(null);
     const [isProcessingInternal, setIsProcessingInternal] = React.useState(false);
 
-    const handleReferencePress = (reference: string) => {
-        setSelectedVerse(reference);
-    };
+    const overview = extractOverview(sermon.summary);
+    const points = extractKeyPoints(sermon.summary, 5);
+    const refs = extractReferences(sermon);
+    const date = sermonDateParts(sermon).long;
+    const working = sermon.status === 'processing' || sermon.status === 'pending';
 
     const handleReadFull = () => {
         if (!selectedVerse || !onNavigateToBible) return;
-        const parts = selectedVerse.match(/^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$/);
-        if (parts) {
-            const [_, book, chapter] = parts;
-            onNavigateToBible(book, parseInt(chapter));
+        const ref = parseReference(selectedVerse);
+        if (ref) {
+            onNavigateToBible(ref.book, ref.chapter, ref.verse);
             setSelectedVerse(null);
         }
     };
@@ -47,7 +52,7 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
         setIsProcessingInternal(true);
         try {
             await onReprocess(sermon.id);
-            Alert.alert('Analysis Started', 'We are reprocessing your sermon. The results will appear shortly.');
+            Alert.alert('Analysis started', 'We are reprocessing your sermon. The results will appear shortly.');
         } catch (err) {
             Alert.alert('Error', 'Failed to start reprocessing. Please try again later.');
         } finally {
@@ -55,71 +60,113 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
         }
     };
 
+    const handleShare = async () => {
+        const parts = [sermon.title, date, '', sermon.summary || ''];
+        if (refs.length) parts.push('', `Scriptures: ${refs.join(', ')}`);
+        try {
+            await Share.share({ title: sermon.title, message: parts.join('\n') });
+        } catch {
+            // user dismissed or sharing unavailable
+        }
+    };
+
     return (
         <View style={styles.viewContainer}>
-            <View style={styles.detailHeader}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={20} color="#FFFFFF" />
+            <View style={styles.header}>
+                <TouchableOpacity onPress={onBack} style={styles.iconBtn} accessibilityLabel="Back to sermons">
+                    <IconArrowLeft size={18} color={colors.text} />
                 </TouchableOpacity>
-                <Text style={styles.detailTitle} numberOfLines={1}>{sermon.title}</Text>
-                <View style={styles.detailActions}>
-                    <TouchableOpacity onPress={onDelete} style={styles.detailAction}>
-                        <IconTrash size={20} color="#E8503A" />
+                <View style={styles.headerActions}>
+                    <TouchableOpacity onPress={handleShare} style={styles.iconBtn} accessibilityLabel="Share sermon notes">
+                        <IconShare size={18} color={colors.text} />
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={onDelete} style={styles.iconBtn} accessibilityLabel="Delete sermon">
+                        <IconTrash size={18} color={colors.accent} />
                     </TouchableOpacity>
                 </View>
             </View>
 
-            <ScrollView style={styles.detailContent} contentContainerStyle={styles.detailContentPadding} showsVerticalScrollIndicator={false}>
-                <View style={styles.playerCard}>
-                    <View style={styles.playerInfo}>
-                        <Text style={styles.playerDate}>{sermon.date}</Text>
-                        <Text style={styles.playerDuration}>{sermon.duration}</Text>
-                    </View>
-                </View>
+            <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+                <Text style={styles.meta}>{date} · {sermon.duration}</Text>
+                <Text style={styles.title} accessibilityRole="header">{sermon.title}</Text>
 
-                {sermon.status === 'processing' && (
-                    <View style={styles.processingBar}>
-                        <Text style={styles.processingText}>AI is currently analyzing this sermon...</Text>
+                {working && (
+                    <View style={styles.notice}>
+                        <View style={styles.spinner} />
+                        <Text style={styles.noticeText}>Transcribing this sermon. You can leave this screen — it will be ready shortly.</Text>
                     </View>
                 )}
 
                 {sermon.status === 'failed' && (
-                    <View style={styles.failedCard}>
+                    <View style={styles.failed}>
                         <Text style={styles.failedText}>Transcription failed for this recording.</Text>
                         <TouchableOpacity
-                            style={styles.retryButton}
+                            style={styles.retry}
                             onPress={handleRetryAnalysis}
                             disabled={isProcessingInternal}
+                            accessibilityRole="button"
                         >
-                            <Text style={styles.retryButtonText}>
-                                {isProcessingInternal ? 'Starting...' : 'Try Analysis Again'}
-                            </Text>
+                            <Text style={styles.retryText}>{isProcessingInternal ? 'Starting…' : 'Try again'}</Text>
                         </TouchableOpacity>
                     </View>
                 )}
 
-                <View style={styles.progressBar}>
-                    <View style={styles.progressFill} />
+                <View style={{ marginTop: 20 }}>
+                    <TabNavigator activeTab={activeTab} onTabChange={onTabChange} />
                 </View>
 
-                <TabNavigator activeTab={activeTab} onTabChange={onTabChange} />
+                {activeTab === 'SUMMARY' && (
+                    <View>
+                        {!!overview && <Text style={styles.overview}>{overview}</Text>}
 
-                {activeTab === 'SUMMARY' ? (
-                    <View style={styles.summaryCard}>
-                        <Text style={styles.cardLabel}>SUMMARY & KEY TAKEAWAYS</Text>
+                        {points.length > 0 && (
+                            <>
+                                <Text style={[eyebrow, styles.section]}>KEY POINTS</Text>
+                                <View style={{ gap: 8 }}>
+                                    {points.map((p, i) => (
+                                        <View key={i} style={styles.point}>
+                                            <Text style={styles.pointNum}>{i + 1}</Text>
+                                            <Text style={styles.pointText}>{p}</Text>
+                                        </View>
+                                    ))}
+                                </View>
+                            </>
+                        )}
+
+                        <Text style={[eyebrow, styles.section]}>FULL SUMMARY</Text>
+                        <View style={styles.card}>
+                            <BibleReferenceHandler
+                                text={sermon.summary || 'No summary available yet.'}
+                                onReferencePress={setSelectedVerse}
+                            />
+                        </View>
+                    </View>
+                )}
+
+                {activeTab === 'TRANSCRIPTION' && (
+                    <View style={styles.card}>
                         <BibleReferenceHandler
-                            text={sermon.summary || 'No summary available.'}
-                            onReferencePress={handleReferencePress}
+                            text={sermon.transcription || 'No transcript available yet.'}
+                            onReferencePress={setSelectedVerse}
                         />
                     </View>
-                ) : (
-                    <View style={styles.transcriptionCard}>
-                        <Text style={styles.cardLabel}>SERMON TRANSCRIPT</Text>
-                        <BibleReferenceHandler
-                            text={sermon.transcription || 'No transcription available.'}
-                            onReferencePress={handleReferencePress}
-                        />
-                    </View>
+                )}
+
+                {activeTab === 'SCRIPTURES' && (
+                    refs.length === 0 ? (
+                        <Text style={styles.overview}>No scripture references were found in this sermon.</Text>
+                    ) : (
+                        <View style={{ gap: 8 }}>
+                            <Text style={[eyebrow, { marginBottom: 4 }]}>{refs.length} SCRIPTURES PREACHED</Text>
+                            {refs.map((r) => (
+                                <TouchableOpacity key={r} style={styles.ref} onPress={() => setSelectedVerse(r)} accessibilityRole="button">
+                                    <IconBible size={18} color={colors.scripture} />
+                                    <Text style={styles.refText}>{r}</Text>
+                                    <IconChevronRight size={16} color={colors.faint} />
+                                </TouchableOpacity>
+                            ))}
+                        </View>
+                    )
                 )}
             </ScrollView>
 
@@ -134,153 +181,42 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
 };
 
 const styles = StyleSheet.create({
-    viewContainer: {
-        flex: 1,
-        paddingHorizontal: 24,
-        paddingTop: 32,
-        paddingBottom: 0,
+    viewContainer: { flex: 1, paddingHorizontal: 20, paddingTop: 16, backgroundColor: colors.bg },
+    flex: { flex: 1 },
+    scroll: { paddingBottom: 120 },
+    header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
+    headerActions: { flexDirection: 'row', gap: 8 },
+    iconBtn: {
+        width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface,
+        alignItems: 'center', justifyContent: 'center',
     },
-    detailHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 24,
-        gap: 12,
+    meta: { fontSize: 13, color: colors.muted, fontFamily: fonts.sans },
+    title: { marginTop: 6, fontFamily: fonts.serif, fontSize: 40, lineHeight: 42, color: colors.text },
+    notice: {
+        marginTop: 18, flexDirection: 'row', alignItems: 'center', gap: 12,
+        backgroundColor: colors.scriptureBg, borderRadius: radius.lg, padding: 14,
     },
-    backButton: {
-        width: 40,
-        height: 40,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginLeft: -8,
+    spinner: {
+        width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.scriptureTrack,
+        borderTopColor: colors.scripture, borderRightColor: colors.scripture,
     },
-    detailTitle: {
-        flex: 1,
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
+    noticeText: { flex: 1, fontSize: 13, lineHeight: 19, color: colors.scriptureSoft, fontFamily: fonts.sans },
+    failed: {
+        marginTop: 18, borderRadius: radius.lg, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.accent,
+        padding: 18, alignItems: 'center', gap: 12,
     },
-    detailActions: {
-        flexDirection: 'row',
-        gap: 8,
+    failedText: { fontSize: 14, color: colors.textSoft, textAlign: 'center', fontFamily: fonts.sans },
+    retry: { height: 44, paddingHorizontal: 20, borderRadius: 22, backgroundColor: colors.accent, justifyContent: 'center' },
+    retryText: { color: colors.onAccent, fontSize: 14, fontWeight: '600', fontFamily: fonts.sans },
+    overview: { fontSize: 15, lineHeight: 24, color: colors.textSoft, fontFamily: fonts.sans },
+    section: { marginTop: 24, marginBottom: 10 },
+    point: { backgroundColor: colors.surface, borderRadius: 18, padding: 16, flexDirection: 'row', gap: 12 },
+    pointNum: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 24, color: colors.accent },
+    pointText: { flex: 1, fontSize: 15, lineHeight: 21, fontWeight: '500', color: colors.text, fontFamily: fonts.sans },
+    card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: 18 },
+    ref: {
+        flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18,
+        borderWidth: 1, borderColor: colors.line, paddingHorizontal: 16, minHeight: 56,
     },
-    detailAction: {
-        width: 40,
-        height: 40,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    detailContent: {
-        flex: 1,
-    },
-    detailContentPadding: {
-        paddingBottom: 120,
-    },
-    playerCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
-        marginBottom: 16,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-    },
-    playerInfo: {
-        gap: 8,
-    },
-    playerDate: {
-        fontSize: 14,
-        color: '#999999',
-    },
-    playerDuration: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
-    },
-    progressBar: {
-        height: 4,
-        backgroundColor: '#222222',
-        borderRadius: 2,
-        marginBottom: 32,
-    },
-    progressFill: {
-        width: '30%',
-        height: '100%',
-        backgroundColor: '#E8503A',
-        borderRadius: 2,
-    },
-    summaryCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
-        marginBottom: 16,
-    },
-    transcriptionCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
-    },
-    cardLabel: {
-        fontSize: 12,
-        fontWeight: 'bold',
-        color: '#E8503A',
-        letterSpacing: 1,
-        marginBottom: 16,
-    },
-    summaryText: {
-        fontSize: 16,
-        lineHeight: 24,
-        color: '#CCCCCC',
-    },
-    transcriptionText: {
-        fontSize: 16,
-        lineHeight: 24,
-        color: '#CCCCCC',
-    },
-    processingBar: {
-        backgroundColor: 'rgba(232, 80, 58, 0.1)',
-        padding: 16,
-        borderRadius: 12,
-        marginBottom: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(232, 80, 58, 0.2)',
-    },
-    processingText: {
-        color: '#E8503A',
-        fontSize: 14,
-        fontWeight: 'bold',
-        textAlign: 'center',
-    },
-    failedCard: {
-        backgroundColor: 'rgba(232, 80, 58, 0.05)',
-        padding: 24,
-        borderRadius: 16,
-        marginBottom: 24,
-        alignItems: 'center',
-        borderWidth: 1,
-        borderStyle: 'dashed',
-        borderColor: 'rgba(232, 80, 58, 0.3)',
-    },
-    failedText: {
-        color: '#999999',
-        fontSize: 14,
-        marginBottom: 16,
-        textAlign: 'center',
-    },
-    retryButton: {
-        backgroundColor: '#E8503A',
-        paddingHorizontal: 20,
-        paddingVertical: 12,
-        borderRadius: 8,
-    },
-    retryButtonText: {
-        color: '#FFFFFF',
-        fontSize: 14,
-        fontWeight: 'bold',
-    },
+    refText: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.scripture, fontFamily: fonts.sans },
 });

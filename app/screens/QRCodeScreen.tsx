@@ -84,7 +84,7 @@ const QRCodeScreen: React.FC<QRCodeScreenProps> = ({ onBack }) => {
             {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Share Rhema Daily</Text>
                 <View style={{ width: 40 }} />
@@ -138,7 +138,7 @@ const QRCodeScreen: React.FC<QRCodeScreenProps> = ({ onBack }) => {
                         style={[styles.actionButton, styles.secondaryAction]}
                         onPress={handleCopyLink}
                     >
-                        <IconCopy size={20} color="#FFF" />
+                        <IconCopy size={20} color="#F4EFE8" />
                         <Text style={styles.secondaryActionText}>Copy Link</Text>
                     </TouchableOpacity>
                 </View>
@@ -158,7 +158,7 @@ const QRCodeScreen: React.FC<QRCodeScreenProps> = ({ onBack }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
         position: 'relative',
     },
     header: {
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
         borderRadius: 20,
     },
     headerTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 18,
         fontWeight: 'bold',
     },
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
         padding: 20,
     },
     description: {
-        color: '#999999',
+        color: '#A39B91',
         fontSize: 16,
         marginBottom: 30,
         textAlign: 'center',
@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
         padding: 10,
     },
     card: {
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#F4EFE8',
         borderRadius: 24,
         padding: 24,
         alignItems: 'center',
@@ -232,13 +232,13 @@ const styles = StyleSheet.create({
     },
     appTagline: {
         fontSize: 12,
-        color: '#666666',
+        color: '#8A8279',
         marginBottom: 12,
         textAlign: 'center',
     },
     urlText: {
         fontSize: 10,
-        color: '#999999',
+        color: '#A39B91',
         textAlign: 'center',
     },
     actions: {
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 8,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#F4EFE8',
         paddingVertical: 16,
         borderRadius: 30,
     },
@@ -265,12 +265,12 @@ const styles = StyleSheet.create({
         fontSize: 16,
     },
     secondaryAction: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderWidth: 1,
         borderColor: 'rgba(255,255,255,0.2)',
     },
     secondaryActionText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontWeight: 'bold',
         fontSize: 16,
     },
@@ -278,7 +278,7 @@ const styles = StyleSheet.create({
         padding: 16,
     },
     downloadLinkText: {
-        color: '#666666',
+        color: '#8A8279',
         fontSize: 14,
         textDecorationLine: 'underline',
     },

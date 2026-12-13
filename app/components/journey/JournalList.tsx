@@ -19,7 +19,7 @@ export const JournalList: React.FC<JournalListProps> = ({
     <View style={styles.fullView}>
         <View style={styles.viewHeader}>
             <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                <IconArrowLeft size={20} color="#FFFFFF" />
+                <IconArrowLeft size={20} color="#F4EFE8" />
             </TouchableOpacity>
             <Text style={styles.viewTitle}>Reflections</Text>
         </View>
@@ -51,7 +51,7 @@ export const JournalList: React.FC<JournalListProps> = ({
             style={styles.fab}
             onPress={onNewReflection}
         >
-            <IconPlus size={24} color="#FFFFFF" />
+            <IconPlus size={24} color="#F4EFE8" />
         </TouchableOpacity>
     </View>
 );
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
         width: 44,
         height: 44,
         borderRadius: 22,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 16,
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     viewTitle: {
         fontSize: 28,
         fontWeight: '900',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: -0.5,
     },
     scrollView: {
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     entryTitle: {
         fontSize: 17,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 4,
     },
     entryMeta: {
@@ -110,13 +110,13 @@ const styles = StyleSheet.create({
     },
     entryDate: {
         fontSize: 14,
-        color: '#666666',
+        color: '#8A8279',
         marginRight: 10,
     },
     entryPreview: {
         flex: 1,
         fontSize: 14,
-        color: '#444444',
+        color: '#3A3530',
     },
     fab: {
         position: 'absolute',

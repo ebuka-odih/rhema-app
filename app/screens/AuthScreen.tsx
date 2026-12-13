@@ -389,7 +389,7 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color="#F4EFE8" />
             ) : (
               <Text style={styles.submitButtonText}>
                 {mode === 'login' && 'Sign In'}
@@ -425,7 +425,7 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D0D0D',
+    backgroundColor: '#0B0A09',
   },
   scrollView: {
     flex: 1,
@@ -441,12 +441,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#F4EFE8',
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#999999',
+    color: '#A39B91',
     lineHeight: 24,
   },
   form: {
@@ -474,7 +474,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   submitButtonText: {
-    color: '#FFFFFF',
+    color: '#F4EFE8',
     fontSize: 18,
     fontWeight: 'bold',
   },
@@ -485,7 +485,7 @@ const styles = StyleSheet.create({
   },
   toggleText: {
     fontSize: 14,
-    color: '#999999',
+    color: '#A39B91',
   },
   toggleLink: {
     fontSize: 14,

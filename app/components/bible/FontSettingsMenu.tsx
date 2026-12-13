@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: 64,
         right: 20,
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         padding: 20,
         borderRadius: 16,
         borderWidth: 1,
@@ -57,13 +57,13 @@ const styles = StyleSheet.create({
     menuLabel: {
         fontSize: 10,
         fontWeight: 'bold',
-        color: '#999999',
+        color: '#A39B91',
         letterSpacing: 1,
         marginBottom: 16,
     },
     fontSizeControls: {
         flexDirection: 'row',
-        backgroundColor: '#222222',
+        backgroundColor: '#1F1C19',
         borderRadius: 10,
         alignItems: 'center',
     },
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     },
     fontSizeBtnText: {
         fontSize: 18,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontWeight: 'bold',
     },
     fontSizeDivider: {

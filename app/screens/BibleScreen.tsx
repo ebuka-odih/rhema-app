@@ -3,7 +3,8 @@ import { View, StyleSheet, TouchableOpacity, Platform, Share, Alert, Text } from
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { bibleService, BibleVersion, BibleChapter, BibleBook } from '../services/bibleService';
-import { IconNote } from '../components/Icons';
+import { IconNote, IconArrowLeft } from '../components/Icons';
+import { colors, fonts } from '../theme/tokens';
 import { offlineBibleService, SetupStep, OfflineDownloadState } from '../services/offlineBibleService';
 
 // Extracted Components
@@ -20,14 +21,22 @@ import { OfflineSetupProgress } from '../components/bible/OfflineSetupProgress';
 import { useSubscription } from '../context/SubscriptionContext';
 import { BibleHighlight, BibleBookmark } from '../types';
 
+/** Where the reader was opened from, so it can link back to that moment. */
+export interface BibleOrigin {
+  sermonId: string;
+  sermonTitle: string;
+}
+
 interface BibleScreenProps {
   initialBook?: string;
   initialChapter?: number;
   initialVerse?: number;
   onNavigateNote?: (content?: string) => void;
+  origin?: BibleOrigin;
+  onBackToOrigin?: () => void;
 }
 
-const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, initialVerse, onNavigateNote }) => {
+const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, initialVerse, onNavigateNote, origin, onBackToOrigin }) => {
   const isMountedRef = useRef(true);
   const { isPro } = useSubscription();
 
@@ -577,6 +586,25 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
         offlineBusy={offlineBusy}
       />
 
+      {origin && onBackToOrigin && (
+        <TouchableOpacity
+          style={styles.originBanner}
+          onPress={onBackToOrigin}
+          activeOpacity={0.85}
+          accessibilityRole="button"
+          accessibilityLabel={`Back to sermon ${origin.sermonTitle}`}
+        >
+          <View style={styles.originIcon}>
+            <IconArrowLeft size={16} color={colors.onAccent} />
+          </View>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={styles.originEyebrow}>Preached in</Text>
+            <Text style={styles.originTitle} numberOfLines={1}>{origin.sermonTitle}</Text>
+          </View>
+          <Text style={styles.originAction}>Back to sermon</Text>
+        </TouchableOpacity>
+      )}
+
       <BibleSearchModal
         visible={showSearchModal}
         currentVersion={version.name}
@@ -645,7 +673,7 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
       {/* Note Floating Action Button - Moved to Top Right */}
       {selectedVerses.length === 0 && onNavigateNote && (
         <TouchableOpacity
-          style={styles.noteFab}
+          style={[styles.noteFab, origin && styles.noteFabBelowBanner]}
           onPress={() => {
             if (Platform.OS !== 'web') {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
@@ -654,7 +682,7 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
           }}
           activeOpacity={0.8}
         >
-          <IconNote size={24} color="#FFFFFF" />
+          <IconNote size={24} color="#F4EFE8" />
         </TouchableOpacity>
       )}
       <BibleShareModal
@@ -701,8 +729,30 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D0D0D',
+    backgroundColor: colors.bg,
   },
+  originBanner: {
+    marginHorizontal: 20,
+    marginTop: 8,
+    borderRadius: 18,
+    backgroundColor: colors.surface,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  originIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: colors.accent,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  originEyebrow: { fontSize: 12, color: colors.muted, fontFamily: fonts.sans },
+  originTitle: { fontSize: 14, fontWeight: '500', color: colors.text, fontFamily: fonts.sans },
+  originAction: { fontSize: 13, fontWeight: '600', color: colors.accent, fontFamily: fonts.sans },
   noteFab: {
     position: 'absolute',
     top: 100,
@@ -722,12 +772,16 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.1)',
     zIndex: 10,
   },
+  // Keeps the note button clear of the "Preached in" banner.
+  noteFabBelowBanner: {
+    top: 150,
+  },
   offlineBanner: {
     position: 'absolute',
     left: 16,
     right: 16,
     bottom: 110,
-    backgroundColor: '#111111',
+    backgroundColor: '#161412',
     borderRadius: 16,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -742,12 +796,12 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   offlineBannerTitle: {
-    color: '#FFFFFF',
+    color: '#F4EFE8',
     fontSize: 13,
     fontWeight: '700',
   },
   offlineBannerSubtitle: {
-    color: '#999999',
+    color: '#A39B91',
     fontSize: 12,
     marginTop: 2,
   },
@@ -758,7 +812,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   offlineBannerButtonText: {
-    color: '#FFFFFF',
+    color: '#F4EFE8',
     fontSize: 12,
     fontWeight: '700',
   },

@@ -7,7 +7,7 @@ const TermsOfServiceScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <View style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Terms of Service</Text>
                 <View style={{ width: 40 }} />
@@ -84,34 +84,34 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 20,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     content: {
         padding: 24,
     },
     lastUpdated: {
         fontSize: 13,
-        color: '#666666',
+        color: '#8A8279',
         marginBottom: 24,
     },
     sectionTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginTop: 24,
         marginBottom: 12,
     },
     text: {
         fontSize: 15,
         lineHeight: 24,
-        color: '#999999',
+        color: '#A39B91',
         marginBottom: 16,
     },
     footer: {
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     },
     footerText: {
         fontSize: 12,
-        color: '#333333',
+        color: '#2A2622',
         fontWeight: '600',
         letterSpacing: 1,
     },

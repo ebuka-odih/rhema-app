@@ -285,7 +285,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                 <Text style={styles.infoTitle}>About this Group</Text>
                 <Text style={styles.infoText}>{group.description}</Text>
                 <View style={styles.infoMeta}>
-                    <IconClock size={14} color="#999999" />
+                    <IconClock size={14} color="#A39B91" />
                     <Text style={styles.metaLabel}>Fasting Together</Text>
                 </View>
             </View>
@@ -299,7 +299,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                         onPress={() => Alert.alert('Code Copied', `Invite code ${group.code} ready to share!`)}
                     >
                         <Text style={styles.codeBadgeText}>{group.code}</Text>
-                        <IconShare size={16} color="#FFF" />
+                        <IconShare size={16} color="#F4EFE8" />
                     </TouchableOpacity>
                 </View>
             )}
@@ -360,7 +360,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                 <View style={styles.heroOverlay} />
                 <View style={styles.heroHeader}>
                     <TouchableOpacity onPress={() => setSelectedGroup(null)} style={styles.heroIconButton}>
-                        <IconChevronLeft size={24} color="#FFFFFF" />
+                        <IconChevronLeft size={24} color="#F4EFE8" />
                     </TouchableOpacity>
                 </View>
                 <View style={styles.heroBottom}>
@@ -388,11 +388,11 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
         <ScrollView style={styles.container} contentContainerStyle={styles.mainContent}>
             <View style={styles.mainHeader}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconChevronLeft size={24} color="#FFFFFF" />
+                    <IconChevronLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.mainTitle}>Fasting</Text>
                 <TouchableOpacity onPress={() => setIsCreatingGroup(true)} style={styles.headerPlus}>
-                    <IconPlus size={20} color="#FFFFFF" />
+                    <IconPlus size={20} color="#F4EFE8" />
                 </TouchableOpacity>
             </View>
 
@@ -431,7 +431,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                                     <Switch
                                         value={recommendVerses}
                                         onValueChange={setRecommendVerses}
-                                        trackColor={{ false: '#333', true: '#E8503A' }}
+                                        trackColor={{ false: '#2A2622', true: '#E8503A' }}
                                     />
                                 </View>
                                 <View style={styles.optionRow}>
@@ -522,7 +522,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                 <View style={styles.historySection}>
                     {history.length === 0 ? (
                         <View style={styles.emptyHistory}>
-                            <IconClock size={48} color="#333" />
+                            <IconClock size={48} color="#2A2622" />
                             <Text style={styles.emptyHistoryText}>No completed fasts yet.</Text>
                             <TouchableOpacity
                                 style={styles.emptyHistoryBtn}
@@ -541,7 +541,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                             return (
                                 <View key={item.id} style={styles.historyItem}>
                                     <View style={styles.historyIcon}>
-                                        <IconFire size={20} color={item.status === 'completed' ? '#E8503A' : '#666'} />
+                                        <IconFire size={20} color={item.status === 'completed' ? '#E8503A' : '#8A8279'} />
                                     </View>
                                     <View style={styles.historyInfo}>
                                         <View style={styles.historyHeader}>
@@ -579,7 +579,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                             <Text style={styles.modalSubLabel}>Join Existing Group</Text>
                             <TextInput
                                 placeholder="Enter 6-digit code"
-                                placeholderTextColor="#666"
+                                placeholderTextColor="#8A8279"
                                 style={styles.modalInput}
                                 value={joinCode}
                                 onChangeText={setJoinCode}
@@ -591,7 +591,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                                 style={styles.modalButton}
                                 disabled={isJoining}
                             >
-                                {isJoining ? <ActivityIndicator color="#FFF" /> : <Text style={styles.modalButtonText}>Join Group</Text>}
+                                {isJoining ? <ActivityIndicator color="#F4EFE8" /> : <Text style={styles.modalButtonText}>Join Group</Text>}
                             </TouchableOpacity>
                         </View>
 
@@ -601,14 +601,14 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                             <Text style={styles.modalSubLabel}>Start New Community</Text>
                             <TextInput
                                 placeholder="Group Name (e.g. Morning Prayer)"
-                                placeholderTextColor="#666"
+                                placeholderTextColor="#8A8279"
                                 style={styles.modalInput}
                                 value={groupName}
                                 onChangeText={setGroupName}
                             />
                             <TextInput
                                 placeholder="Brief Description"
-                                placeholderTextColor="#666"
+                                placeholderTextColor="#8A8279"
                                 style={styles.modalInput}
                                 value={groupDesc}
                                 onChangeText={setGroupDesc}
@@ -620,7 +620,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                                 <Switch
                                     value={isGroupPrivate}
                                     onValueChange={setIsGroupPrivate}
-                                    trackColor={{ false: '#333', true: '#E8503A' }}
+                                    trackColor={{ false: '#2A2622', true: '#E8503A' }}
                                 />
                             </View>
 
@@ -630,14 +630,14 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
 
                             <TouchableOpacity
                                 onPress={handleCreateGroup}
-                                style={[styles.modalButton, { backgroundColor: '#333', marginTop: 10 }]}
+                                style={[styles.modalButton, { backgroundColor: '#2A2622', marginTop: 10 }]}
                             >
                                 <Text style={styles.modalButtonText}>Create Group</Text>
                             </TouchableOpacity>
                         </View>
 
                         <TouchableOpacity onPress={() => setIsCreatingGroup(false)} style={styles.modalClose}>
-                            <IconClose size={24} color="#666" />
+                            <IconClose size={24} color="#8A8279" />
                         </TouchableOpacity>
                     </View>
                 </View>
@@ -656,7 +656,7 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
                 <View style={styles.modalOverlay}>
                     <View style={[styles.modalContent, { alignItems: 'center', paddingVertical: 40 }]}>
                         <View style={styles.summaryIconContainer}>
-                            <IconCheck size={40} color="#FFF" />
+                            <IconCheck size={40} color="#F4EFE8" />
                         </View>
 
                         <Text style={[styles.modalTitle, { marginBottom: 10 }]}>Fast Completed!</Text>
@@ -701,118 +701,118 @@ export const Fasting: React.FC<FastingProps> = ({ onBack }) => {
 
 const styles = StyleSheet.create({
     container: { flex: 1, backgroundColor: '#000' },
-    fullScreenContainer: { flex: 1, backgroundColor: '#0D0D0D' },
+    fullScreenContainer: { flex: 1, backgroundColor: '#0B0A09' },
     mainContent: { padding: 20, paddingTop: 60, paddingBottom: 100 },
     mainHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 30 },
     backButton: { width: 40 },
-    mainTitle: { fontSize: 24, fontWeight: '900', color: '#FFF' },
-    headerPlus: { backgroundColor: '#222', width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center' },
-    startCard: { backgroundColor: '#161616', borderRadius: 24, padding: 24, alignItems: 'center' },
-    startTitle: { color: '#FFF', fontSize: 18, fontWeight: 'bold', marginBottom: 20 },
+    mainTitle: { fontSize: 24, fontWeight: '900', color: '#F4EFE8' },
+    headerPlus: { backgroundColor: '#1F1C19', width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center' },
+    startCard: { backgroundColor: '#161412', borderRadius: 24, padding: 24, alignItems: 'center' },
+    startTitle: { color: '#F4EFE8', fontSize: 18, fontWeight: 'bold', marginBottom: 20 },
     durationValue: { color: '#E8503A', fontSize: 32, fontWeight: 'bold', marginBottom: 10 },
     sliderContainer: { width: '100%', height: 40, justifyContent: 'center', marginVertical: 20 },
-    sliderTrack: { height: 4, backgroundColor: '#333', borderRadius: 2, width: '100%' },
+    sliderTrack: { height: 4, backgroundColor: '#2A2622', borderRadius: 2, width: '100%' },
     sliderFill: { height: 4, backgroundColor: '#E8503A', borderRadius: 2, position: 'absolute' },
-    sliderThumb: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#FFF', position: 'absolute', justifyContent: 'center', alignItems: 'center', elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3, shadowRadius: 2 },
+    sliderThumb: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#F4EFE8', position: 'absolute', justifyContent: 'center', alignItems: 'center', elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3, shadowRadius: 2 },
     thumbInner: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#E8503A' },
     optionsContainer: { width: '100%', marginTop: 20 },
     optionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
-    optionLabel: { color: '#999', fontSize: 14 },
+    optionLabel: { color: '#A39B91', fontSize: 14 },
     reminderSelector: { flexDirection: 'row', gap: 10 },
-    reminderBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: '#222' },
+    reminderBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8, backgroundColor: '#1F1C19' },
     reminderBtnActive: { backgroundColor: '#E8503A' },
-    reminderText: { color: '#666', fontSize: 12 },
-    reminderTextActive: { color: '#FFF' },
+    reminderText: { color: '#8A8279', fontSize: 12 },
+    reminderTextActive: { color: '#F4EFE8' },
     startButton: { backgroundColor: '#E8503A', paddingHorizontal: 40, paddingVertical: 15, borderRadius: 30, marginTop: 10 },
-    startButtonText: { color: '#FFF', fontWeight: 'bold' },
+    startButtonText: { color: '#F4EFE8', fontWeight: 'bold' },
     activeCard: { backgroundColor: '#E8503A', borderRadius: 24, padding: 30, alignItems: 'center' },
     activeLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 12, fontWeight: 'bold', marginBottom: 20 },
     timerRow: { flexDirection: 'row', alignItems: 'center', gap: 15, marginBottom: 30 },
     timerBlock: { alignItems: 'center' },
-    timerValue: { color: '#FFF', fontSize: 32, fontWeight: 'bold' },
+    timerValue: { color: '#F4EFE8', fontSize: 32, fontWeight: 'bold' },
     timerBlockLabel: { color: 'rgba(255,255,255,0.7)', fontSize: 12 },
-    timerDivider: { color: '#FFF', fontSize: 40, fontWeight: 'bold' },
-    endButton: { backgroundColor: '#FFF', paddingHorizontal: 30, paddingVertical: 12, borderRadius: 25 },
+    timerDivider: { color: '#F4EFE8', fontSize: 40, fontWeight: 'bold' },
+    endButton: { backgroundColor: '#F4EFE8', paddingHorizontal: 30, paddingVertical: 12, borderRadius: 25 },
     endButtonText: { color: '#E8503A', fontWeight: 'bold' },
     groupsSection: { marginTop: 40 },
-    sectionHeading: { color: '#FFF', fontSize: 18, fontWeight: 'bold', marginBottom: 20 },
-    groupItem: { backgroundColor: '#111', padding: 20, borderRadius: 16, flexDirection: 'row', alignItems: 'center', marginBottom: 15 },
-    groupName: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
-    groupDesc: { color: '#666', fontSize: 12, marginTop: 4 },
-    joinBtn: { backgroundColor: '#222', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 10 },
-    joinBtnText: { color: '#FFF', fontSize: 12, fontWeight: 'bold' },
+    sectionHeading: { color: '#F4EFE8', fontSize: 18, fontWeight: 'bold', marginBottom: 20 },
+    groupItem: { backgroundColor: '#161412', padding: 20, borderRadius: 16, flexDirection: 'row', alignItems: 'center', marginBottom: 15 },
+    groupName: { color: '#F4EFE8', fontWeight: 'bold', fontSize: 16 },
+    groupDesc: { color: '#8A8279', fontSize: 12, marginTop: 4 },
+    joinBtn: { backgroundColor: '#1F1C19', paddingHorizontal: 15, paddingVertical: 8, borderRadius: 10 },
+    joinBtnText: { color: '#F4EFE8', fontSize: 12, fontWeight: 'bold' },
     modalOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.9)', justifyContent: 'center', padding: 20, zIndex: 100 },
-    modalContent: { backgroundColor: '#161616', borderRadius: 24, padding: 24, position: 'relative' },
-    modalTitle: { color: '#FFF', fontSize: 20, fontWeight: 'bold', marginBottom: 20 },
-    modalInput: { backgroundColor: '#0D0D0D', borderRadius: 12, padding: 15, color: '#FFF', marginBottom: 15 },
+    modalContent: { backgroundColor: '#161412', borderRadius: 24, padding: 24, position: 'relative' },
+    modalTitle: { color: '#F4EFE8', fontSize: 20, fontWeight: 'bold', marginBottom: 20 },
+    modalInput: { backgroundColor: '#0B0A09', borderRadius: 12, padding: 15, color: '#F4EFE8', marginBottom: 15 },
     modalButton: { backgroundColor: '#E8503A', padding: 15, borderRadius: 12, alignItems: 'center' },
-    modalButtonText: { color: '#FFF', fontWeight: 'bold' },
-    modalDivider: { height: 1, backgroundColor: '#333', marginVertical: 20 },
+    modalButtonText: { color: '#F4EFE8', fontWeight: 'bold' },
+    modalDivider: { height: 1, backgroundColor: '#2A2622', marginVertical: 20 },
     modalClose: { position: 'absolute', top: 20, right: 20 },
     groupHero: { height: 250, position: 'relative', justifyContent: 'flex-end' },
     heroOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: '#E8503A', opacity: 0.1 },
     heroHeader: { position: 'absolute', top: 60, left: 20 },
     heroIconButton: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.1)', justifyContent: 'center', alignItems: 'center' },
     heroBottom: { padding: 24 },
-    heroTitle: { color: '#FFF', fontSize: 32, fontWeight: 'bold' },
-    heroSubtext: { color: '#999', fontSize: 14, marginTop: 5 },
-    tabsContainer: { flexDirection: 'row', paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: '#222' },
+    heroTitle: { color: '#F4EFE8', fontSize: 32, fontWeight: 'bold' },
+    heroSubtext: { color: '#A39B91', fontSize: 14, marginTop: 5 },
+    tabsContainer: { flexDirection: 'row', paddingHorizontal: 20, borderBottomWidth: 1, borderBottomColor: '#1F1C19' },
     tabButton: { flex: 1, paddingVertical: 15, alignItems: 'center' },
     activeTab: { borderBottomWidth: 2, borderBottomColor: '#E8503A' },
-    tabText: { color: '#666', fontWeight: 'bold' },
-    activeTabText: { color: '#FFF' },
+    tabText: { color: '#8A8279', fontWeight: 'bold' },
+    activeTabText: { color: '#F4EFE8' },
     scrollContainer: { flex: 1 },
     infoContent: { padding: 20 },
-    infoCard: { backgroundColor: '#111', padding: 20, borderRadius: 16, marginBottom: 20 },
-    infoTitle: { color: '#FFF', fontWeight: 'bold', marginBottom: 10 },
-    infoText: { color: '#999', lineHeight: 20 },
+    infoCard: { backgroundColor: '#161412', padding: 20, borderRadius: 16, marginBottom: 20 },
+    infoTitle: { color: '#F4EFE8', fontWeight: 'bold', marginBottom: 10 },
+    infoText: { color: '#A39B91', lineHeight: 20 },
     infoMeta: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 15 },
-    metaLabel: { color: '#666', fontSize: 12 },
+    metaLabel: { color: '#8A8279', fontSize: 12 },
     leaveButton: { borderColor: '#ef4444', borderWidth: 1, padding: 15, borderRadius: 12, alignItems: 'center' },
     leaveButtonText: { color: '#ef4444', fontWeight: 'bold' },
     feedContent: { padding: 20 },
-    postCard: { backgroundColor: '#111', borderRadius: 20, padding: 20, marginBottom: 20 },
+    postCard: { backgroundColor: '#161412', borderRadius: 20, padding: 20, marginBottom: 20 },
     postHeader: { flexDirection: 'row', marginBottom: 15 },
     authorRow: { flexDirection: 'row', gap: 12, alignItems: 'center' },
     avatar: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center' },
-    avatarText: { color: '#FFF', fontWeight: 'bold' },
-    authorName: { color: '#FFF', fontWeight: 'bold' },
-    postTime: { color: '#666', fontSize: 12 },
+    avatarText: { color: '#F4EFE8', fontWeight: 'bold' },
+    authorName: { color: '#F4EFE8', fontWeight: 'bold' },
+    postTime: { color: '#8A8279', fontSize: 12 },
     postBody: {},
     scriptureText: { color: '#DDD', lineHeight: 22, fontStyle: 'italic' },
     verseRecommendation: { backgroundColor: 'rgba(255,255,255,0.1)', padding: 15, borderRadius: 12, marginHorizontal: 20, marginBottom: 25, alignItems: 'center' },
-    verseText: { color: '#FFF', fontSize: 13, fontStyle: 'italic', textAlign: 'center', lineHeight: 18, marginBottom: 5 },
-    verseRef: { color: '#FFD35A', fontSize: 11, fontWeight: 'bold' },
-    mainTabs: { flexDirection: 'row', backgroundColor: '#111', borderRadius: 12, padding: 4, marginBottom: 24 },
+    verseText: { color: '#F4EFE8', fontSize: 13, fontStyle: 'italic', textAlign: 'center', lineHeight: 18, marginBottom: 5 },
+    verseRef: { color: '#E9C46A', fontSize: 11, fontWeight: 'bold' },
+    mainTabs: { flexDirection: 'row', backgroundColor: '#161412', borderRadius: 12, padding: 4, marginBottom: 24 },
     mainTab: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 8 },
-    activeMainTab: { backgroundColor: '#222' },
-    mainTabText: { color: '#666', fontWeight: 'bold', fontSize: 14 },
+    activeMainTab: { backgroundColor: '#1F1C19' },
+    mainTabText: { color: '#8A8279', fontWeight: 'bold', fontSize: 14 },
     activeMainTabText: { color: '#E8503A' },
     historySection: { gap: 16 },
-    historyItem: { backgroundColor: '#111', padding: 16, borderRadius: 16, flexDirection: 'row', alignItems: 'center', gap: 16 },
-    historyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#1A1A1A', justifyContent: 'center', alignItems: 'center' },
+    historyItem: { backgroundColor: '#161412', padding: 16, borderRadius: 16, flexDirection: 'row', alignItems: 'center', gap: 16 },
+    historyIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#161412', justifyContent: 'center', alignItems: 'center' },
     historyInfo: { flex: 1, gap: 4 },
     historyHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-    historyDate: { color: '#FFF', fontWeight: 'bold', fontSize: 15 },
+    historyDate: { color: '#F4EFE8', fontWeight: 'bold', fontSize: 15 },
     statusBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
     statusTabText: { fontSize: 9, fontWeight: 'bold', letterSpacing: 0.5 },
-    historyDetails: { color: '#666', fontSize: 13 },
+    historyDetails: { color: '#8A8279', fontSize: 13 },
     emptyHistory: { alignItems: 'center', justifyContent: 'center', paddingVertical: 60, gap: 16 },
-    emptyHistoryText: { color: '#666', fontSize: 15 },
+    emptyHistoryText: { color: '#8A8279', fontSize: 15 },
     emptyHistoryBtn: { backgroundColor: 'rgba(232, 80, 58, 0.1)', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 20 },
     emptyHistoryBtnText: { color: '#E8503A', fontWeight: 'bold', fontSize: 14 },
     modalSection: { gap: 10 },
-    modalSubLabel: { color: '#888', fontSize: 13, fontWeight: 'bold', marginBottom: 5 },
+    modalSubLabel: { color: '#A39B91', fontSize: 13, fontWeight: 'bold', marginBottom: 5 },
     privacyRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 },
-    privacyNote: { color: '#666', fontSize: 11, fontStyle: 'italic', marginTop: 8 },
-    codeBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#333', paddingHorizontal: 15, paddingVertical: 10, borderRadius: 10, marginTop: 15, gap: 10, alignSelf: 'flex-start' },
-    codeBadgeText: { color: '#FFF', fontWeight: 'bold', fontSize: 16, letterSpacing: 2 },
+    privacyNote: { color: '#8A8279', fontSize: 11, fontStyle: 'italic', marginTop: 8 },
+    codeBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#2A2622', paddingHorizontal: 15, paddingVertical: 10, borderRadius: 10, marginTop: 15, gap: 10, alignSelf: 'flex-start' },
+    codeBadgeText: { color: '#F4EFE8', fontWeight: 'bold', fontSize: 16, letterSpacing: 2 },
     summaryIconContainer: { width: 80, height: 80, borderRadius: 40, backgroundColor: '#E8503A', justifyContent: 'center', alignItems: 'center', marginBottom: 20 },
-    summarySubtext: { color: '#888', marginBottom: 30, textAlign: 'center' },
-    summaryStatsBox: { flexDirection: 'row', backgroundColor: '#0D0D0D', borderRadius: 20, padding: 20, width: '100%', marginBottom: 30, alignItems: 'center' },
+    summarySubtext: { color: '#A39B91', marginBottom: 30, textAlign: 'center' },
+    summaryStatsBox: { flexDirection: 'row', backgroundColor: '#0B0A09', borderRadius: 20, padding: 20, width: '100%', marginBottom: 30, alignItems: 'center' },
     summaryStat: { flex: 1, alignItems: 'center' },
     summaryStatLabel: { color: '#555', fontSize: 10, fontWeight: 'bold', textTransform: 'uppercase', marginBottom: 5 },
-    summaryStatValue: { color: '#FFF', fontSize: 18, fontWeight: 'bold' },
-    summaryDividerVertical: { width: 1, height: 30, backgroundColor: '#222' },
-    summaryQuote: { color: '#666', fontStyle: 'italic', textAlign: 'center', lineHeight: 20, paddingHorizontal: 20 },
+    summaryStatValue: { color: '#F4EFE8', fontSize: 18, fontWeight: 'bold' },
+    summaryDividerVertical: { width: 1, height: 30, backgroundColor: '#1F1C19' },
+    summaryQuote: { color: '#8A8279', fontStyle: 'italic', textAlign: 'center', lineHeight: 20, paddingHorizontal: 20 },
 });

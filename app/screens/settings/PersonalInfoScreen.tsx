@@ -18,7 +18,7 @@ const InputField: React.FC<{
                 value={value}
                 onChangeText={onChangeText}
                 placeholder={placeholder}
-                placeholderTextColor="#333333"
+                placeholderTextColor="#2A2622"
                 editable={editable}
             />
         </View>
@@ -58,7 +58,7 @@ const PersonalInfoScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <View style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Personal Info</Text>
                 <TouchableOpacity
@@ -120,7 +120,7 @@ const PersonalInfoScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     disabled={loading}
                 >
                     {loading ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color="#F4EFE8" />
                     ) : (
                         <Text style={styles.mainSaveButtonText}>Update Profile</Text>
                     )}
@@ -147,14 +147,14 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 20,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     saveHeaderButton: {
         paddingHorizontal: 12,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
         width: 100,
         height: 100,
         borderRadius: 50,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 1,
@@ -205,11 +205,11 @@ const styles = StyleSheet.create({
     inputLabel: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#666666',
+        color: '#8A8279',
         marginLeft: 4,
     },
     inputWrapper: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         borderRadius: 16,
         borderWidth: 1,
         borderColor: 'rgba(255, 255, 255, 0.05)',
@@ -218,10 +218,10 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         paddingVertical: 14,
         fontSize: 16,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     inputDisabled: {
-        color: '#444444',
+        color: '#3A3530',
     },
     infoNote: {
         paddingHorizontal: 8,
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
     },
     infoNoteText: {
         fontSize: 12,
-        color: '#444444',
+        color: '#3A3530',
         lineHeight: 18,
         textAlign: 'center',
     },
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     mainSaveButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 18,
         fontWeight: '700',
     },

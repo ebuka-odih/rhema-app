@@ -67,15 +67,15 @@ const styles = StyleSheet.create({
     textContainer: {
         fontSize: 16,
         lineHeight: 24, // Reduced line height for better spacing
-        color: '#CCCCCC',
+        color: '#D9D2C8',
     },
     boldText: {
         fontWeight: 'bold',
-        color: '#FFFFFF', // Brighter white for headers
+        color: '#F4EFE8', // Brighter white for headers
     },
     referenceText: {
-        color: '#E8503A',
-        fontWeight: 'bold',
+        color: '#E9C46A',
+        fontWeight: '600',
         textDecorationLine: 'underline',
     },
 });

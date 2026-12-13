@@ -20,12 +20,12 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
             onPress={onPrev}
             style={styles.floatingBtn}
         >
-            <IconChevronLeft size={28} color="#FFFFFF" strokeWidth={2.5} />
+            <IconChevronLeft size={28} color="#F4EFE8" strokeWidth={2.5} />
         </TouchableOpacity>
 
         {isPro && (
             <TouchableOpacity style={styles.playBtn} onPress={onPlay}>
-                <IconPlay size={32} color="#FFFFFF" fill="#FFFFFF" />
+                <IconPlay size={32} color="#F4EFE8" fill="#F4EFE8" />
             </TouchableOpacity>
         )}
 
@@ -33,7 +33,7 @@ export const FloatingControls: React.FC<FloatingControlsProps> = ({
             onPress={onNext}
             style={styles.floatingBtn}
         >
-            <IconChevronRight size={28} color="#FFFFFF" strokeWidth={2.5} />
+            <IconChevronRight size={28} color="#F4EFE8" strokeWidth={2.5} />
         </TouchableOpacity>
     </View>
 );

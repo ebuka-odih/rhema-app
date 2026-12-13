@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     },
     dividerText: {
         fontSize: 14,
-        color: '#666666',
+        color: '#8A8279',
         marginHorizontal: 16,
     },
     socialButtons: {
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     },
     socialButton: {
         flex: 1,
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderWidth: 1,
         borderColor: 'rgba(255, 255, 255, 0.1)',
         borderRadius: 12,
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     socialButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         fontWeight: '600',
     },

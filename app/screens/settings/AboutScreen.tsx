@@ -11,7 +11,7 @@ const AboutScreen: React.FC<{
         <View style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>About Rhema Daily</Text>
                 <View style={{ width: 40 }} />
@@ -38,31 +38,31 @@ const AboutScreen: React.FC<{
                     <TouchableOpacity style={styles.cardItem} onPress={() => { }}>
                         <View style={styles.cardItemLeft}>
                             <View style={styles.iconContainer}>
-                                <IconStar size={20} color="#FFFFFF" />
+                                <IconStar size={20} color="#F4EFE8" />
                             </View>
                             <Text style={styles.cardItemLabel}>Rate Us</Text>
                         </View>
-                        <IconChevronRight size={20} color="#666666" />
+                        <IconChevronRight size={20} color="#8A8279" />
                     </TouchableOpacity>
                     <View style={styles.divider} />
                     <TouchableOpacity style={styles.cardItem} onPress={onToS}>
                         <View style={styles.cardItemLeft}>
                             <View style={styles.iconContainer}>
-                                <IconShield size={20} color="#FFFFFF" />
+                                <IconShield size={20} color="#F4EFE8" />
                             </View>
                             <Text style={styles.cardItemLabel}>Terms of Service</Text>
                         </View>
-                        <IconChevronRight size={20} color="#666666" />
+                        <IconChevronRight size={20} color="#8A8279" />
                     </TouchableOpacity>
                     <View style={styles.divider} />
                     <TouchableOpacity style={styles.cardItem} onPress={onPrivacy}>
                         <View style={styles.cardItemLeft}>
                             <View style={styles.iconContainer}>
-                                <IconLock size={20} color="#FFFFFF" />
+                                <IconLock size={20} color="#F4EFE8" />
                             </View>
                             <Text style={styles.cardItemLabel}>Privacy Policy</Text>
                         </View>
-                        <IconChevronRight size={20} color="#666666" />
+                        <IconChevronRight size={20} color="#8A8279" />
                     </TouchableOpacity>
                 </View>
 
@@ -100,14 +100,14 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 20,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     content: {
         padding: 24,
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
         width: 100,
         height: 100,
         borderRadius: 24,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 1,
@@ -135,12 +135,12 @@ const styles = StyleSheet.create({
     appName: {
         fontSize: 24,
         fontWeight: '800',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 4,
     },
     versionText: {
         fontSize: 14,
-        color: '#666666',
+        color: '#8A8279',
     },
     section: {
         marginBottom: 32,
@@ -148,11 +148,11 @@ const styles = StyleSheet.create({
     sectionText: {
         fontSize: 16,
         lineHeight: 24,
-        color: '#999999',
+        color: '#A39B91',
         textAlign: 'center',
     },
     card: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
@@ -174,13 +174,13 @@ const styles = StyleSheet.create({
         width: 36,
         height: 36,
         borderRadius: 10,
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     cardItemLabel: {
         fontSize: 16,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontWeight: '500',
     },
     divider: {
@@ -195,12 +195,12 @@ const styles = StyleSheet.create({
     footerTitle: {
         fontSize: 16,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 8,
     },
     footerText: {
         fontSize: 14,
-        color: '#666666',
+        color: '#8A8279',
         textAlign: 'center',
         fontStyle: 'italic',
         marginBottom: 24,
@@ -208,13 +208,13 @@ const styles = StyleSheet.create({
     },
     productOfText: {
         fontSize: 14,
-        color: '#999999',
+        color: '#A39B91',
         fontWeight: '600',
         marginBottom: 8,
     },
     copyrightText: {
         fontSize: 12,
-        color: '#333333',
+        color: '#2A2622',
     },
 });
 

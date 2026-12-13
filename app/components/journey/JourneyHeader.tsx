@@ -26,14 +26,14 @@ const styles = StyleSheet.create({
     },
     welcomeText: {
         fontSize: 14,
-        color: '#666666',
+        color: '#8A8279',
         fontWeight: '600',
         marginBottom: 4,
     },
     headerTitle: {
         fontSize: 34,
         fontWeight: '900',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: -1.2,
     },
     profileButton: {
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     profileInitial: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 18,
         fontWeight: '800',
     },

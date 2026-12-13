@@ -17,21 +17,21 @@ export const QuickActionsSection: React.FC<QuickActionsSectionProps> = ({
         <View style={styles.quickActions}>
             <TouchableOpacity style={styles.actionCard} onPress={onNewReflection}>
                 <View style={[styles.actionIconContainer, { backgroundColor: '#3B82F6' }]}>
-                    <IconPen size={20} color="#FFFFFF" />
+                    <IconPen size={20} color="#F4EFE8" />
                 </View>
                 <Text style={styles.actionText}>Reflect</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.actionCard} onPress={onLogPrayer}>
                 <View style={[styles.actionIconContainer, { backgroundColor: '#F59E0B' }]}>
-                    <IconActivity size={20} color="#FFFFFF" />
+                    <IconActivity size={20} color="#F4EFE8" />
                 </View>
                 <Text style={styles.actionText}>Pray</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={styles.actionCard} onPress={onViewFasting}>
                 <View style={[styles.actionIconContainer, { backgroundColor: '#EF4444' }]}>
-                    <IconClock size={20} color="#FFFFFF" />
+                    <IconClock size={20} color="#F4EFE8" />
                 </View>
                 <Text style={styles.actionText}>Fasting</Text>
             </TouchableOpacity>
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     },
     actionCard: {
         flex: 1,
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
         borderRadius: 24,
         padding: 20,
         alignItems: 'center',
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     actionText: {
         fontSize: 13,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: -0.2,
     },
 });

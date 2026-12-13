@@ -15,6 +15,9 @@ export default defineConfig(({ mode }) => {
         }),
       ],
       define: {
+        // React Native / Expo packages read this global; Metro defines it, Vite must too.
+        __DEV__: JSON.stringify(mode !== 'production'),
+        global: 'globalThis',
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
       },

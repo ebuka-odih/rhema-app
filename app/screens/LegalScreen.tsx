@@ -17,7 +17,7 @@ const LegalScreen: React.FC<LegalScreenProps> = ({ onBack }) => {
             {/* Header */}
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Legal</Text>
                 <View style={styles.placeholder} />
@@ -114,7 +114,7 @@ const LegalScreen: React.FC<LegalScreenProps> = ({ onBack }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
     },
     header: {
         flexDirection: 'row',
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
     headerTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     placeholder: {
         width: 40,
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
         borderBottomColor: '#E8503A',
     },
     tabText: {
-        color: '#666666',
+        color: '#8A8279',
         fontSize: 16,
         fontWeight: '600',
     },
@@ -168,13 +168,13 @@ const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginTop: 24,
         marginBottom: 12,
     },
     paragraph: {
         fontSize: 16,
-        color: '#CCCCCC',
+        color: '#D9D2C8',
         lineHeight: 24,
         marginBottom: 16,
     },

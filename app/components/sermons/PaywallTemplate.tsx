@@ -23,7 +23,7 @@ interface PaywallTemplateProps {
 const BenefitItem: React.FC<{ text: string }> = ({ text }) => (
     <View style={styles.benefitRow}>
         <View style={styles.checkBubble}>
-            <IconCheck size={14} color="#0D0D0D" />
+            <IconCheck size={14} color="#0B0A09" />
         </View>
         <Text style={styles.benefitText}>{text}</Text>
     </View>
@@ -57,7 +57,7 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
         >
             <View style={styles.header}>
                 <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                    <IconClose size={20} color="#FFFFFF" />
+                    <IconClose size={20} color="#F4EFE8" />
                 </TouchableOpacity>
             </View>
 
@@ -91,11 +91,11 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
                 disabled={primaryLoading}
             >
                 {primaryLoading ? (
-                    <ActivityIndicator color="#0D0D0D" />
+                    <ActivityIndicator color="#0B0A09" />
                 ) : (
                     <>
                         <Text style={styles.primaryCtaText}>{primaryLabel}</Text>
-                        <IconChevronRight size={20} color="#0D0D0D" />
+                        <IconChevronRight size={20} color="#0B0A09" />
                     </>
                 )}
             </TouchableOpacity>
@@ -107,7 +107,7 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
                     disabled={secondaryLoading}
                 >
                     {secondaryLoading ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color="#F4EFE8" />
                     ) : (
                         <Text style={styles.secondaryCtaText}>{secondaryLabel}</Text>
                     )}
@@ -122,7 +122,7 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#0A0A0A',
+        backgroundColor: '#0B0A09',
         paddingHorizontal: 20,
     },
     scrollContent: {
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
         letterSpacing: 0.8,
     },
     title: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 30,
         lineHeight: 34,
         fontWeight: '900',
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     subtitle: {
-        color: '#C5C5C5',
+        color: '#D9D2C8',
         fontSize: 15,
         lineHeight: 22,
     },
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     offerTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 20,
         fontWeight: '800',
         marginBottom: 2,
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     primaryCtaText: {
-        color: '#0D0D0D',
+        color: '#0B0A09',
         fontSize: 18,
         fontWeight: '800',
     },
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     secondaryCtaText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 15,
         fontWeight: '700',
     },

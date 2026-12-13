@@ -10,7 +10,7 @@ interface AuthHeaderProps {
 export const AuthHeader: React.FC<AuthHeaderProps> = ({ onBack }) => (
     <View style={styles.header}>
         <TouchableOpacity onPress={onBack} style={styles.backButton}>
-            <IconArrowLeft size={24} color="#FFFFFF" />
+            <IconArrowLeft size={24} color="#F4EFE8" />
         </TouchableOpacity>
         <View style={styles.logoContainer}>
             <Logo size={40} />

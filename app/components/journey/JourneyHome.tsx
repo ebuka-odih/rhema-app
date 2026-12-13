@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     marginBottom: 32,
     padding: 4,
-    backgroundColor: '#0D0D0D',
+    backgroundColor: '#0B0A09',
     borderRadius: 16,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.04)',
@@ -132,15 +132,15 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   activeTab: {
-    backgroundColor: '#161616',
+    backgroundColor: '#161412',
   },
   tabText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#555555',
+    color: '#3A3530',
   },
   activeTabText: {
-    color: '#FFFFFF',
+    color: '#F4EFE8',
     fontWeight: '800',
   },
   tabContent: {

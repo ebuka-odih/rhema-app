@@ -10,7 +10,7 @@ export const AuthInput: React.FC<AuthInputProps> = ({ label, ...props }) => (
         <Text style={styles.label}>{label}</Text>
         <TextInput
             style={styles.input}
-            placeholderTextColor="#666666"
+            placeholderTextColor="#8A8279"
             {...props}
         />
     </View>
@@ -23,17 +23,17 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 8,
     },
     input: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderWidth: 1,
         borderColor: 'rgba(255, 255, 255, 0.1)',
         borderRadius: 12,
         paddingHorizontal: 16,
         paddingVertical: 14,
         fontSize: 16,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
 });

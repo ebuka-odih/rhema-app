@@ -68,7 +68,7 @@ const PrivacyScreen: React.FC<{
         <View style={styles.container}>
             <View style={styles.header}>
                 <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
+                    <IconArrowLeft size={24} color="#F4EFE8" />
                 </TouchableOpacity>
                 <Text style={styles.headerTitle}>Privacy</Text>
                 <View style={{ width: 40 }}>
@@ -87,8 +87,8 @@ const PrivacyScreen: React.FC<{
                             </View>
                         </View>
                         <Switch
-                            trackColor={{ false: '#333333', true: '#E8503A' }}
-                            thumbColor="#FFFFFF"
+                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
+                            thumbColor="#F4EFE8"
                             onValueChange={() => toggle('publicProfile')}
                             value={settings.publicProfile}
                         />
@@ -102,8 +102,8 @@ const PrivacyScreen: React.FC<{
                             </View>
                         </View>
                         <Switch
-                            trackColor={{ false: '#333333', true: '#E8503A' }}
-                            thumbColor="#FFFFFF"
+                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
+                            thumbColor="#F4EFE8"
                             onValueChange={() => toggle('shareActivity')}
                             value={settings.shareActivity}
                         />
@@ -120,8 +120,8 @@ const PrivacyScreen: React.FC<{
                             </View>
                         </View>
                         <Switch
-                            trackColor={{ false: '#333333', true: '#E8503A' }}
-                            thumbColor="#FFFFFF"
+                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
+                            thumbColor="#F4EFE8"
                             onValueChange={() => toggle('aiPersonalization')}
                             value={settings.aiPersonalization}
                         />
@@ -169,14 +169,14 @@ const styles = StyleSheet.create({
         width: 40,
         height: 40,
         borderRadius: 20,
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         justifyContent: 'center',
         alignItems: 'center',
     },
     headerTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     content: {
         padding: 24,
@@ -184,14 +184,14 @@ const styles = StyleSheet.create({
     sectionHeader: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#666666',
+        color: '#8A8279',
         textTransform: 'uppercase',
         letterSpacing: 1,
         marginBottom: 12,
         marginLeft: 4,
     },
     card: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
@@ -213,11 +213,11 @@ const styles = StyleSheet.create({
     itemText: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     itemSubtext: {
         fontSize: 12,
-        color: '#666666',
+        color: '#8A8279',
         marginTop: 2,
         maxWidth: '85%',
     },
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
         paddingBottom: 40,
     },
     linkText: {
-        color: '#666666',
+        color: '#8A8279',
         fontSize: 14,
         fontWeight: '500',
     },

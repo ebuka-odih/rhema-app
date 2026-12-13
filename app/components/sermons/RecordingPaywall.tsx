@@ -83,6 +83,6 @@ export const RecordingPaywall: React.FC<RecordingPaywallProps> = ({
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#0A0A0A',
+        backgroundColor: '#0B0A09',
     },
 });

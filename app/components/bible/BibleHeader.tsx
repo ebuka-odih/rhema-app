@@ -59,13 +59,13 @@ export const BibleHeader: React.FC<BibleHeaderProps> = ({
                     onPress={() => handlePress(onToggleFontMenu)}
                     style={({ pressed }) => [styles.navIcon, pressed && styles.pressedIcon]}
                 >
-                    <IconFont size={24} color="#FFFFFF" />
+                    <IconFont size={24} color="#F4EFE8" />
                 </Pressable>
                 <Pressable
                     onPress={() => handlePress(onOpenSearch)}
                     style={({ pressed }) => [styles.navIcon, pressed && styles.pressedIcon]}
                 >
-                    <IconSearch size={24} color="#FFFFFF" />
+                    <IconSearch size={24} color="#F4EFE8" />
                 </Pressable>
                 {onOpenOffline && (
                     <Pressable
@@ -79,7 +79,7 @@ export const BibleHeader: React.FC<BibleHeaderProps> = ({
                         {offlineReady ? (
                             <IconCheck size={22} color="#E8503A" />
                         ) : (
-                            <IconDownload size={22} color="#FFFFFF" />
+                            <IconDownload size={22} color="#F4EFE8" />
                         )}
                     </Pressable>
                 )}
@@ -97,13 +97,13 @@ const styles = StyleSheet.create({
         paddingHorizontal: 16,
         borderBottomWidth: 1,
         borderBottomColor: 'rgba(255, 255, 255, 0.05)',
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
     },
     selectorGroup: {
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 16,
         padding: 4,
         borderWidth: 1,
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     bookHeader: {
         fontSize: 16,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: -0.3,
     },
     versionLabel: {

@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: 0.5,
     },
     card: {
@@ -114,14 +114,14 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: 12,
-        color: '#888888',
+        color: '#A39B91',
         fontWeight: '500',
         marginBottom: 4,
     },
     timer: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontVariant: ['tabular-nums'],
     },
     goalInfo: {
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     },
     goalLabel: {
         fontSize: 10,
-        color: '#666666',
+        color: '#8A8279',
         fontWeight: 'bold',
         textTransform: 'uppercase',
         marginBottom: 2,

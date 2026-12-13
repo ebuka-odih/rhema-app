@@ -1,53 +1,66 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { SermonTab } from '../../types/sermon';
+import { colors, fonts } from '../../theme/tokens';
 
 interface TabNavigatorProps {
-    activeTab: 'SUMMARY' | 'TRANSCRIPTION';
-    onTabChange: (tab: 'SUMMARY' | 'TRANSCRIPTION') => void;
+    activeTab: SermonTab;
+    onTabChange: (tab: SermonTab) => void;
+    /** Omit SCRIPTURES where there is nothing to list (e.g. the post-recording review). */
+    tabs?: SermonTab[];
 }
 
-export const TabNavigator: React.FC<TabNavigatorProps> = ({ activeTab, onTabChange }) => (
-    <View style={styles.tabContainer}>
-        <TouchableOpacity
-            style={[styles.tab, activeTab === 'SUMMARY' && styles.activeTab]}
-            onPress={() => onTabChange('SUMMARY')}
-        >
-            <Text style={[styles.tabText, activeTab === 'SUMMARY' && styles.activeTabText]}>Summary</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-            style={[styles.tab, activeTab === 'TRANSCRIPTION' && styles.activeTab]}
-            onPress={() => onTabChange('TRANSCRIPTION')}
-        >
-            <Text style={[styles.tabText, activeTab === 'TRANSCRIPTION' && styles.activeTabText]}>Transcription</Text>
-        </TouchableOpacity>
+const LABELS: Record<SermonTab, string> = {
+    SUMMARY: 'Summary',
+    TRANSCRIPTION: 'Transcript',
+    SCRIPTURES: 'Scriptures',
+};
+
+export const TabNavigator: React.FC<TabNavigatorProps> = ({ activeTab, onTabChange, tabs = ['SUMMARY', 'TRANSCRIPTION', 'SCRIPTURES'] }) => (
+    <View style={styles.tabContainer} accessibilityRole="tablist">
+        {tabs.map((t) => {
+            const on = t === activeTab;
+            return (
+                <TouchableOpacity
+                    key={t}
+                    style={[styles.tab, on && styles.activeTab]}
+                    onPress={() => onTabChange(t)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: on }}
+                >
+                    <Text style={[styles.tabText, on && styles.activeTabText]}>{LABELS[t]}</Text>
+                </TouchableOpacity>
+            );
+        })}
     </View>
 );
 
 const styles = StyleSheet.create({
     tabContainer: {
         flexDirection: 'row',
-        backgroundColor: '#1A1A1A',
-        borderRadius: 12,
+        backgroundColor: colors.surface,
+        borderRadius: 16,
         padding: 4,
+        gap: 4,
         marginBottom: 20,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
     },
     tab: {
         flex: 1,
-        paddingVertical: 10,
+        height: 40,
         alignItems: 'center',
-        borderRadius: 8,
+        justifyContent: 'center',
+        borderRadius: 12,
     },
     activeTab: {
-        backgroundColor: '#E8503A',
+        backgroundColor: colors.paper,
     },
     tabText: {
         fontSize: 14,
-        fontWeight: '600',
-        color: '#999999',
+        fontWeight: '500',
+        color: colors.muted,
+        fontFamily: fonts.sans,
     },
     activeTabText: {
-        color: '#FFFFFF',
+        color: colors.onPaper,
     },
 });

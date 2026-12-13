@@ -156,7 +156,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <SafeAreaView style={styles.safeArea}>
                 <View style={styles.screen}>
                     <TouchableOpacity style={styles.backButton} onPress={onBack}>
-                        <IconArrowLeft size={20} color="#FFFFFF" />
+                        <IconArrowLeft size={20} color="#F4EFE8" />
                         <Text style={styles.backText}>Back</Text>
                     </TouchableOpacity>
                     <View style={styles.unsupportedWrap}>
@@ -172,7 +172,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <SafeAreaView style={styles.safeArea}>
             <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
                 <TouchableOpacity style={styles.backButton} onPress={onBack}>
-                    <IconArrowLeft size={20} color="#FFFFFF" />
+                    <IconArrowLeft size={20} color="#F4EFE8" />
                     <Text style={styles.backText}>Back</Text>
                 </TouchableOpacity>
 
@@ -234,7 +234,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                             <Text style={styles.planPrice}>{pkg.product.priceString}</Text>
                                             {selected && (
                                                 <View style={styles.selectedPill}>
-                                                    <IconCheck size={12} color="#0D0D0D" />
+                                                    <IconCheck size={12} color="#0B0A09" />
                                                 </View>
                                             )}
                                         </View>
@@ -250,7 +250,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         disabled={!selectedPackage || loadingAction !== null || !isRevenueCatReady}
                     >
                         {loadingAction === 'purchase' ? (
-                            <ActivityIndicator color="#0D0D0D" />
+                            <ActivityIndicator color="#0B0A09" />
                         ) : (
                             <Text style={styles.primaryButtonText}>
                                 Continue with {selectedPackageId ? PLAN_LABELS[selectedPackageId] : 'Plan'}
@@ -267,7 +267,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         disabled={loadingAction !== null || !isRevenueCatReady}
                     >
                         {loadingAction === 'restore'
-                            ? <ActivityIndicator color="#FFFFFF" />
+                            ? <ActivityIndicator color="#F4EFE8" />
                             : <Text style={styles.secondaryButtonText}>Restore Purchases</Text>
                         }
                     </TouchableOpacity>
@@ -278,7 +278,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         disabled={loadingAction !== null || !isRevenueCatReady}
                     >
                         {loadingAction === 'paywall'
-                            ? <ActivityIndicator color="#FFFFFF" />
+                            ? <ActivityIndicator color="#F4EFE8" />
                             : <Text style={styles.secondaryButtonText}>Show RevenueCat Paywall</Text>
                         }
                     </TouchableOpacity>
@@ -290,7 +290,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             disabled={loadingAction !== null || !isRevenueCatReady}
                         >
                             {loadingAction === 'customer-center'
-                                ? <ActivityIndicator color="#FFFFFF" />
+                                ? <ActivityIndicator color="#F4EFE8" />
                                 : <Text style={styles.secondaryButtonText}>Open Customer Center</Text>
                             }
                         </TouchableOpacity>
@@ -304,7 +304,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#0A0A0A',
+        backgroundColor: '#0B0A09',
     },
     screen: {
         flex: 1,
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
         marginBottom: 16,
     },
     backText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 15,
         fontWeight: '600',
     },
@@ -351,14 +351,14 @@ const styles = StyleSheet.create({
         letterSpacing: 0.8,
     },
     heroTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 28,
         lineHeight: 32,
         fontWeight: '900',
         marginBottom: 8,
     },
     heroSubtitle: {
-        color: '#C5C5C5',
+        color: '#D9D2C8',
         fontSize: 15,
         lineHeight: 22,
     },
@@ -371,7 +371,7 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     statusTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 18,
         fontWeight: '700',
         marginBottom: 4,
@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     cardTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 18,
         fontWeight: '700',
         marginBottom: 12,
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     emptyText: {
-        color: '#C5C5C5',
+        color: '#D9D2C8',
         fontSize: 14,
         lineHeight: 20,
         marginBottom: 12,
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(248, 201, 72, 0.1)',
     },
     planTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         fontWeight: '700',
         marginBottom: 2,
@@ -468,7 +468,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     primaryButtonText: {
-        color: '#0D0D0D',
+        color: '#0B0A09',
         fontSize: 16,
         fontWeight: '800',
     },
@@ -483,7 +483,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     secondaryButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 14,
         fontWeight: '700',
     },
@@ -494,7 +494,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     unsupportedTitle: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 20,
         fontWeight: '800',
         textAlign: 'center',

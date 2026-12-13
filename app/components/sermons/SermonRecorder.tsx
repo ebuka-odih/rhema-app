@@ -1,10 +1,15 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
+import {
+    View, Text, ScrollView, TouchableOpacity, TextInput, StyleSheet, KeyboardAvoidingView, Platform, ActivityIndicator,
+} from 'react-native';
 import { IconArrowLeft, IconMic, IconTrash, IconCheck, IconEdit } from '../Icons';
 import { AudioVisualizer } from './AudioVisualizer';
 import { TabNavigator } from './TabNavigator';
 import { BibleReferenceHandler } from '../bible/BibleReferenceHandler';
 import { BibleVerseModal } from '../bible/BibleVerseModal';
+import { SermonTab } from '../../types/sermon';
+import { parseReference } from '../../services/sermonService';
+import { colors, fonts, radius, eyebrow } from '../../theme/tokens';
 
 interface SermonRecorderProps {
     isRecording: boolean;
@@ -16,7 +21,7 @@ interface SermonRecorderProps {
     summary: string | null;
     error: string | null;
     sermonTitle: string;
-    activeTab: 'SUMMARY' | 'TRANSCRIPTION';
+    activeTab: SermonTab;
     maxDuration: number;
     isPro: boolean;
     formatTime: (secs: number) => string;
@@ -26,9 +31,9 @@ interface SermonRecorderProps {
     onProcess: () => void;
     onSaveAndFinish: () => void;
     onTitleChange: (title: string) => void;
-    onTabChange: (tab: 'SUMMARY' | 'TRANSCRIPTION') => void;
+    onTabChange: (tab: SermonTab) => void;
     onBack: () => void;
-    onNavigateToBible?: (book: string, chapter: number) => void;
+    onNavigateToBible?: (book: string, chapter: number, verse?: number) => void;
 }
 
 export const SermonRecorder: React.FC<SermonRecorderProps> = ({
@@ -57,17 +62,15 @@ export const SermonRecorder: React.FC<SermonRecorderProps> = ({
 }) => {
     const isOverLimit = duration >= maxDuration;
     const [selectedVerse, setSelectedVerse] = React.useState<string | null>(null);
-
-    const handleReferencePress = (reference: string) => {
-        setSelectedVerse(reference);
-    };
+    const hasResults = !!(transcription || summary);
+    const isReview = !isRecording && !isNewRecording && !hasResults;
+    const reviewTab: SermonTab = activeTab === 'SCRIPTURES' ? 'SUMMARY' : activeTab;
 
     const handleReadFull = () => {
         if (!selectedVerse || !onNavigateToBible) return;
-        const parts = selectedVerse.match(/^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$/);
-        if (parts) {
-            const [_, book, chapter] = parts;
-            onNavigateToBible(book, parseInt(chapter));
+        const ref = parseReference(selectedVerse);
+        if (ref) {
+            onNavigateToBible(ref.book, ref.chapter, ref.verse);
             setSelectedVerse(null);
         }
     };
@@ -79,142 +82,133 @@ export const SermonRecorder: React.FC<SermonRecorderProps> = ({
         }
     }, [duration, isRecording, maxDuration, onStopRecording]);
 
+    const status = isRecording ? 'LIVE' : hasResults ? 'READY' : isReview ? 'STOPPED' : 'NEW';
+
     return (
-        <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            style={styles.viewContainer}
-        >
-            <View style={styles.recordHeader}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={20} color="#FFFFFF" />
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.viewContainer}>
+            <View style={styles.header}>
+                <TouchableOpacity onPress={onBack} style={styles.iconBtn} accessibilityLabel={isRecording ? 'Minimise recording' : 'Back to sermons'}>
+                    <IconArrowLeft size={18} color={colors.text} />
                 </TouchableOpacity>
-                <Text style={styles.recordTitle}>{isRecording ? "Recording Active" : "New Recording"}</Text>
+                <View style={[styles.pill, isRecording && styles.pillLive]}>
+                    <View style={[styles.pillDot, { backgroundColor: isRecording ? colors.accent : colors.muted }]} />
+                    <Text style={styles.pillText}>{status}</Text>
+                </View>
+                <View style={{ width: 44 }} />
             </View>
 
-            <ScrollView style={styles.recordContent} contentContainerStyle={styles.recordContentPadding} showsVerticalScrollIndicator={false}>
-                {/* Recording Area */}
-                <View style={styles.recordingCard}>
-                    {isRecording && <AudioVisualizer levels={levels} />}
-
-                    <View style={styles.timerDisplay}>
-                        {isRecording && (
-                            <View style={styles.activeBadge}>
-                                <View style={styles.recordDot} />
-                                <Text style={styles.activeBadgeText}>ACTIVE</Text>
-                            </View>
-                        )}
-                        <Text style={[
-                            styles.timerText,
-                            isOverLimit && { color: '#E8503A' },
-                            isRecording && !isOverLimit && { color: '#FFFFFF' }
-                        ]}>
+            <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+                {!hasResults && (
+                    <View style={styles.stage}>
+                        <Text style={styles.stageLabel}>
+                            {isRecording ? 'Recording the sermon' : isReview ? 'Recording finished' : 'Ready when the preaching starts'}
+                        </Text>
+                        <Text style={[styles.timer, isOverLimit && { color: colors.accent }]} accessibilityLabel={`Duration ${formatTime(duration)}`}>
                             {formatTime(duration)}
                         </Text>
                         {isOverLimit && (
-                            <Text style={styles.limitWarning}>
-                                Max {maxDuration / 60}m reached for {isPro ? 'Pro' : 'Free'}
-                            </Text>
+                            <Text style={styles.limit}>Max {maxDuration / 60} min reached on the {isPro ? 'Pro' : 'Free'} plan</Text>
                         )}
-                    </View>
 
-                    {!isRecording && isNewRecording && (
-                        <TouchableOpacity style={styles.recordButton} onPress={onStartRecording}>
-                            <IconMic size={32} color="#FFFFFF" />
-                        </TouchableOpacity>
-                    )}
-
-                    {isRecording && (
-                        <TouchableOpacity style={styles.stopButton} onPress={onStopRecording}>
-                            <View style={styles.stopIcon} />
-                        </TouchableOpacity>
-                    )}
-
-                    {!isRecording && !isNewRecording && !transcription && (
-                        <View style={styles.recordActions}>
-                            <TouchableOpacity onPress={onReset} style={styles.deleteButton}>
-                                <IconTrash size={24} color="#999999" />
-                            </TouchableOpacity>
-                            <TouchableOpacity
-                                onPress={onProcess}
-                                disabled={isProcessing}
-                                style={[styles.processButton, isProcessing && styles.processButtonDisabled]}
-                            >
-                                {isProcessing ? (
-                                    <Text style={styles.processButtonText}>Analyzing...</Text>
-                                ) : (
-                                    <>
-                                        <IconCheck size={16} color="#FFFFFF" />
-                                        <Text style={styles.processButtonText}>Analyze Sermon</Text>
-                                    </>
-                                )}
-                            </TouchableOpacity>
+                        <View style={styles.visualizer}>
+                            {isRecording ? (
+                                <AudioVisualizer levels={levels} />
+                            ) : (
+                                <View style={styles.flatline} />
+                            )}
                         </View>
-                    )}
-                </View>
 
+                        <Text style={styles.hint}>
+                            {isRecording
+                                ? 'Keep your phone near the speaker. Your transcript, summary and scriptures appear when you stop.'
+                                : isReview
+                                    ? 'Turn this recording into a transcript, summary and linked scriptures.'
+                                    : `Up to ${Math.round(maxDuration / 60)} minutes per recording on your plan.`}
+                        </Text>
 
+                        <View style={styles.controls}>
+                            {isNewRecording && !isRecording && (
+                                <TouchableOpacity style={styles.bigBtn} onPress={onStartRecording} accessibilityRole="button" accessibilityLabel="Start recording">
+                                    <IconMic size={34} color={colors.onAccent} />
+                                </TouchableOpacity>
+                            )}
+
+                            {isRecording && (
+                                <TouchableOpacity style={styles.bigBtn} onPress={onStopRecording} accessibilityRole="button" accessibilityLabel="Stop recording">
+                                    <View style={styles.stopIcon} />
+                                </TouchableOpacity>
+                            )}
+
+                            {isReview && (
+                                <View style={styles.reviewRow}>
+                                    <TouchableOpacity onPress={onReset} style={styles.discard} accessibilityRole="button" accessibilityLabel="Discard recording">
+                                        <IconTrash size={20} color={colors.muted} />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        onPress={onProcess}
+                                        disabled={isProcessing}
+                                        style={[styles.process, isProcessing && { opacity: 0.7 }]}
+                                        accessibilityRole="button"
+                                    >
+                                        {isProcessing ? (
+                                            <>
+                                                <ActivityIndicator color={colors.onAccent} />
+                                                <Text style={styles.processText}>Transcribing…</Text>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <IconCheck size={18} color={colors.onAccent} />
+                                                <Text style={styles.processText}>Get transcript</Text>
+                                            </>
+                                        )}
+                                    </TouchableOpacity>
+                                </View>
+                            )}
+                        </View>
+                    </View>
+                )}
 
                 {error && (
-                    <View style={styles.errorCard}>
+                    <View style={styles.error}>
                         <Text style={styles.errorText}>{error}</Text>
                     </View>
                 )}
 
-                {/* Results */}
-                {(transcription || summary) && (
-                    <View style={styles.resultsContainer}>
-                        <View style={styles.resultsHeader}>
-                            <Text style={styles.resultsTitle}>AI Analysis Complete</Text>
-                            <View style={styles.resultsActions}>
-                                <TouchableOpacity
-                                    onPress={onReset}
-                                    style={styles.resultsDeleteButton}
-                                >
-                                    <IconTrash size={20} color="#E8503A" />
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                    onPress={onSaveAndFinish}
-                                    style={styles.saveButton}
-                                >
-                                    <IconCheck size={14} color="#FFFFFF" />
-                                    <Text style={styles.saveButtonText}>Save</Text>
-                                </TouchableOpacity>
-                            </View>
+                {hasResults && (
+                    <View>
+                        <Text style={[eyebrow, { color: colors.scripture }]}>TRANSCRIPT READY</Text>
+                        <Text style={styles.resultsTitle}>Name this sermon</Text>
+
+                        <View style={styles.titleInputRow}>
+                            <TextInput
+                                style={styles.titleInput}
+                                value={sermonTitle}
+                                onChangeText={onTitleChange}
+                                placeholder="e.g. Faith That Waits"
+                                placeholderTextColor={colors.faint}
+                                accessibilityLabel="Sermon title"
+                            />
+                            <IconEdit size={18} color={colors.muted} />
                         </View>
 
-                        <View style={styles.titleEditCard}>
-                            <Text style={styles.cardLabel}>SERMON TITLE</Text>
-                            <View style={styles.titleInputContainer}>
-                                <TextInput
-                                    style={styles.titleInput}
-                                    value={sermonTitle}
-                                    onChangeText={onTitleChange}
-                                    placeholder="Enter sermon title..."
-                                    placeholderTextColor="#666666"
-                                />
-                                <IconEdit size={20} color="#E8503A" />
-                            </View>
+                        <TabNavigator activeTab={reviewTab} onTabChange={onTabChange} tabs={['SUMMARY', 'TRANSCRIPTION']} />
+
+                        <View style={styles.card}>
+                            <BibleReferenceHandler
+                                text={(reviewTab === 'SUMMARY' ? summary : transcription) || ''}
+                                onReferencePress={setSelectedVerse}
+                            />
                         </View>
 
-                        <TabNavigator activeTab={activeTab} onTabChange={onTabChange} />
-
-                        {activeTab === 'SUMMARY' ? (
-                            <View style={styles.summaryCard}>
-                                <Text style={styles.cardLabel}>SUMMARY & KEY TAKEAWAYS</Text>
-                                <BibleReferenceHandler
-                                    text={summary || ''}
-                                    onReferencePress={handleReferencePress}
-                                />
-                            </View>
-                        ) : (
-                            <View style={styles.transcriptionCard}>
-                                <Text style={styles.cardLabel}>SERMON TRANSCRIPT</Text>
-                                <BibleReferenceHandler
-                                    text={transcription || ''}
-                                    onReferencePress={handleReferencePress}
-                                />
-                            </View>
-                        )}
+                        <View style={styles.resultActions}>
+                            <TouchableOpacity onPress={onReset} style={styles.discard} accessibilityRole="button" accessibilityLabel="Discard sermon">
+                                <IconTrash size={20} color={colors.accent} />
+                            </TouchableOpacity>
+                            <TouchableOpacity onPress={onSaveAndFinish} style={styles.save} accessibilityRole="button">
+                                <IconCheck size={18} color={colors.onPaper} />
+                                <Text style={styles.saveText}>Save sermon</Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
                 )}
             </ScrollView>
@@ -230,270 +224,72 @@ export const SermonRecorder: React.FC<SermonRecorderProps> = ({
 };
 
 const styles = StyleSheet.create({
-    viewContainer: {
-        flex: 1,
-        paddingHorizontal: 24,
-        paddingTop: 32,
-        paddingBottom: 0,
+    viewContainer: { flex: 1, paddingHorizontal: 20, paddingTop: 16, backgroundColor: colors.bg },
+    flex: { flex: 1 },
+    scroll: { paddingBottom: 120, flexGrow: 1 },
+    header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
+    iconBtn: {
+        width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface,
+        alignItems: 'center', justifyContent: 'center',
     },
-    recordHeader: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 32,
-        gap: 12,
+    pill: {
+        height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: colors.surfaceRaised,
+        flexDirection: 'row', alignItems: 'center', gap: 8,
     },
-    backButton: {
-        width: 40,
-        height: 40,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginLeft: -8,
-    },
-    recordTitle: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
-    },
-    recordContent: {
-        flex: 1,
-    },
-    recordContentPadding: {
-        paddingBottom: 120,
-    },
-    recordingCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 24,
-        padding: 32,
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: 300,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.4,
-        shadowRadius: 12,
-        elevation: 12,
-        marginBottom: 24,
-        overflow: 'hidden',
-    },
-    timerDisplay: {
-        marginBottom: 32,
-        alignItems: 'center',
-        zIndex: 10,
-    },
-    timerText: {
-        fontSize: 56,
-        fontWeight: '300',
-        color: '#FFFFFF',
+    pillLive: { backgroundColor: colors.accentGlowInner },
+    pillDot: { width: 8, height: 8, borderRadius: 4 },
+    pillText: { fontSize: 12, fontWeight: '600', letterSpacing: 0.8, color: colors.text, fontFamily: fonts.sans },
+
+    stage: { alignItems: 'center', paddingTop: 20 },
+    stageLabel: { fontSize: 13, color: colors.muted, fontFamily: fonts.sans },
+    timer: {
+        marginTop: 6, fontFamily: fonts.serif, fontSize: 72, lineHeight: 78, color: colors.text,
         fontVariant: ['tabular-nums'],
     },
-    limitWarning: {
-        color: '#E8503A',
-        fontSize: 14,
-        fontWeight: 'bold',
-        marginTop: 8,
+    limit: { marginTop: 4, fontSize: 13, color: colors.accent, fontWeight: '600', fontFamily: fonts.sans },
+    visualizer: { marginTop: 18, height: 120, alignSelf: 'stretch', justifyContent: 'center', alignItems: 'center' },
+    flatline: { height: 2, alignSelf: 'stretch', marginHorizontal: 24, backgroundColor: colors.line, borderRadius: 1 },
+    hint: {
+        marginTop: 18, fontSize: 14, lineHeight: 21, color: colors.muted, textAlign: 'center',
+        paddingHorizontal: 12, fontFamily: fonts.sans,
     },
-    activeBadge: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        backgroundColor: 'rgba(232, 80, 58, 0.15)',
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        borderRadius: 12,
-        marginBottom: 16,
-        gap: 6,
-        borderWidth: 1,
-        borderColor: 'rgba(232, 80, 58, 0.3)',
+    controls: { marginTop: 32, alignItems: 'center' },
+    bigBtn: {
+        width: 96, height: 96, borderRadius: 48, backgroundColor: colors.accent,
+        alignItems: 'center', justifyContent: 'center', borderWidth: 10, borderColor: colors.accentGlowInner,
     },
-    recordDot: {
-        width: 8,
-        height: 8,
-        borderRadius: 4,
-        backgroundColor: '#E8503A',
+    stopIcon: { width: 26, height: 26, borderRadius: 6, backgroundColor: colors.onAccent },
+    reviewRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    discard: {
+        width: 56, height: 56, borderRadius: 28, backgroundColor: colors.surface,
+        alignItems: 'center', justifyContent: 'center',
     },
-    activeBadgeText: {
-        color: '#E8503A',
-        fontSize: 12,
-        fontWeight: '900',
-        letterSpacing: 1.5,
+    process: {
+        height: 56, paddingHorizontal: 24, borderRadius: 28, backgroundColor: colors.accent,
+        flexDirection: 'row', alignItems: 'center', gap: 10,
     },
-    recordButton: {
-        width: 80,
-        height: 80,
-        borderRadius: 40,
-        backgroundColor: '#E8503A',
-        justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: '#E8503A',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 8,
-    },
-    stopButton: {
-        width: 80,
-        height: 80,
-        borderRadius: 40,
-        backgroundColor: '#FFFFFF',
-        justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 8,
-    },
-    stopIcon: {
-        width: 32,
-        height: 32,
-        backgroundColor: '#E8503A',
-        borderRadius: 4,
-    },
-    recordActions: {
-        flexDirection: 'row',
-        gap: 24,
-        alignItems: 'center',
-    },
-    deleteButton: {
-        width: 48,
-        height: 48,
-        borderRadius: 24,
-        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-        justifyContent: 'center',
-        alignItems: 'center',
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-    },
-    processButton: {
-        flex: 1,
-        height: 48,
-        borderRadius: 24,
-        backgroundColor: '#E8503A',
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-        gap: 8,
-        paddingHorizontal: 20,
-    },
-    processButtonDisabled: {
-        opacity: 0.6,
-    },
-    processButtonText: {
-        color: '#FFFFFF',
-        fontSize: 14,
-        fontWeight: 'bold',
-        letterSpacing: 0.3,
-    },
+    processText: { color: colors.onAccent, fontSize: 16, fontWeight: '600', fontFamily: fonts.sans },
 
-    errorCard: {
-        backgroundColor: 'rgba(232, 80, 58, 0.1)',
-        borderRadius: 16,
-        padding: 16,
-        marginBottom: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(232, 80, 58, 0.2)',
+    error: {
+        marginTop: 20, borderRadius: radius.md, borderWidth: 1, borderColor: colors.accent,
+        backgroundColor: colors.accentGlowOuter, padding: 14,
     },
-    errorText: {
-        color: '#E8503A',
-        fontSize: 14,
-        textAlign: 'center',
-    },
-    resultsContainer: {
-        gap: 16,
-    },
-    resultsHeader: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 16,
-    },
-    resultsTitle: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
-        flex: 1,
-        marginRight: 12,
-    },
-    saveButton: {
-        backgroundColor: '#E8503A',
-        borderRadius: 8,
-        paddingVertical: 10,
-        paddingHorizontal: 16,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 6,
-    },
-    saveButtonText: {
-        fontSize: 14,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
-    },
-    titleEditCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
-        marginBottom: 16,
-    },
-    cardLabel: {
-        fontSize: 12,
-        fontWeight: 'bold',
-        color: '#E8503A',
-        letterSpacing: 1,
-        marginBottom: 8,
-    },
-    titleInputContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: 4,
+    errorText: { color: colors.text, fontSize: 14, textAlign: 'center', fontFamily: fonts.sans },
+
+    resultsTitle: { marginTop: 6, fontFamily: fonts.serif, fontSize: 34, lineHeight: 38, color: colors.text },
+    titleInputRow: {
+        marginTop: 14, marginBottom: 20, height: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line,
+        backgroundColor: colors.surface, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10,
     },
     titleInput: {
-        flex: 1,
-        fontSize: 18,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
-        padding: 0,
-        marginRight: 12,
+        flex: 1, height: 52, color: colors.text, fontSize: 16, fontFamily: fonts.sans,
+        ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : null),
     },
-    resultsActions: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
+    card: { backgroundColor: colors.surface, borderRadius: radius.lg, padding: 18 },
+    resultActions: { marginTop: 20, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    save: {
+        flex: 1, height: 56, borderRadius: 28, backgroundColor: colors.paper,
+        flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
     },
-    resultsDeleteButton: {
-        width: 44,
-        height: 44,
-        borderRadius: 12,
-        backgroundColor: 'rgba(232, 80, 58, 0.1)',
-        borderWidth: 1,
-        borderColor: 'rgba(232, 80, 58, 0.2)',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    summaryCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
-        marginBottom: 16,
-    },
-    transcriptionCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 24,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
-    },
-    summaryText: {
-        fontSize: 16,
-        lineHeight: 24,
-        color: '#CCCCCC',
-    },
-    transcriptionText: {
-        fontSize: 16,
-        lineHeight: 24,
-        color: '#CCCCCC',
-    },
+    saveText: { color: colors.onPaper, fontSize: 16, fontWeight: '600', fontFamily: fonts.sans },
 });

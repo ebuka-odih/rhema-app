@@ -4,7 +4,7 @@ import { useSession, signOut } from '../services/auth';
 import {
   IconUser, IconSettings, IconBell, IconLock,
   IconShield, IconStar, IconLogout,
-  IconChevronRight, IconArrowLeft, IconShare
+  IconChevronRight, IconArrowLeft, IconShare, IconJourney
 } from '../components/Icons';
 import QRCodeScreen from './QRCodeScreen';
 
@@ -17,6 +17,7 @@ import AboutScreen from './settings/AboutScreen';
 import TermsOfServiceScreen from './settings/TermsOfServiceScreen';
 import PrivacyPolicyScreen from './settings/PrivacyPolicyScreen';
 import { useSubscription } from '../context/SubscriptionContext';
+import { fonts } from '../theme/tokens';
 
 const SettingsItem: React.FC<{
   icon: React.ReactNode;
@@ -39,7 +40,7 @@ const SettingsItem: React.FC<{
     </View>
     <View style={styles.settingsItemRight}>
       {value && <Text style={styles.settingsValue}>{value}</Text>}
-      {showChevron && <IconChevronRight size={20} color="#666666" />}
+      {showChevron && <IconChevronRight size={20} color="#8A8279" />}
     </View>
   </TouchableOpacity>
 );
@@ -49,9 +50,11 @@ type SettingsView = 'MAIN' | 'PERSONAL_INFO' | 'SECURITY' | 'SUBSCRIPTION' | 'NO
 interface MoreScreenProps {
   entryView?: SettingsView | null;
   onEntryViewHandled?: () => void;
+  /** Opens journaling, prayer and fasting (the former Journey tab). */
+  onOpenJourney?: () => void;
 }
 
-const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHandled }) => {
+const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHandled, onOpenJourney }) => {
   const { data: session } = useSession();
   const { isPro } = useSubscription();
   const user = session?.user;
@@ -94,7 +97,7 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Profile</Text>
+        <Text style={styles.title}>You</Text>
       </View>
 
       <ScrollView
@@ -114,7 +117,7 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
               <Text style={styles.userEmail}>{user?.email || 'No email'}</Text>
               <View style={styles.badgeContainer}>
                 <View style={[styles.badge, isPro ? styles.proBadge : styles.freeBadge]}>
-                  <IconStar size={12} color={isPro ? '#FFD700' : '#666666'} />
+                  <IconStar size={12} color={isPro ? '#FFD700' : '#8A8279'} />
                   <Text style={[styles.badgeText, isPro ? styles.proBadgeText : styles.freeBadgeText]}>
                     {isPro ? 'PRO MEMBER' : 'FREE PLAN'}
                   </Text>
@@ -124,24 +127,37 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
           </View>
         </View>
 
+        {onOpenJourney && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Your Journey</Text>
+            <View style={styles.sectionCard}>
+              <SettingsItem
+                icon={<IconJourney size={20} color="#F4EFE8" />}
+                label="Journal, prayer & fasting"
+                onPress={onOpenJourney}
+              />
+            </View>
+          </View>
+        )}
+
         {/* Account Section */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Account Settings</Text>
           <View style={styles.sectionCard}>
             <SettingsItem
-              icon={<IconUser size={20} color="#FFFFFF" />}
+              icon={<IconUser size={20} color="#F4EFE8" />}
               label="Personal Information"
               onPress={() => navigateTo('PERSONAL_INFO')}
             />
             <View style={styles.divider} />
             <SettingsItem
-              icon={<IconLock size={20} color="#FFFFFF" />}
+              icon={<IconLock size={20} color="#F4EFE8" />}
               label="Password & Security"
               onPress={() => navigateTo('SECURITY')}
             />
             <View style={styles.divider} />
             <SettingsItem
-              icon={<IconStar size={20} color="#FFFFFF" />}
+              icon={<IconStar size={20} color="#F4EFE8" />}
               label="Subscription Plan"
               value={isPro ? 'Rhema Daily Pro' : 'Free'}
               onPress={() => navigateTo('SUBSCRIPTION')}
@@ -154,13 +170,13 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
           <Text style={styles.sectionTitle}>Preferences</Text>
           <View style={styles.sectionCard}>
             <SettingsItem
-              icon={<IconBell size={20} color="#FFFFFF" />}
+              icon={<IconBell size={20} color="#F4EFE8" />}
               label="Notifications"
               onPress={() => navigateTo('NOTIFICATIONS')}
             />
             <View style={styles.divider} />
             <SettingsItem
-              icon={<IconShield size={20} color="#FFFFFF" />}
+              icon={<IconShield size={20} color="#F4EFE8" />}
               label="Privacy & Permissions"
               onPress={() => navigateTo('PRIVACY')}
             />
@@ -172,13 +188,13 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
           <Text style={styles.sectionTitle}>Support & About</Text>
           <View style={styles.sectionCard}>
             <SettingsItem
-              icon={<IconShare size={20} color="#FFFFFF" />}
+              icon={<IconShare size={20} color="#F4EFE8" />}
               label="Share App"
               onPress={() => navigateTo('QR_CODE')}
             />
             <View style={styles.divider} />
             <SettingsItem
-              icon={<IconStar size={20} color="#FFFFFF" />}
+              icon={<IconStar size={20} color="#F4EFE8" />}
               label="About Rhema Daily"
               onPress={() => navigateTo('ABOUT')}
             />
@@ -216,17 +232,17 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
   },
   title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: '#FFFFFF',
-    letterSpacing: -0.5,
+    fontSize: 38,
+    fontWeight: '400',
+    color: '#F4EFE8',
+    fontFamily: fonts.serif,
   },
   content: {
     padding: 20,
     paddingBottom: 40,
   },
   profileCard: {
-    backgroundColor: '#111111',
+    backgroundColor: '#161412',
     borderRadius: 24,
     padding: 24,
     marginBottom: 32,
@@ -242,7 +258,7 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: '#1A1A1A',
+    backgroundColor: '#161412',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 2,
@@ -251,7 +267,7 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#F4EFE8',
   },
   userInfo: {
     flex: 1,
@@ -260,11 +276,11 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#F4EFE8',
   },
   userEmail: {
     fontSize: 14,
-    color: '#999999',
+    color: '#A39B91',
     marginBottom: 8,
   },
   badgeContainer: {
@@ -297,7 +313,7 @@ const styles = StyleSheet.create({
     color: '#E8503A',
   },
   freeBadgeText: {
-    color: '#666666',
+    color: '#8A8279',
   },
   section: {
     marginBottom: 24,
@@ -305,14 +321,14 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#666666',
+    color: '#8A8279',
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 12,
     marginLeft: 4,
   },
   sectionCard: {
-    backgroundColor: '#111111',
+    backgroundColor: '#161412',
     borderRadius: 20,
     overflow: 'hidden',
     borderWidth: 1,
@@ -323,7 +339,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#111111',
+    backgroundColor: '#161412',
   },
   settingsItemLeft: {
     flexDirection: 'row',
@@ -334,7 +350,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#1A1A1A',
+    backgroundColor: '#161412',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -343,7 +359,7 @@ const styles = StyleSheet.create({
   },
   settingsLabel: {
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#F4EFE8',
     fontWeight: '500',
   },
   dangerText: {
@@ -356,7 +372,7 @@ const styles = StyleSheet.create({
   },
   settingsValue: {
     fontSize: 14,
-    color: '#666666',
+    color: '#8A8279',
   },
   divider: {
     height: 1,
@@ -365,7 +381,7 @@ const styles = StyleSheet.create({
   },
   versionText: {
     fontSize: 12,
-    color: '#333333',
+    color: '#2A2622',
     textAlign: 'center',
     marginTop: 20,
   },

@@ -13,7 +13,7 @@ export const DashboardSection: React.FC<DashboardSectionProps> = ({ journalEntri
                 <View style={styles.streakHeader}>
                     <View style={styles.streakHeaderLeft}>
                         <View style={styles.fireIconContainer}>
-                            <IconFire size={20} color="#FFFFFF" />
+                            <IconFire size={20} color="#F4EFE8" />
                         </View>
                         <View>
                             <Text style={styles.streakTitle}>Consistency</Text>
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
         marginBottom: 32,
     },
     streakCard: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         borderRadius: 28,
         padding: 24,
         overflow: 'hidden',
@@ -87,12 +87,12 @@ const styles = StyleSheet.create({
     streakTitle: {
         fontSize: 18,
         fontWeight: '800',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 2,
     },
     streakSubtitle: {
         fontSize: 13,
-        color: '#666666',
+        color: '#8A8279',
         fontWeight: '500',
     },
     streakBadge: {
@@ -129,13 +129,13 @@ const styles = StyleSheet.create({
     statValue: {
         fontSize: 26,
         fontWeight: '900',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         marginBottom: 4,
         letterSpacing: -0.5,
     },
     statLabel: {
         fontSize: 10,
-        color: '#555555',
+        color: '#3A3530',
         fontWeight: '700',
         textTransform: 'uppercase',
         letterSpacing: 1,

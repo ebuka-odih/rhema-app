@@ -119,7 +119,7 @@ export const PrayerLog: React.FC<PrayerLogProps> = ({
                             <Text style={styles.prayerLogSubtitle}>Bring your request to God</Text>
                         </View>
                         <TouchableOpacity onPress={handleClose} style={styles.closeButton}>
-                            <IconClose size={20} color="#999999" />
+                            <IconClose size={20} color="#A39B91" />
                         </TouchableOpacity>
                     </View>
 
@@ -148,7 +148,7 @@ export const PrayerLog: React.FC<PrayerLogProps> = ({
                             <View style={styles.settingRow}>
                                 <View style={styles.settingInfo}>
                                     <View style={styles.iconBadge}>
-                                        <IconBell size={16} color={reminderEnabled ? '#FFFFFF' : '#999999'} />
+                                        <IconBell size={16} color={reminderEnabled ? '#F4EFE8' : '#A39B91'} />
                                     </View>
                                     <View>
                                         <Text style={styles.settingTitle}>Daily Reminder</Text>
@@ -158,9 +158,9 @@ export const PrayerLog: React.FC<PrayerLogProps> = ({
                                 <Switch
                                     value={reminderEnabled}
                                     onValueChange={toggleReminder}
-                                    trackColor={{ false: '#333', true: '#E8503A' }}
-                                    thumbColor={'#FFFFFF'}
-                                    ios_backgroundColor="#333"
+                                    trackColor={{ false: '#2A2622', true: '#E8503A' }}
+                                    thumbColor={'#F4EFE8'}
+                                    ios_backgroundColor="#2A2622"
                                 />
                             </View>
 
@@ -189,7 +189,7 @@ export const PrayerLog: React.FC<PrayerLogProps> = ({
                                         is24Hour={false}
                                         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
                                         onChange={handleTimeChange}
-                                        textColor="#FFFFFF"
+                                        textColor="#F4EFE8"
                                     />
                                     {Platform.OS === 'ios' && (
                                         <TouchableOpacity
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
         padding: 16,
     },
     prayerLogCard: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 28,
         padding: 0,
         width: '100%',
@@ -288,19 +288,19 @@ const styles = StyleSheet.create({
     prayerLogTitle: {
         fontSize: 22,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: -0.5,
     },
     prayerLogSubtitle: {
         fontSize: 14,
-        color: '#666666',
+        color: '#8A8279',
         marginTop: 4,
     },
     closeButton: {
         width: 36,
         height: 36,
         borderRadius: 18,
-        backgroundColor: '#252525',
+        backgroundColor: '#1F1C19',
         justifyContent: 'center',
         alignItems: 'center',
     },
@@ -311,10 +311,10 @@ const styles = StyleSheet.create({
         marginBottom: 24,
     },
     todoInput: {
-        backgroundColor: '#252525',
+        backgroundColor: '#1F1C19',
         borderRadius: 16,
         padding: 16,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         lineHeight: 24,
         minHeight: 120,
@@ -323,11 +323,11 @@ const styles = StyleSheet.create({
     },
     charCount: {
         alignSelf: 'flex-end',
-        color: '#666666',
+        color: '#8A8279',
         fontSize: 12,
     },
     settingsContainer: {
-        backgroundColor: '#252525',
+        backgroundColor: '#1F1C19',
         borderRadius: 20,
         padding: 16,
         marginBottom: 24,
@@ -347,25 +347,25 @@ const styles = StyleSheet.create({
         width: 36,
         height: 36,
         borderRadius: 12,
-        backgroundColor: '#333333',
+        backgroundColor: '#2A2622',
         justifyContent: 'center',
         alignItems: 'center',
     },
     settingTitle: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     settingDesc: {
         fontSize: 12,
-        color: '#888888',
+        color: '#A39B91',
         marginTop: 2,
     },
     timeSelector: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        backgroundColor: '#333333',
+        backgroundColor: '#2A2622',
         paddingVertical: 12,
         paddingHorizontal: 16,
         borderRadius: 12,
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
     },
     pickerContainer: {
         marginTop: 10,
-        backgroundColor: '#222',
+        backgroundColor: '#1F1C19',
         borderRadius: 12,
         overflow: 'hidden',
     },
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         padding: 12,
         borderTopWidth: 1,
-        borderTopColor: '#333',
+        borderTopColor: '#2A2622',
     },
     donePickerText: {
         color: '#E8503A',
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
     sectionLabel: {
         fontSize: 12,
         fontWeight: '700',
-        color: '#666666',
+        color: '#8A8279',
         marginBottom: 12,
         letterSpacing: 1,
     },
@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
     },
     statusButton: {
         flex: 1,
-        backgroundColor: '#252525',
+        backgroundColor: '#1F1C19',
         borderRadius: 16,
         paddingVertical: 14,
         alignItems: 'center',
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
     },
     statusButtonActive: {
-        backgroundColor: '#252525',
+        backgroundColor: '#1F1C19',
         borderColor: '#E8503A',
     },
     statusButtonActiveDone: {
@@ -443,16 +443,16 @@ const styles = StyleSheet.create({
         width: 8,
         height: 8,
         borderRadius: 4,
-        backgroundColor: '#666666',
+        backgroundColor: '#8A8279',
         marginRight: 8,
     },
     statusButtonText: {
-        color: '#888888',
+        color: '#A39B91',
         fontSize: 14,
         fontWeight: '600',
     },
     statusButtonTextActive: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     statusButtonTextActiveDone: {
         color: '#4CAF50',
@@ -472,7 +472,7 @@ const styles = StyleSheet.create({
         shadowOpacity: 0,
     },
     saveLogButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         fontWeight: 'bold',
         letterSpacing: 0.5,

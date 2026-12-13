@@ -72,14 +72,14 @@ export const BibleSearchModal: React.FC<BibleSearchModalProps> = ({
                 <View style={styles.contentContainer}>
                     <View style={styles.header}>
                         <TouchableOpacity onPress={onClose} style={styles.backButton}>
-                            <IconChevronLeft size={24} color="#FFFFFF" />
+                            <IconChevronLeft size={24} color="#F4EFE8" />
                         </TouchableOpacity>
                         <View style={styles.searchContainer}>
-                            <IconSearch size={20} color="#666666" />
+                            <IconSearch size={20} color="#8A8279" />
                             <TextInput
                                 style={styles.searchInput}
                                 placeholder="Search Chapter, Verses, Words..."
-                                placeholderTextColor="#666666"
+                                placeholderTextColor="#8A8279"
                                 value={query}
                                 onChangeText={setQuery}
                                 autoFocus={true}
@@ -150,7 +150,7 @@ export const BibleSearchModal: React.FC<BibleSearchModalProps> = ({
 const styles = StyleSheet.create({
     modalContainer: {
         flex: 1,
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
     },
     contentContainer: {
         flex: 1,
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 12,
         paddingHorizontal: 12,
         height: 48,
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
     },
     searchInput: {
         flex: 1,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         marginLeft: 8,
     },
@@ -193,7 +193,7 @@ const styles = StyleSheet.create({
         paddingVertical: 8,
         paddingHorizontal: 20,
         borderRadius: 20,
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderWidth: 1,
         borderColor: 'rgba(255, 255, 255, 0.05)',
     },
@@ -202,13 +202,13 @@ const styles = StyleSheet.create({
         borderColor: '#E8503A',
     },
     filterTabText: {
-        color: '#999999',
+        color: '#A39B91',
         fontSize: 12,
         fontWeight: 'bold',
         letterSpacing: 0.5,
     },
     filterTabTextActive: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     centerContainer: {
         flex: 1,
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 40,
     },
     loadingText: {
-        color: '#666666',
+        color: '#8A8279',
         marginTop: 16,
         fontSize: 14,
     },
@@ -233,7 +233,7 @@ const styles = StyleSheet.create({
         letterSpacing: 1,
     },
     resultItem: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 16,
         padding: 16,
         marginBottom: 12,
@@ -249,39 +249,39 @@ const styles = StyleSheet.create({
     resultReference: {
         fontSize: 14,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     resultVersion: {
         fontSize: 10,
-        color: '#666666',
+        color: '#8A8279',
         fontWeight: 'bold',
     },
     resultText: {
         fontSize: 15,
-        color: '#CCCCCC',
+        color: '#D9D2C8',
         lineHeight: 22,
     },
     noResultsText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 18,
         fontWeight: 'bold',
         marginBottom: 8,
         textAlign: 'center',
     },
     noResultsSub: {
-        color: '#666666',
+        color: '#8A8279',
         fontSize: 14,
         textAlign: 'center',
     },
     initialText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 20,
         fontWeight: 'bold',
         marginTop: 16,
         marginBottom: 8,
     },
     initialSub: {
-        color: '#666666',
+        color: '#8A8279',
         fontSize: 14,
         textAlign: 'center',
     }

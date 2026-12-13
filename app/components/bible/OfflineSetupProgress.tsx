@@ -48,11 +48,11 @@ export const OfflineSetupProgress: React.FC<OfflineSetupProgressProps> = ({ visi
                                     step.status === 'loading' && styles.statusIconLoading,
                                 ]}>
                                     {step.status === 'completed' ? (
-                                        <IconCheck size={14} color="#FFFFFF" />
+                                        <IconCheck size={14} color="#F4EFE8" />
                                     ) : step.status === 'loading' ? (
-                                        <ActivityIndicator size="small" color="#FFFFFF" />
+                                        <ActivityIndicator size="small" color="#F4EFE8" />
                                     ) : step.status === 'error' ? (
-                                        <IconClose size={14} color="#FFFFFF" />
+                                        <IconClose size={14} color="#F4EFE8" />
                                     ) : (
                                         <View style={styles.dot} />
                                     )}
@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     },
     container: {
         width: '100%',
-        backgroundColor: '#FFFFFF', // Matching white background from user screenshot
+        backgroundColor: '#F4EFE8', // Matching white background from user screenshot
         borderRadius: 16,
         padding: 24,
     },
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     },
     subtitle: {
         fontSize: 14,
-        color: '#333333',
+        color: '#2A2622',
         textAlign: 'center',
         marginBottom: 32,
         lineHeight: 20,
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     },
     stepLabel: {
         fontSize: 16,
-        color: '#666666',
+        color: '#8A8279',
         flex: 1,
     },
     stepLabelCompleted: {
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
         width: 6,
         height: 6,
         borderRadius: 3,
-        backgroundColor: '#999999',
+        backgroundColor: '#A39B91',
     },
     errorText: {
         color: '#E8503A',
@@ -189,18 +189,18 @@ const styles = StyleSheet.create({
         borderRadius: 10,
     },
     retryButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 14,
         fontWeight: '700',
     },
     closeButton: {
-        backgroundColor: '#111111',
+        backgroundColor: '#161412',
         paddingVertical: 10,
         paddingHorizontal: 24,
         borderRadius: 10,
     },
     closeButtonText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 14,
         fontWeight: '600',
     }
