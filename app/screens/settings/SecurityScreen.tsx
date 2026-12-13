@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Switch, Alert, ActivityIndicator, Modal } from 'react-native';
-import { IconArrowLeft, IconLock, IconShield } from '../../components/Icons';
+import { IconLock, IconShield } from '../../components/Icons';
 import { authService } from '../../services/auth';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors } from '../../theme/tokens';
 
 const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     const [modalVisible, setModalVisible] = useState(false);
@@ -38,20 +40,14 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#F4EFE8" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Security</Text>
-                <View style={{ width: 40 }} />
-            </View>
+            <SettingsHeader title="Security" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 <Text style={styles.sectionHeader}>Password</Text>
                 <View style={styles.card}>
                     <TouchableOpacity style={styles.item} onPress={() => setModalVisible(true)}>
                         <View style={styles.itemLeft}>
-                            <IconLock size={20} color="#E8503A" />
+                            <IconLock size={20} color={colors.accent} />
                             <Text style={styles.itemText}>Change Password</Text>
                         </View>
                         <Text style={styles.itemValue}>Update your password</Text>
@@ -72,7 +68,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <TextInput
                                 style={styles.modalInput}
                                 placeholder="Current Password"
-                                placeholderTextColor="#8A8279"
+                                placeholderTextColor={colors.faint}
                                 secureTextEntry
                                 value={passwords.current}
                                 onChangeText={(text) => setPasswords({ ...passwords, current: text })}
@@ -80,7 +76,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <TextInput
                                 style={styles.modalInput}
                                 placeholder="New Password"
-                                placeholderTextColor="#8A8279"
+                                placeholderTextColor={colors.faint}
                                 secureTextEntry
                                 value={passwords.new}
                                 onChangeText={(text) => setPasswords({ ...passwords, new: text })}
@@ -88,7 +84,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             <TextInput
                                 style={styles.modalInput}
                                 placeholder="Confirm New Password"
-                                placeholderTextColor="#8A8279"
+                                placeholderTextColor={colors.faint}
                                 secureTextEntry
                                 value={passwords.confirm}
                                 onChangeText={(text) => setPasswords({ ...passwords, confirm: text })}
@@ -106,7 +102,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                     onPress={handleChangePassword}
                                     disabled={loading}
                                 >
-                                    {loading ? <ActivityIndicator color="#F4EFE8" /> : <Text style={styles.saveButtonText}>Update</Text>}
+                                    {loading ? <ActivityIndicator color={colors.text} /> : <Text style={styles.saveButtonText}>Update</Text>}
                                 </TouchableOpacity>
                             </View>
                         </View>
@@ -117,15 +113,17 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <View style={styles.card}>
                     <View style={styles.item}>
                         <View style={styles.itemLeft}>
-                            <IconShield size={20} color="#E8503A" />
+                            <IconShield size={20} color={colors.accent} />
                             <View>
                                 <Text style={styles.itemText}>Biometric Login</Text>
                                 <Text style={styles.itemSubtext}>Use FaceID or Fingerprint</Text>
                             </View>
                         </View>
                         <Switch
-                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
-                            thumbColor="#F4EFE8"
+                            trackColor={{ false: colors.line, true: colors.accent }}
+                            thumbColor={colors.text}
+                            // react-native-web paints the 'on' knob teal unless told otherwise.
+                            {...({ activeThumbColor: colors.text } as object)}
                             value={biometricEnabled}
                             onValueChange={setBiometricEnabled}
                         />
@@ -162,28 +160,7 @@ const SecurityScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#161412',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#F4EFE8',
+        backgroundColor: colors.bg,
     },
     content: {
         padding: 24,
@@ -191,18 +168,18 @@ const styles = StyleSheet.create({
     sectionHeader: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#8A8279',
+        color: colors.faint,
         textTransform: 'uppercase',
         letterSpacing: 1,
         marginBottom: 12,
         marginLeft: 4,
     },
     card: {
-        backgroundColor: '#161412',
+        backgroundColor: colors.surface,
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
+        borderColor: colors.lineSoft,
         marginBottom: 24,
     },
     item: {
@@ -220,16 +197,16 @@ const styles = StyleSheet.create({
     itemText: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#F4EFE8',
+        color: colors.text,
     },
     itemSubtext: {
         fontSize: 12,
-        color: '#8A8279',
+        color: colors.faint,
         marginTop: 2,
     },
     itemValue: {
         fontSize: 12,
-        color: '#3A3530',
+        color: colors.disabled,
     },
     divider: {
         height: 1,
@@ -252,7 +229,7 @@ const styles = StyleSheet.create({
         borderColor: 'rgba(232, 80, 58, 0.2)',
     },
     logoutAllButtonText: {
-        color: '#E8503A',
+        color: colors.accent,
         fontSize: 16,
         fontWeight: '700',
     },
@@ -263,27 +240,27 @@ const styles = StyleSheet.create({
         padding: 24,
     },
     modalContent: {
-        backgroundColor: '#161412',
+        backgroundColor: colors.surface,
         borderRadius: 24,
         padding: 24,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.1)',
+        borderColor: colors.line,
     },
     modalTitle: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#F4EFE8',
+        color: colors.text,
         marginBottom: 20,
         textAlign: 'center',
     },
     modalInput: {
-        backgroundColor: '#161412',
+        backgroundColor: colors.surface,
         borderRadius: 12,
         padding: 16,
-        color: '#F4EFE8',
+        color: colors.text,
         marginBottom: 12,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.05)',
+        borderColor: colors.lineSoft,
     },
     modalButtons: {
         flexDirection: 'row',
@@ -298,17 +275,17 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     cancelButton: {
-        backgroundColor: '#1F1C19',
+        backgroundColor: colors.surfaceRaised,
     },
     saveButton: {
-        backgroundColor: '#E8503A',
+        backgroundColor: colors.accent,
     },
     cancelButtonText: {
-        color: '#A39B91',
+        color: colors.muted,
         fontWeight: '600',
     },
     saveButtonText: {
-        color: '#F4EFE8',
+        color: colors.text,
         fontWeight: 'bold',
     },
 });

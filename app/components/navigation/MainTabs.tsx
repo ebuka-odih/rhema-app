@@ -5,9 +5,9 @@ import { colors } from '../../theme/tokens';
 import { TabBar } from './TabBar';
 import { useRecording } from '../../context/RecordingContext';
 import { GlobalRecordingBar } from '../sermons/GlobalRecordingBar';
+import { notificationService } from '../../services/notificationService';
 
 import HomeScreen from '../../screens/HomeScreen';
-import JourneyScreen from '../../screens/JourneyScreen';
 import RecordScreen from '../../screens/RecordScreen';
 import BibleScreen, { BibleOrigin } from '../../screens/BibleScreen';
 import MoreScreen from '../../screens/MoreScreen';
@@ -34,10 +34,7 @@ export const MainTabs: React.FC<MainTabsProps> = ({ homeSignal }) => {
     const [activeTab, setActiveTab] = useState<Tab>(Tab.HOME);
     const [listRequested, setListRequested] = useState(false);
     const [moreEntryView, setMoreEntryView] = useState<'SUBSCRIPTION' | null>(null);
-    const [previousTab, setPreviousTab] = useState<Tab | null>(null);
     const [bibleNav, setBibleNav] = useState<BibleNavState>({});
-    const [isJournalEditorOpen, setIsJournalEditorOpen] = useState(false);
-    const [journalInitialData, setJournalInitialData] = useState<{ title: string; content: string } | null>(null);
 
     // One-shot requests into the sermon screen; it clears them once handled.
     const [recordRequested, setRecordRequested] = useState(false);
@@ -46,6 +43,12 @@ export const MainTabs: React.FC<MainTabsProps> = ({ homeSignal }) => {
     React.useEffect(() => {
         if (homeSignal) setActiveTab(Tab.HOME);
     }, [homeSignal]);
+
+    // Prayer and fasting were removed from the app: stop any reminders an older version scheduled.
+    React.useEffect(() => {
+        notificationService.syncPrayerReminders([]).catch(() => {});
+        notificationService.cancelFastingReminder().catch(() => {});
+    }, []);
 
     const startRecording = () => {
         setActiveTab(Tab.RECORD);
@@ -92,33 +95,6 @@ export const MainTabs: React.FC<MainTabsProps> = ({ homeSignal }) => {
                             setBibleNav((s) => ({ ...s, origin: undefined }));
                             if (id) openSermonById(id);
                         } : undefined}
-                        onNavigateNote={(content) => {
-                            setPreviousTab(Tab.BIBLE);
-                            setActiveTab(Tab.JOURNEY);
-                            setIsJournalEditorOpen(true);
-                            if (content) {
-                                setJournalInitialData({ title: 'Bible Study Note', content });
-                            }
-                        }}
-                    />
-                );
-            case Tab.JOURNEY:
-                return (
-                    <JourneyScreen
-                        onNavigateGlobal={(screen) => setActiveTab(screen as Tab)}
-                        initialView={isJournalEditorOpen ? 'journal_editor' : 'home'}
-                        initialData={journalInitialData}
-                        onEditorStateChange={(isOpen) => {
-                            setIsJournalEditorOpen(isOpen);
-                            if (!isOpen) {
-                                setJournalInitialData(null);
-                                if (previousTab === Tab.BIBLE) {
-                                    setActiveTab(Tab.BIBLE);
-                                    setPreviousTab(null);
-                                }
-                            }
-                        }}
-                        onNavigateToBible={(book, chapter, verse) => goToBible(book, chapter, verse)}
                     />
                 );
             case Tab.MORE:
@@ -126,7 +102,6 @@ export const MainTabs: React.FC<MainTabsProps> = ({ homeSignal }) => {
                     <MoreScreen
                         entryView={moreEntryView}
                         onEntryViewHandled={() => setMoreEntryView(null)}
-                        onOpenJourney={() => setActiveTab(Tab.JOURNEY)}
                     />
                 );
             case Tab.HOME:
@@ -150,20 +125,18 @@ export const MainTabs: React.FC<MainTabsProps> = ({ homeSignal }) => {
                 <GlobalRecordingBar onPress={() => setActiveTab(Tab.RECORD)} />
             )}
 
-            {!isJournalEditorOpen && (
-                <TabBar
-                    activeTab={activeTab}
-                    isRecording={isRecording}
-                    onTabPress={(tab) => {
-                        if (tab === Tab.MORE) setMoreEntryView(null);
-                        if (tab === Tab.BIBLE) setBibleNav((s) => ({ ...s, origin: undefined }));
-                        // Tapping Sermons while already there returns to the list.
-                        if (tab === Tab.RECORD && activeTab === Tab.RECORD) setListRequested(true);
-                        setActiveTab(tab);
-                    }}
-                    onRecordPress={() => (isRecording ? setActiveTab(Tab.RECORD) : startRecording())}
-                />
-            )}
+            <TabBar
+                activeTab={activeTab}
+                isRecording={isRecording}
+                onTabPress={(tab) => {
+                    if (tab === Tab.MORE) setMoreEntryView(null);
+                    if (tab === Tab.BIBLE) setBibleNav((s) => ({ ...s, origin: undefined }));
+                    // Tapping Sermons while already there returns to the list.
+                    if (tab === Tab.RECORD && activeTab === Tab.RECORD) setListRequested(true);
+                    setActiveTab(tab);
+                }}
+                onRecordPress={() => (isRecording ? setActiveTab(Tab.RECORD) : startRecording())}
+            />
         </View>
     );
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import * as AppleAuthentication from 'expo-apple-authentication';
+import { colors, fonts } from '../../theme/tokens';
 
 interface SocialAuthProps {
     onGooglePress: () => void;
@@ -38,7 +39,7 @@ export const SocialAuth: React.FC<SocialAuthProps> = ({
                     <AppleAuthentication.AppleAuthenticationButton
                         buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
                         buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
-                        cornerRadius={12}
+                        cornerRadius={26}
                         style={styles.appleButton}
                         onPress={onApplePress}
                     />
@@ -67,11 +68,12 @@ const styles = StyleSheet.create({
     dividerLine: {
         flex: 1,
         height: 1,
-        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+        backgroundColor: colors.line,
     },
     dividerText: {
-        fontSize: 14,
-        color: '#8A8279',
+        fontSize: 13,
+        color: colors.faint,
+        fontFamily: fonts.sans,
         marginHorizontal: 16,
     },
     socialButtons: {
@@ -81,21 +83,23 @@ const styles = StyleSheet.create({
     },
     appleButton: {
         flex: 1,
-        height: 48,
-        borderRadius: 12,
+        height: 52,
+        borderRadius: 26,
     },
     socialButton: {
         flex: 1,
-        backgroundColor: '#161412',
+        height: 52,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-        borderRadius: 12,
-        paddingVertical: 14,
+        borderColor: colors.line,
+        borderRadius: 26,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     socialButtonText: {
-        color: '#F4EFE8',
-        fontSize: 16,
+        color: colors.text,
+        fontSize: 15,
         fontWeight: '600',
+        fontFamily: fonts.sans,
     },
 });

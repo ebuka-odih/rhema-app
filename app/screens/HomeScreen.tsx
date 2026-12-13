@@ -11,10 +11,7 @@ import { useRecording } from '../context/RecordingContext';
 import { IconMic, IconChevronRight, IconBible } from '../components/Icons';
 import { colors, fonts, radius, eyebrow } from '../theme/tokens';
 import { notificationService } from '../services/notificationService';
-import { fastingService } from '../services/fastingService';
 import { cacheService } from '../services/cacheService';
-import { ActiveFastCard } from '../components/home/ActiveFastCard';
-import { FastingSession } from '../types';
 
 interface HomeScreenProps {
   onNavigate: (screen: string) => void;
@@ -52,7 +49,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate, onStartRecording, o
   const [sermons, setSermons] = React.useState<Sermon[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [isVerseLoading, setIsVerseLoading] = React.useState(true);
-  const [activeFast, setActiveFast] = React.useState<FastingSession | null>(null);
 
   const lastFetchDate = React.useRef<string>('');
   const lastAffirmationDate = React.useRef<string>('');
@@ -208,28 +204,13 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate, onStartRecording, o
 
   React.useEffect(() => {
     const fetchData = async () => {
-      const [cachedSermons, cachedFast] = await Promise.all([
-        cacheService.get<Sermon[]>('home_sermons'),
-        cacheService.get<FastingSession>('home_fast'),
-      ]);
+      const cachedSermons = await cacheService.get<Sermon[]>('home_sermons');
       if (cachedSermons) { setSermons(cachedSermons); setIsLoading(false); }
-      if (cachedFast) setActiveFast(cachedFast);
 
       try {
-        const [list, fast] = await Promise.all([
-          fetchSermons(),
-          fastingService.getActiveSession(),
-        ]);
+        const list = await fetchSermons();
         setSermons(list);
         cacheService.set('home_sermons', list);
-
-        if (fast && fast.status === 'active') {
-          setActiveFast(fast);
-          cacheService.set('home_fast', fast);
-        } else {
-          setActiveFast(null);
-          cacheService.remove('home_fast');
-        }
       } catch (err) {
         console.error('Home fetchData error:', err);
       } finally {
@@ -381,12 +362,6 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate, onStartRecording, o
             })}
           </View>
         </>
-      )}
-
-      {activeFast && (
-        <View style={{ marginTop: 24 }}>
-          <ActiveFastCard session={activeFast} onPress={() => onNavigate(Tab.JOURNEY)} />
-        </View>
       )}
 
       {!isVerseLoading && !!dailyVerse.text && (

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Modal, SafeAreaView, StyleSheet } from 'react-native';
 import { PaywallTemplate } from './PaywallTemplate';
+import { colors } from '../../theme/tokens';
 
 interface RecordingPaywallProps {
     visible: boolean;
@@ -55,7 +56,7 @@ export const RecordingPaywall: React.FC<RecordingPaywallProps> = ({
             <SafeAreaView style={styles.safeArea}>
                 <PaywallTemplate
                     onClose={onClose}
-                    title={hasLastFree ? 'Use Your Last Free Recording Today' : 'Daily Free Limit Reached'}
+                    title={hasLastFree ? 'Your last free recording today' : 'Daily free limit reached'}
                     subtitle={hasLastFree
                         ? `You have ${remaining} free recording left today. Upgrade now for more recording time and full sermon transcription.`
                         : `You have used all ${freeLimit} free recordings today.`
@@ -67,11 +68,11 @@ export const RecordingPaywall: React.FC<RecordingPaywallProps> = ({
                         'More than 3 recordings per day',
                         'Faster sermon analysis flow',
                     ]}
-                    offerTitle="7-Day Free Trial"
+                    offerTitle="7-day free trial"
                     offerSubtext="Start now, cancel anytime."
-                    primaryLabel="Start Free Trial"
+                    primaryLabel="Start free trial"
                     onPrimary={onUpgrade}
-                    secondaryLabel={hasLastFree ? 'Use Last Free Recording' : 'Maybe Later'}
+                    secondaryLabel={hasLastFree ? 'Use last free recording' : 'Maybe later'}
                     onSecondary={hasLastFree && onContinueFree ? onContinueFree : onClose}
                     footerText={`No risk, no commitment. Free plan includes ${freeLimit} recordings/day.`}
                 />
@@ -83,6 +84,6 @@ export const RecordingPaywall: React.FC<RecordingPaywallProps> = ({
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#0B0A09',
+        backgroundColor: colors.bg,
     },
 });

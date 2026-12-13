@@ -21,11 +21,10 @@ const tap = () => {
 
 /**
  * Home · Sermons · [Record] · Bible · You
- * "You" covers both the profile (MORE) and the journey (JOURNEY) screens.
  */
 export const TabBar: React.FC<TabBarProps> = ({ activeTab, onTabPress, onRecordPress, isRecording }) => {
     const insets = useSafeAreaInsets();
-    const youActive = activeTab === Tab.MORE || activeTab === Tab.JOURNEY;
+    const youActive = activeTab === Tab.MORE;
 
     const item = (tab: Tab, label: string, Icon: React.FC<{ size?: number; color?: string }>, active: boolean) => (
         <TouchableOpacity

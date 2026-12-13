@@ -6,6 +6,7 @@ import { AuthInput } from '../components/auth/AuthInput';
 import { SocialAuth } from '../components/auth/SocialAuth';
 import { signIn, signUp } from '../services/auth';
 import { Alert, ActivityIndicator, NativeModules } from 'react-native';
+import { colors, fonts } from '../theme/tokens';
 
 // GoogleSignin import removed to allow conditional loading
 // import { GoogleSignin, statusCodes, isErrorWithCode } from '@react-native-google-signin/google-signin';
@@ -299,13 +300,13 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
 
         <View style={styles.titleContainer}>
           <Text style={styles.title}>
-            {mode === 'login' && 'Welcome Back'}
-            {mode === 'signup' && 'Create Account'}
-            {mode === 'reset_password' && 'Reset Password'}
+            {mode === 'login' && <>Welcome <Text style={styles.titleAccent}>back.</Text></>}
+            {mode === 'signup' && <>Keep every <Text style={styles.titleAccent}>sermon.</Text></>}
+            {mode === 'reset_password' && 'Reset password.'}
           </Text>
           <Text style={styles.subtitle}>
-            {mode === 'login' && 'Sign in to continue your spiritual journey'}
-            {mode === 'signup' && 'Begin your journey of faith and growth'}
+            {mode === 'login' && 'Sign in to see your sermons and transcripts.'}
+            {mode === 'signup' && 'Create an account so your transcripts are saved and synced.'}
             {mode === 'reset_password' && 'Enter the 6-digit code sent to your email and your new password.'}
           </Text>
         </View>
@@ -379,7 +380,7 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
               style={styles.forgotPassword}
               onPress={handleForgotPassword}
             >
-              <Text style={styles.forgotPasswordText}>Forgot Password?</Text>
+              <Text style={styles.forgotPasswordText}>Forgot password?</Text>
             </TouchableOpacity>
           )}
 
@@ -389,12 +390,12 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator color="#F4EFE8" />
+              <ActivityIndicator color={colors.onPaper} />
             ) : (
               <Text style={styles.submitButtonText}>
-                {mode === 'login' && 'Sign In'}
-                {mode === 'signup' && 'Create Account'}
-                {mode === 'reset_password' && 'Update Password'}
+                {mode === 'login' && 'Sign in'}
+                {mode === 'signup' && 'Create account'}
+                {mode === 'reset_password' && 'Update password'}
               </Text>
             )}
           </TouchableOpacity>
@@ -410,9 +411,9 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
               else setMode(mode === 'login' ? 'signup' : 'login');
             }}>
               <Text style={styles.toggleLink}>
-                {mode === 'login' && 'Sign Up'}
-                {mode === 'signup' && 'Sign In'}
-                {mode === 'reset_password' && 'Back to Login'}
+                {mode === 'login' && 'Sign up'}
+                {mode === 'signup' && 'Sign in'}
+                {mode === 'reset_password' && 'Back to sign in'}
               </Text>
             </TouchableOpacity>
           </View>
@@ -425,7 +426,7 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0A09',
+    backgroundColor: colors.bg,
   },
   scrollView: {
     flex: 1,
@@ -436,47 +437,55 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     paddingHorizontal: 24,
-    marginBottom: 32,
+    marginTop: 20,
+    marginBottom: 28,
   },
   title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#F4EFE8',
-    marginBottom: 8,
+    fontFamily: fonts.serif,
+    fontSize: 38,
+    lineHeight: 42,
+    color: colors.text,
+    marginBottom: 10,
+  },
+  titleAccent: {
+    fontFamily: fonts.serif,
+    fontStyle: 'italic',
+    color: colors.accent,
   },
   subtitle: {
-    fontSize: 16,
-    color: '#A39B91',
-    lineHeight: 24,
+    fontSize: 15,
+    color: colors.muted,
+    lineHeight: 22,
+    fontFamily: fonts.sans,
   },
   form: {
     paddingHorizontal: 24,
   },
   forgotPassword: {
     alignSelf: 'flex-end',
+    marginTop: -6,
     marginBottom: 24,
+    paddingVertical: 6,
   },
   forgotPasswordText: {
     fontSize: 14,
-    color: '#E8503A',
-    fontWeight: '600',
+    color: colors.muted,
+    fontFamily: fonts.sans,
   },
   submitButton: {
-    backgroundColor: '#E8503A',
-    borderRadius: 12,
-    paddingVertical: 16,
+    height: 56,
+    backgroundColor: colors.paper,
+    borderRadius: 28,
     alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 8,
     marginBottom: 24,
-    shadowColor: '#E8503A',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
   },
   submitButtonText: {
-    color: '#F4EFE8',
-    fontSize: 18,
-    fontWeight: 'bold',
+    color: colors.onPaper,
+    fontSize: 16,
+    fontWeight: '600',
+    fontFamily: fonts.sans,
   },
   toggleContainer: {
     flexDirection: 'row',
@@ -485,15 +494,18 @@ const styles = StyleSheet.create({
   },
   toggleText: {
     fontSize: 14,
-    color: '#A39B91',
+    color: colors.muted,
+    fontFamily: fonts.sans,
   },
   toggleLink: {
     fontSize: 14,
-    color: '#E8503A',
-    fontWeight: 'bold',
+    color: colors.text,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
+    fontFamily: fonts.sans,
   },
   submitButtonDisabled: {
-    opacity: 0.7,
+    opacity: 0.6,
   },
 });
 

@@ -1,7 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, ActivityIndicator } from 'react-native';
-import { IconArrowLeft, IconShield, IconLock } from '../../components/Icons';
+import { IconShield, IconLock } from '../../components/Icons';
 import { useSession, authService } from '../../services/auth';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors } from '../../theme/tokens';
 
 const PrivacyScreen: React.FC<{
     onBack: () => void;
@@ -66,50 +68,19 @@ const PrivacyScreen: React.FC<{
 
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#F4EFE8" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Privacy</Text>
-                <View style={{ width: 40 }}>
-                    {loading && <ActivityIndicator size="small" color="#E8503A" />}
-                </View>
-            </View>
+            <SettingsHeader
+                title="Privacy"
+                onBack={onBack}
+                right={(
+                    <>
+                        <View style={{ width: 40 }}>
+                            {loading && <ActivityIndicator size="small" color={colors.accent} />}
+                        </View>
+                    </>
+                )}
+            />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <Text style={styles.sectionHeader}>Data Visibility</Text>
-                <View style={styles.card}>
-                    <View style={styles.item}>
-                        <View style={styles.itemLeft}>
-                            <View>
-                                <Text style={styles.itemText}>Public Profile</Text>
-                                <Text style={styles.itemSubtext}>Allow others to find you in prayer groups</Text>
-                            </View>
-                        </View>
-                        <Switch
-                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
-                            thumbColor="#F4EFE8"
-                            onValueChange={() => toggle('publicProfile')}
-                            value={settings.publicProfile}
-                        />
-                    </View>
-                    <View style={styles.divider} />
-                    <View style={styles.item}>
-                        <View style={styles.itemLeft}>
-                            <View>
-                                <Text style={styles.itemText}>Share Activity</Text>
-                                <Text style={styles.itemSubtext}>Show your growth progress to friends</Text>
-                            </View>
-                        </View>
-                        <Switch
-                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
-                            thumbColor="#F4EFE8"
-                            onValueChange={() => toggle('shareActivity')}
-                            value={settings.shareActivity}
-                        />
-                    </View>
-                </View>
-
                 <Text style={styles.sectionHeader}>External Services</Text>
                 <View style={styles.card}>
                     <View style={styles.item}>
@@ -120,8 +91,10 @@ const PrivacyScreen: React.FC<{
                             </View>
                         </View>
                         <Switch
-                            trackColor={{ false: '#2A2622', true: '#E8503A' }}
-                            thumbColor="#F4EFE8"
+                            trackColor={{ false: colors.line, true: colors.accent }}
+                            thumbColor={colors.text}
+                            // react-native-web paints the 'on' knob teal unless told otherwise.
+                            {...({ activeThumbColor: colors.text } as object)}
                             onValueChange={() => toggle('aiPersonalization')}
                             value={settings.aiPersonalization}
                         />
@@ -135,7 +108,7 @@ const PrivacyScreen: React.FC<{
                     </TouchableOpacity>
                     <View style={styles.divider} />
                     <TouchableOpacity style={styles.item} onPress={handleDeleteAccount}>
-                        <Text style={[styles.itemText, { color: '#E8503A' }]}>Delete Account</Text>
+                        <Text style={[styles.itemText, { color: colors.accent }]}>Delete Account</Text>
                     </TouchableOpacity>
                 </View>
 
@@ -155,28 +128,7 @@ const PrivacyScreen: React.FC<{
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#161412',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#F4EFE8',
+        backgroundColor: colors.bg,
     },
     content: {
         padding: 24,
@@ -184,18 +136,18 @@ const styles = StyleSheet.create({
     sectionHeader: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#8A8279',
+        color: colors.faint,
         textTransform: 'uppercase',
         letterSpacing: 1,
         marginBottom: 12,
         marginLeft: 4,
     },
     card: {
-        backgroundColor: '#161412',
+        backgroundColor: colors.surface,
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
+        borderColor: colors.lineSoft,
         marginBottom: 24,
     },
     item: {
@@ -213,11 +165,11 @@ const styles = StyleSheet.create({
     itemText: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#F4EFE8',
+        color: colors.text,
     },
     itemSubtext: {
         fontSize: 12,
-        color: '#8A8279',
+        color: colors.faint,
         marginTop: 2,
         maxWidth: '85%',
     },
@@ -234,7 +186,7 @@ const styles = StyleSheet.create({
         paddingBottom: 40,
     },
     linkText: {
-        color: '#8A8279',
+        color: colors.faint,
         fontSize: 14,
         fontWeight: '500',
     },

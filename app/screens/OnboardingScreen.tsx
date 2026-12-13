@@ -241,6 +241,8 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, onSkip 
                             onValueChange={toggleMic}
                             trackColor={{ false: colors.disabled, true: colors.accent }}
                             thumbColor={colors.text}
+                            // react-native-web paints the 'on' knob teal unless told otherwise.
+                            {...({ activeThumbColor: colors.text } as object)}
                             accessibilityLabel="Allow microphone"
                         />
                     </View>

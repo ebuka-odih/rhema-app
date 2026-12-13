@@ -1,17 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { IconArrowLeft } from '../../components/Icons';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors } from '../../theme/tokens';
 
 const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#F4EFE8" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Privacy Policy</Text>
-                <View style={{ width: 40 }} />
-            </View>
+            <SettingsHeader title="Privacy Policy" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 <Text style={styles.lastUpdated}>Last Updated: January 2026</Text>
@@ -74,48 +69,27 @@ const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#161412',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#F4EFE8',
+        backgroundColor: colors.bg,
     },
     content: {
         padding: 24,
     },
     lastUpdated: {
         fontSize: 13,
-        color: '#8A8279',
+        color: colors.faint,
         marginBottom: 24,
     },
     sectionTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#F4EFE8',
+        color: colors.text,
         marginTop: 24,
         marginBottom: 12,
     },
     text: {
         fontSize: 15,
         lineHeight: 24,
-        color: '#A39B91',
+        color: colors.muted,
         marginBottom: 16,
     },
     footer: {
@@ -125,7 +99,7 @@ const styles = StyleSheet.create({
     },
     footerText: {
         fontSize: 12,
-        color: '#2A2622',
+        color: colors.line,
         fontWeight: '600',
         letterSpacing: 1,
     },

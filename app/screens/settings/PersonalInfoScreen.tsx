@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Image, ActivityIndicator, Alert } from 'react-native';
-import { IconArrowLeft, IconUser, IconCheck } from '../../components/Icons';
+import { IconUser, IconCheck } from '../../components/Icons';
 import { useSession, authService } from '../../services/auth';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors, fonts } from '../../theme/tokens';
 
 const InputField: React.FC<{
     label: string;
@@ -18,7 +20,7 @@ const InputField: React.FC<{
                 value={value}
                 onChangeText={onChangeText}
                 placeholder={placeholder}
-                placeholderTextColor="#2A2622"
+                placeholderTextColor={colors.line}
                 editable={editable}
             />
         </View>
@@ -56,23 +58,25 @@ const PersonalInfoScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#F4EFE8" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Personal Info</Text>
-                <TouchableOpacity
-                    style={styles.saveHeaderButton}
-                    onPress={handleUpdate}
-                    disabled={loading}
-                >
-                    {loading ? (
-                        <ActivityIndicator size="small" color="#E8503A" />
-                    ) : (
-                        <Text style={styles.saveHeaderText}>Save</Text>
-                    )}
-                </TouchableOpacity>
-            </View>
+            <SettingsHeader
+                title="Personal Info"
+                onBack={onBack}
+                right={(
+                    <>
+                        <TouchableOpacity
+                            style={styles.saveHeaderButton}
+                            onPress={handleUpdate}
+                            disabled={loading}
+                        >
+                            {loading ? (
+                                <ActivityIndicator size="small" color={colors.accent} />
+                            ) : (
+                                <Text style={styles.saveHeaderText}>Save</Text>
+                            )}
+                        </TouchableOpacity>
+                    </>
+                )}
+            />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 {/* Avatar Section */}
@@ -120,7 +124,7 @@ const PersonalInfoScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     disabled={loading}
                 >
                     {loading ? (
-                        <ActivityIndicator color="#F4EFE8" />
+                        <ActivityIndicator color={colors.onPaper} />
                     ) : (
                         <Text style={styles.mainSaveButtonText}>Update Profile</Text>
                     )}
@@ -133,34 +137,13 @@ const PersonalInfoScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#161412',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#F4EFE8',
+        backgroundColor: colors.bg,
     },
     saveHeaderButton: {
         paddingHorizontal: 12,
     },
     saveHeaderText: {
-        color: '#E8503A',
+        color: colors.accent,
         fontSize: 16,
         fontWeight: '700',
     },
@@ -179,20 +162,20 @@ const styles = StyleSheet.create({
         width: 100,
         height: 100,
         borderRadius: 50,
-        backgroundColor: '#161412',
+        backgroundColor: colors.surface,
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
+        borderColor: colors.line,
     },
     avatarText: {
         fontSize: 40,
         fontWeight: '800',
-        color: '#E8503A',
+        color: colors.accent,
     },
     avatarLabel: {
         fontSize: 14,
-        color: '#E8503A',
+        color: colors.accent,
         fontWeight: '600',
     },
     section: {
@@ -205,23 +188,23 @@ const styles = StyleSheet.create({
     inputLabel: {
         fontSize: 14,
         fontWeight: '600',
-        color: '#8A8279',
+        color: colors.faint,
         marginLeft: 4,
     },
     inputWrapper: {
-        backgroundColor: '#161412',
+        backgroundColor: colors.surface,
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
+        borderColor: colors.lineSoft,
     },
     input: {
         paddingHorizontal: 16,
         paddingVertical: 14,
         fontSize: 16,
-        color: '#F4EFE8',
+        color: colors.text,
     },
     inputDisabled: {
-        color: '#3A3530',
+        color: colors.disabled,
     },
     infoNote: {
         paddingHorizontal: 8,
@@ -229,21 +212,22 @@ const styles = StyleSheet.create({
     },
     infoNoteText: {
         fontSize: 12,
-        color: '#3A3530',
+        color: colors.disabled,
         lineHeight: 18,
         textAlign: 'center',
     },
     mainSaveButton: {
-        backgroundColor: '#E8503A',
-        height: 60,
-        borderRadius: 20,
+        backgroundColor: colors.paper,
+        height: 56,
+        borderRadius: 28,
         justifyContent: 'center',
         alignItems: 'center',
     },
     mainSaveButtonText: {
-        color: '#F4EFE8',
-        fontSize: 18,
-        fontWeight: '700',
+        color: colors.onPaper,
+        fontSize: 16,
+        fontWeight: '600',
+        fontFamily: fonts.sans,
     },
 });
 

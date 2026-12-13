@@ -3,7 +3,7 @@ import { View, StyleSheet, TouchableOpacity, Platform, Share, Alert, Text } from
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { bibleService, BibleVersion, BibleChapter, BibleBook } from '../services/bibleService';
-import { IconNote, IconArrowLeft } from '../components/Icons';
+import { IconArrowLeft } from '../components/Icons';
 import { colors, fonts } from '../theme/tokens';
 import { offlineBibleService, SetupStep, OfflineDownloadState } from '../services/offlineBibleService';
 
@@ -31,12 +31,11 @@ interface BibleScreenProps {
   initialBook?: string;
   initialChapter?: number;
   initialVerse?: number;
-  onNavigateNote?: (content?: string) => void;
   origin?: BibleOrigin;
   onBackToOrigin?: () => void;
 }
 
-const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, initialVerse, onNavigateNote, origin, onBackToOrigin }) => {
+const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, initialVerse, origin, onBackToOrigin }) => {
   const isMountedRef = useRef(true);
   const { isPro } = useSubscription();
 
@@ -549,28 +548,6 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
     setShowShareModal(true);
   };
 
-  const handleComment = () => {
-    if (selectedVerses.length === 0 || !onNavigateNote) return;
-
-    const sorted = [...selectedVerses].sort((a, b) => a - b);
-    let reference = '';
-
-    if (sorted.length === 1) {
-      reference = `${book} ${chapter}:${sorted[0]}`;
-    } else {
-      // Check if contiguous
-      const isContiguous = sorted.every((v, i) => i === 0 || v === sorted[i - 1] + 1);
-      if (isContiguous) {
-        reference = `${book} ${chapter}:${sorted[0]}-${sorted[sorted.length - 1]}`;
-      } else {
-        reference = `${book} ${chapter}:${sorted.join(', ')}`;
-      }
-    }
-
-    onNavigateNote(reference);
-    setSelectedVerses([]);
-  };
-
   return (
     <View style={styles.container}>
       <BibleHeader
@@ -658,7 +635,6 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
         isBookmarked={selectedVerses.length > 0 && selectedVerses.some(v => bookmarks.some(b => b.verse === v))}
         onSelectColor={handleHighlight}
         onBookmark={handleBookmark}
-        onComment={handleComment}
         onShare={handleShare}
         onRemove={handleRemoveHighlight}
         onClose={() => setSelectedVerses([])}
@@ -670,21 +646,6 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
         isPro={isPro}
       />
 
-      {/* Note Floating Action Button - Moved to Top Right */}
-      {selectedVerses.length === 0 && onNavigateNote && (
-        <TouchableOpacity
-          style={[styles.noteFab, origin && styles.noteFabBelowBanner]}
-          onPress={() => {
-            if (Platform.OS !== 'web') {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-            }
-            onNavigateNote();
-          }}
-          activeOpacity={0.8}
-        >
-          <IconNote size={24} color="#F4EFE8" />
-        </TouchableOpacity>
-      )}
       <BibleShareModal
         visible={showShareModal}
         onClose={() => {
@@ -753,29 +714,6 @@ const styles = StyleSheet.create({
   originEyebrow: { fontSize: 12, color: colors.muted, fontFamily: fonts.sans },
   originTitle: { fontSize: 14, fontWeight: '500', color: colors.text, fontFamily: fonts.sans },
   originAction: { fontSize: 13, fontWeight: '600', color: colors.accent, fontFamily: fonts.sans },
-  noteFab: {
-    position: 'absolute',
-    top: 100,
-    right: 20,
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: 'rgba(232, 80, 58, 0.9)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-    elevation: 5,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-    zIndex: 10,
-  },
-  // Keeps the note button clear of the "Preached in" banner.
-  noteFabBelowBanner: {
-    top: 150,
-  },
   offlineBanner: {
     position: 'absolute',
     left: 16,

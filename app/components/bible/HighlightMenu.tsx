@@ -17,7 +17,8 @@ interface HighlightMenuProps {
     isBookmarked: boolean;
     onSelectColor: (color: string) => void;
     onBookmark: () => void;
-    onComment: () => void;
+    /** Omit to hide the note button. */
+    onComment?: () => void;
     onShare: () => void;
     onRemove: () => void;
     onClose: () => void;
@@ -121,12 +122,14 @@ export const HighlightMenu: React.FC<HighlightMenuProps> = ({
                     >
                         <IconStar size={20} color={isBookmarked ? '#FDE047' : '#F4EFE8'} />
                     </Pressable>
-                    <Pressable
-                        style={({ pressed }) => [styles.actionButton, pressed && styles.pressedAction]}
-                        onPress={() => handleAction(onComment, Haptics.ImpactFeedbackStyle.Medium)}
-                    >
-                        <IconComment size={20} color="#F4EFE8" />
-                    </Pressable>
+                    {onComment && (
+                        <Pressable
+                            style={({ pressed }) => [styles.actionButton, pressed && styles.pressedAction]}
+                            onPress={() => handleAction(onComment, Haptics.ImpactFeedbackStyle.Medium)}
+                        >
+                            <IconComment size={20} color="#F4EFE8" />
+                        </Pressable>
+                    )}
                 </View>
             </View>
         </Animated.View>
