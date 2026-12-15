@@ -176,6 +176,16 @@ class AuthController extends Controller
         ]);
     }
 
+    /** Signs this account out everywhere by revoking every API token. */
+    public function logoutAll(Request $request)
+    {
+        $request->user()->tokens()->delete();
+
+        return response()->json([
+            'message' => 'Signed out of all devices',
+        ]);
+    }
+
     public function me(Request $request)
     {
         return response()->json($request->user());

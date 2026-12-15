@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, StyleSheet, TouchableOpacity, Platform, Share, Alert, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { PREFERENCES_KEY, RhemaPreferences } from '../services/preferences';
 import * as Haptics from 'expo-haptics';
 import { bibleService, BibleVersion, BibleChapter, BibleBook } from '../services/bibleService';
 import { IconArrowLeft } from '../components/Icons';
@@ -75,6 +76,8 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
 
   // Persistence Key
   const BIBLE_STATE_KEY = 'last_read_bible_state';
+  // True once the reader picks a translation themselves; until then the onboarding choice applies.
+  const versionChosenRef = useRef(false);
 
   // Fetch Versions and Persistence on Mount
   useEffect(() => {
@@ -97,14 +100,27 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
           || availableVersions?.[0]
           || { id: 'NEW KING JAMES VERSION', name: 'NEW KING JAMES VERSION', short_name: 'NKJV' };
 
+        // Translation picked during onboarding, if the server offers it. A version chosen
+        // later in the reader (saved state below) still wins.
+        try {
+          const prefsRaw = await AsyncStorage.getItem(PREFERENCES_KEY);
+          const preferred = prefsRaw ? (JSON.parse(prefsRaw) as RhemaPreferences).translation : undefined;
+          const match = preferred && availableVersions?.find(v => v.short_name?.toUpperCase() === preferred.toUpperCase());
+          if (match) initialVersion = match;
+        } catch {
+          // Unreadable preferences: keep the default.
+        }
+
         let currentBook = initialBook || "Genesis";
         let currentChapterNum = initialChapter || 1;
 
         if (savedState) {
           try {
             const parsed = JSON.parse(savedState);
+            versionChosenRef.current = parsed.versionChosen === true;
             const versionExists = availableVersions?.find(v => v.id === parsed.versionId);
-            if (versionExists) {
+            // Older saves have no versionChosen flag: they came from an explicit pick or the old default.
+            if (versionExists && (parsed.versionChosen === true || parsed.versionChosen === undefined)) {
               initialVersion = versionExists;
               console.log('[BIBLE] Version restored from save:', initialVersion.id);
             }
@@ -186,6 +202,7 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
       console.log('[BIBLE] Auto-saving state:', { versionId: version.id, book, chapter });
       AsyncStorage.setItem(BIBLE_STATE_KEY, JSON.stringify({
         versionId: version.id,
+        versionChosen: versionChosenRef.current,
         book,
         chapter
       })).catch(err => console.error('[BIBLE] Save error:', err));
@@ -377,6 +394,7 @@ const BibleScreen: React.FC<BibleScreenProps> = ({ initialBook, initialChapter, 
   };
 
   const handleVersionSelect = async (v: BibleVersion) => {
+    versionChosenRef.current = true;
     setVersion(v);
     setShowVersionMenu(false);
     const availableBooks = await bibleService.getBooks(v.id);

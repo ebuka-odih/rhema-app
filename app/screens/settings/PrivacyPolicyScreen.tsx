@@ -9,13 +9,13 @@ const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <SettingsHeader title="Privacy Policy" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <Text style={styles.lastUpdated}>Last Updated: January 2026</Text>
+                <Text style={styles.lastUpdated}>Last Updated: December 2026</Text>
 
                 <Text style={styles.sectionTitle}>1. Information We Collect</Text>
                 <Text style={styles.text}>
                     We collect information you provide directly to us when you create an account,
                     such as your name, email address, and profile preferences. We also collect content
-                    you create, such as sermon notes and prayer requests.
+                    you create, such as sermon recordings, transcripts and Bible highlights.
                 </Text>
 
                 <Text style={styles.sectionTitle}>2. How We Use Information</Text>
@@ -28,8 +28,6 @@ const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <Text style={styles.text}>
                     We do not share your personal information with third parties except as described in
                     this policy, such as with your consent or to comply with legal obligations.
-                    In community features (like prayer groups), your profile information may be
-                    visible to other participants based on your privacy settings.
                 </Text>
 
                 <Text style={styles.sectionTitle}>4. Data Security</Text>

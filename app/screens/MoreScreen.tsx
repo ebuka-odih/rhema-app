@@ -137,7 +137,7 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
             <View style={styles.divider} />
             <SettingsItem
               icon={<IconLock size={20} color={colors.text} />}
-              label="Password & Security"
+              label="Sign-in & security"
               onPress={() => navigateTo('SECURITY')}
             />
             <View style={styles.divider} />

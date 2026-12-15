@@ -1,252 +1,54 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform,
+  ScrollView, ActivityIndicator,
+} from 'react-native';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { AuthHeader } from '../components/auth/AuthHeader';
 import { AuthInput } from '../components/auth/AuthInput';
-import { SocialAuth } from '../components/auth/SocialAuth';
-import { signIn, signUp } from '../services/auth';
-import { Alert, ActivityIndicator, NativeModules } from 'react-native';
-import { colors, fonts } from '../theme/tokens';
-
-// GoogleSignin import removed to allow conditional loading
-// import { GoogleSignin, statusCodes, isErrorWithCode } from '@react-native-google-signin/google-signin';
+import { signIn } from '../services/auth';
+import { colors, eyebrow, fonts, radius } from '../theme/tokens';
 
 interface AuthScreenProps {
+  /** Only changes the headline: both paths sign in or create the account. */
   initialMode: 'login' | 'signup';
   onAuthenticated: () => void;
   onBack: () => void;
+  /** Shown on open, e.g. when an emailed link had expired. */
+  initialError?: string | null;
 }
 
-const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, onBack }) => {
-  const [mode, setMode] = useState<'login' | 'signup' | 'reset_password'>(initialMode);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/**
+ * Passwordless sign-in: Sign in with Apple (iOS) or an emailed magic link.
+ * The email holds a link that opens the app and a 6-digit code to type in
+ * (for when the link is opened on another device, or on web).
+ */
+const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, onBack, initialError = null }) => {
+  const [step, setStep] = useState<'email' | 'code'>('email');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [resetCode, setResetCode] = useState('');
-  const [name, setName] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [code, setCode] = useState('');
+  const [loading, setLoading] = useState<'apple' | 'send' | 'verify' | null>(null);
+  const [error, setError] = useState<string | null>(initialError);
+  const [resendIn, setResendIn] = useState(0);
   const [isAppleAvailable, setIsAppleAvailable] = useState(false);
-  const isIOS = Platform.OS === 'ios';
+  const codeRef = useRef<TextInput>(null);
 
-  const isGoogleAvailable = !isIOS && !!NativeModules.RNGoogleSignin;
-
-  React.useEffect(() => {
-    if (Platform.OS === 'web' || isIOS) return;
-
-    if (!NativeModules.RNGoogleSignin) return;
-
-    try {
-      const GoogleSigninModule = require('@react-native-google-signin/google-signin');
-      const GoogleSignin = GoogleSigninModule.GoogleSignin;
-
-      if (GoogleSignin) {
-        const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID
-          || '335759882370-olmomtjn2n2q97sujehp3rpknp6jlk2h.apps.googleusercontent.com';
-        const iosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID;
-
-        GoogleSignin.configure({
-          webClientId,
-          iosClientId,
-          offlineAccess: true,
-          forceCodeForRefreshToken: true,
-        });
-      }
-    } catch (e) {
-      // Completely silent in dev
-    }
-  }, [isIOS]);
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (Platform.OS !== 'ios') return;
-    AppleAuthentication.isAvailableAsync()
-      .then(setIsAppleAvailable)
-      .catch(() => setIsAppleAvailable(false));
+    AppleAuthentication.isAvailableAsync().then(setIsAppleAvailable).catch(() => setIsAppleAvailable(false));
   }, []);
 
-  const handleSubmit = async () => {
-    if (!email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
-      return;
-    }
+  // Resend countdown.
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
 
-    if (mode === 'signup' && !name) {
-      Alert.alert('Error', 'Please enter your name');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      if (mode === 'signup') {
-        const { data, error } = await signUp.email({
-          email,
-          password,
-          name,
-        });
-
-        if (error) {
-          Alert.alert('Signup Error', error.message || 'Verification failed');
-        } else {
-          onAuthenticated();
-        }
-      } else {
-        const { data, error } = await signIn.email({
-          email,
-          password,
-        });
-
-        if (error) {
-          Alert.alert('Login Error', error.message || 'Invalid credentials');
-        } else {
-          onAuthenticated();
-        }
-      }
-    } catch (err: any) {
-      Alert.alert('Error', err.message || 'An unexpected error occurred');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleForgotPassword = async () => {
-    if (!email) {
-      Alert.alert('Forgot Password', 'Please enter your email address first so we know which account to reset.');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const { error } = await signIn.forgotPassword(email);
-      if (error) {
-        Alert.alert('Error', error.message || 'Failed to send reset email. Please try again later.');
-      } else {
-        Alert.alert(
-          'Reset Code Sent',
-          `A 6-digit reset code has been sent to ${email}. Please enter it on the next screen to reset your password.`,
-          [{
-            text: 'OK',
-            onPress: () => setMode('reset_password')
-          }]
-        );
-      }
-    } catch (err: any) {
-      Alert.alert('Error', 'An unexpected error occurred. Please check your connection.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleResetPassword = async () => {
-    if (!resetCode || !password || !confirmPassword) {
-      Alert.alert('Error', 'Please fill in all fields');
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      Alert.alert('Error', 'Passwords do not match');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const { error } = await signIn.resetPassword({
-        email,
-        code: resetCode,
-        password,
-        password_confirmation: confirmPassword
-      });
-
-      if (error) {
-        Alert.alert('Reset Error', error.message || 'Invalid or expired code');
-      } else {
-        Alert.alert(
-          'Success',
-          'Your password has been reset successfully. You can now log in with your new password.',
-          [{ text: 'Great', onPress: () => setMode('login') }]
-        );
-      }
-    } catch (err: any) {
-      Alert.alert('Error', err.message || 'An unexpected error occurred');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleLogin = async () => {
-    if (isIOS) {
-      Alert.alert('Google Sign-In', 'Google Sign-In is not available on iOS.');
-      return;
-    }
-
-    if (!NativeModules.RNGoogleSignin) {
-      Alert.alert(
-        "Google Sign-In Preview",
-        "Google login requires the native module which isn't available in this preview build.\n\nPlease use Email/Password to sign in."
-      );
-      return;
-    }
-
-    let GoogleSignin;
-    let statusCodes: any;
-    let isErrorWithCode: any;
-
-    try {
-      const GoogleSigninModule = require('@react-native-google-signin/google-signin');
-      GoogleSignin = GoogleSigninModule.GoogleSignin;
-      statusCodes = GoogleSigninModule.statusCodes;
-      isErrorWithCode = GoogleSigninModule.isErrorWithCode;
-    } catch (e) {
-      Alert.alert(
-        "Google Sign-In Error",
-        "Failed to load the Google Sign-In module properly."
-      );
-      return;
-    }
-
-    try {
-      if (Platform.OS === 'android') {
-        await GoogleSignin.hasPlayServices();
-      }
-      const userInfo = await GoogleSignin.signIn();
-
-      const tokens = await GoogleSignin.getTokens();
-      const accessToken = tokens?.accessToken;
-
-      if (accessToken) {
-        setLoading(true);
-        const { error } = await signIn.google(accessToken);
-
-        if (error) {
-          Alert.alert('Login Error', error.message || 'Failed to authenticate with backend');
-        } else {
-          onAuthenticated();
-        }
-      } else {
-        throw new Error('No access token obtained from Google');
-      }
-    } catch (error: any) {
-      if (isErrorWithCode && isErrorWithCode(error)) {
-        switch (error.code) {
-          case statusCodes.SIGN_IN_CANCELLED:
-            // user cancelled the login flow
-            break;
-          case statusCodes.IN_PROGRESS:
-            // operation (eg. sign in) already in progress
-            break;
-          case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-            Alert.alert('Error', 'Google Play Services not available or outdated.');
-            break;
-          default:
-            Alert.alert('Error', error.message);
-        }
-      } else {
-        Alert.alert('Error', error.message || 'An unexpected error occurred during Google Sign-In');
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleAppleLogin = async () => {
+  const handleApple = async () => {
+    setError(null);
     try {
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
@@ -254,259 +56,242 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ initialMode, onAuthenticated, o
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-
-      const identityToken = credential.identityToken;
-      if (!identityToken) {
-        throw new Error('No identity token returned from Apple');
-      }
+      if (!credential.identityToken) throw new Error('Apple did not return a sign-in token.');
 
       const fullName = [credential.fullName?.givenName, credential.fullName?.familyName]
-        .filter(Boolean)
-        .join(' ')
-        .trim();
+        .filter(Boolean).join(' ').trim();
 
-      setLoading(true);
-      const { error } = await signIn.apple({
-        identityToken,
+      setLoading('apple');
+      const { error: err } = await signIn.apple({
+        identityToken: credential.identityToken,
         fullName: fullName || undefined,
         email: credential.email || undefined,
       });
-
-      if (error) {
-        Alert.alert('Login Error', error.message || 'Failed to authenticate with Apple');
-      } else {
-        onAuthenticated();
-      }
+      if (err) setError(err.message || 'Could not sign in with Apple.');
+      else onAuthenticated();
     } catch (err: any) {
       if (err?.code === 'ERR_CANCELED' || err?.code === 'ERR_REQUEST_CANCELED') return;
-      Alert.alert('Apple Sign-In Error', err?.message || 'Unable to sign in with Apple');
+      setError(err?.message || 'Could not sign in with Apple.');
     } finally {
-      setLoading(false);
+      setLoading(null);
     }
   };
 
+  const sendLink = async () => {
+    const value = email.trim();
+    if (!EMAIL_RE.test(value)) {
+      setError('Enter a valid email address.');
+      return;
+    }
+    setError(null);
+    setLoading('send');
+    const { error: err, retryAfter } = await signIn.magicLink(value);
+    setLoading(null);
+
+    if (err && retryAfter === undefined) {
+      setError(err.message);
+      return;
+    }
+    // A cooldown means a link was sent moments ago — show the code step anyway.
+    setResendIn(retryAfter ?? 60);
+    setCode('');
+    setStep('code');
+    setTimeout(() => codeRef.current?.focus(), 300);
+  };
+
+  const verify = async (value = code) => {
+    if (!/^\d{6}$/.test(value)) {
+      setError('Enter the 6-digit code from the email.');
+      return;
+    }
+    setError(null);
+    setLoading('verify');
+    const { error: err } = await signIn.verifyMagicLink({ email: email.trim(), code: value });
+    setLoading(null);
+    if (err) {
+      setError(err.message);
+      setCode('');
+      return;
+    }
+    onAuthenticated();
+  };
+
+  const onCodeChange = (text: string) => {
+    const digits = text.replace(/\D/g, '').slice(0, 6);
+    setCode(digits);
+    if (digits.length === 6 && loading !== 'verify') verify(digits);
+  };
+
+  const back = () => {
+    if (step === 'code') {
+      setStep('email');
+      setError(null);
+      return;
+    }
+    onBack();
+  };
+
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
+    <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
-        style={styles.scrollView}
+        style={styles.flex}
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <AuthHeader onBack={onBack} />
+        <AuthHeader onBack={back} />
 
-        <View style={styles.titleContainer}>
-          <Text style={styles.title}>
-            {mode === 'login' && <>Welcome <Text style={styles.titleAccent}>back.</Text></>}
-            {mode === 'signup' && <>Keep every <Text style={styles.titleAccent}>sermon.</Text></>}
-            {mode === 'reset_password' && 'Reset password.'}
-          </Text>
-          <Text style={styles.subtitle}>
-            {mode === 'login' && 'Sign in to see your sermons and transcripts.'}
-            {mode === 'signup' && 'Create an account so your transcripts are saved and synced.'}
-            {mode === 'reset_password' && 'Enter the 6-digit code sent to your email and your new password.'}
-          </Text>
-        </View>
-
-        <View style={styles.form}>
-          {mode !== 'reset_password' && (isGoogleAvailable || isAppleAvailable) && (
-            <SocialAuth
-              onGooglePress={handleGoogleLogin}
-              onApplePress={handleAppleLogin}
-              showGoogle={isGoogleAvailable}
-              showApple={isAppleAvailable}
-              dividerPosition="bottom"
-              dividerText="or continue with email"
-            />
-          )}
-
-          {mode === 'signup' && (
-            <AuthInput
-              label="Full Name"
-              placeholder="Enter your name"
-              value={name}
-              onChangeText={setName}
-              autoCapitalize="words"
-            />
-          )}
-
-          <AuthInput
-            label="Email"
-            placeholder="Enter your email"
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            editable={mode !== 'reset_password'}
-          />
-
-          {mode === 'reset_password' && (
-            <AuthInput
-              label="Reset Code"
-              placeholder="Enter 6-digit code"
-              value={resetCode}
-              onChangeText={setResetCode}
-              keyboardType="number-pad"
-              maxLength={6}
-            />
-          )}
-
-          <AuthInput
-            label={mode === 'reset_password' ? "New Password" : "Password"}
-            placeholder={mode === 'reset_password' ? "Set new password" : "Enter your password"}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            autoCapitalize="none"
-          />
-
-          {mode === 'reset_password' && (
-            <AuthInput
-              label="Confirm New Password"
-              placeholder="Repeat your new password"
-              value={confirmPassword}
-              onChangeText={setConfirmPassword}
-              secureTextEntry
-              autoCapitalize="none"
-            />
-          )}
-
-          {mode === 'login' && (
-            <TouchableOpacity
-              style={styles.forgotPassword}
-              onPress={handleForgotPassword}
-            >
-              <Text style={styles.forgotPasswordText}>Forgot password?</Text>
-            </TouchableOpacity>
-          )}
-
-          <TouchableOpacity
-            style={[styles.submitButton, loading && styles.submitButtonDisabled]}
-            onPress={mode === 'reset_password' ? handleResetPassword : handleSubmit}
-            disabled={loading}
-          >
-            {loading ? (
-              <ActivityIndicator color={colors.onPaper} />
-            ) : (
-              <Text style={styles.submitButtonText}>
-                {mode === 'login' && 'Sign in'}
-                {mode === 'signup' && 'Create account'}
-                {mode === 'reset_password' && 'Update password'}
-              </Text>
-            )}
-          </TouchableOpacity>
-
-          <View style={styles.toggleContainer}>
-            <Text style={styles.toggleText}>
-              {mode === 'login' && "Don't have an account? "}
-              {mode === 'signup' && "Already have an account? "}
-              {mode === 'reset_password' && "Remembered your password? "}
+        {step === 'email' ? (
+          <View style={styles.body}>
+            <Text style={styles.title} accessibilityRole="header">
+              {initialMode === 'signup'
+                ? <>Keep every <Text style={styles.titleAccent}>sermon.</Text></>
+                : <>Welcome <Text style={styles.titleAccent}>back.</Text></>}
             </Text>
-            <TouchableOpacity onPress={() => {
-              if (mode === 'reset_password') setMode('login');
-              else setMode(mode === 'login' ? 'signup' : 'login');
-            }}>
-              <Text style={styles.toggleLink}>
-                {mode === 'login' && 'Sign up'}
-                {mode === 'signup' && 'Sign in'}
-                {mode === 'reset_password' && 'Back to sign in'}
-              </Text>
+            <Text style={styles.subtitle}>
+              Sign in with Apple, or get a sign-in link by email. No password needed.
+            </Text>
+
+            {isAppleAvailable && (
+              <>
+                <View style={[styles.appleWrap, loading === 'apple' && styles.dim]} pointerEvents={loading ? 'none' : 'auto'}>
+                  <AppleAuthentication.AppleAuthenticationButton
+                    buttonType={initialMode === 'signup'
+                      ? AppleAuthentication.AppleAuthenticationButtonType.SIGN_UP
+                      : AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+                    buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+                    cornerRadius={28}
+                    style={styles.appleButton}
+                    onPress={handleApple}
+                  />
+                </View>
+                <View style={styles.divider}>
+                  <View style={styles.dividerLine} />
+                  <Text style={styles.dividerText}>or use email</Text>
+                  <View style={styles.dividerLine} />
+                </View>
+              </>
+            )}
+
+            <AuthInput
+              label="Email"
+              placeholder="you@example.com"
+              value={email}
+              onChangeText={(t) => { setEmail(t); if (error) setError(null); }}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              textContentType="emailAddress"
+              returnKeyType="send"
+              onSubmitEditing={sendLink}
+            />
+
+            {!!error && <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text>}
+
+            <TouchableOpacity
+              style={[styles.primary, (loading === 'send' || !email.trim()) && styles.dim]}
+              onPress={sendLink}
+              disabled={loading !== null || !email.trim()}
+              accessibilityRole="button"
+            >
+              {loading === 'send'
+                ? <ActivityIndicator color={colors.onPaper} />
+                : <Text style={styles.primaryText}>Email me a sign-in link</Text>}
             </TouchableOpacity>
+
+            <Text style={styles.note}>
+              New to Rhema? The same link creates your account.
+            </Text>
           </View>
-        </View>
+        ) : (
+          <View style={styles.body}>
+            <Text style={styles.title} accessibilityRole="header">
+              Check your <Text style={styles.titleAccent}>email.</Text>
+            </Text>
+            <Text style={styles.subtitle}>
+              We sent a sign-in link to <Text style={styles.emailStrong}>{email.trim()}</Text>.
+              Open it on this phone, or enter the 6-digit code below.
+            </Text>
+
+            <Text style={[eyebrow, styles.codeLabel]}>6-DIGIT CODE</Text>
+            <TextInput
+              ref={codeRef}
+              style={styles.codeInput}
+              value={code}
+              onChangeText={onCodeChange}
+              keyboardType="number-pad"
+              textContentType="oneTimeCode"
+              autoComplete="one-time-code"
+              maxLength={6}
+              placeholder="••••••"
+              placeholderTextColor={colors.ghostText}
+              accessibilityLabel="6-digit code"
+              editable={loading !== 'verify'}
+            />
+
+            {!!error && <Text style={styles.error} accessibilityLiveRegion="polite">{error}</Text>}
+
+            <TouchableOpacity
+              style={[styles.primary, (loading === 'verify' || code.length < 6) && styles.dim]}
+              onPress={() => verify()}
+              disabled={loading !== null || code.length < 6}
+              accessibilityRole="button"
+            >
+              {loading === 'verify'
+                ? <ActivityIndicator color={colors.onPaper} />
+                : <Text style={styles.primaryText}>Sign in</Text>}
+            </TouchableOpacity>
+
+            <View style={styles.row}>
+              <TouchableOpacity onPress={() => { setStep('email'); setError(null); }} accessibilityRole="button">
+                <Text style={styles.link}>Use a different email</Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={sendLink} disabled={resendIn > 0 || loading !== null} accessibilityRole="button">
+                <Text style={[styles.link, resendIn > 0 && styles.linkDisabled]}>
+                  {resendIn > 0 ? `Resend in ${resendIn}s` : 'Resend email'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        )}
       </ScrollView>
     </KeyboardAvoidingView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.bg,
+  container: { flex: 1, backgroundColor: colors.bg },
+  flex: { flex: 1 },
+  scrollContent: { flexGrow: 1, paddingBottom: 40 },
+  body: { paddingHorizontal: 24, marginTop: 20 },
+  title: { fontFamily: fonts.serif, fontSize: 38, lineHeight: 42, color: colors.text, marginBottom: 10 },
+  titleAccent: { fontFamily: fonts.serif, fontStyle: 'italic', color: colors.accent },
+  subtitle: { fontSize: 15, lineHeight: 22, color: colors.muted, fontFamily: fonts.sans, marginBottom: 28 },
+  emailStrong: { color: colors.text, fontWeight: '600' },
+  appleWrap: { height: 56 },
+  appleButton: { width: '100%', height: 56 },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 22 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: colors.line },
+  dividerText: { marginHorizontal: 14, fontSize: 13, color: colors.faint, fontFamily: fonts.sans },
+  error: { color: colors.danger, fontSize: 14, lineHeight: 20, fontFamily: fonts.sans, marginTop: -6, marginBottom: 14 },
+  primary: {
+    height: 56, borderRadius: 28, backgroundColor: colors.paper,
+    alignItems: 'center', justifyContent: 'center', marginTop: 4,
   },
-  scrollView: {
-    flex: 1,
+  primaryText: { color: colors.onPaper, fontSize: 16, fontWeight: '600', fontFamily: fonts.sans },
+  dim: { opacity: 0.5 },
+  note: { marginTop: 18, textAlign: 'center', fontSize: 13, color: colors.faint, fontFamily: fonts.sans },
+  codeLabel: { marginBottom: 8 },
+  codeInput: {
+    height: 64, borderRadius: radius.md, borderWidth: 1, borderColor: colors.line,
+    backgroundColor: colors.surface, color: colors.text, fontSize: 28, letterSpacing: 12,
+    textAlign: 'center', fontFamily: fonts.sans, marginBottom: 18,
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
   },
-  scrollContent: {
-    flexGrow: 1,
-    paddingBottom: 40,
-  },
-  titleContainer: {
-    paddingHorizontal: 24,
-    marginTop: 20,
-    marginBottom: 28,
-  },
-  title: {
-    fontFamily: fonts.serif,
-    fontSize: 38,
-    lineHeight: 42,
-    color: colors.text,
-    marginBottom: 10,
-  },
-  titleAccent: {
-    fontFamily: fonts.serif,
-    fontStyle: 'italic',
-    color: colors.accent,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: colors.muted,
-    lineHeight: 22,
-    fontFamily: fonts.sans,
-  },
-  form: {
-    paddingHorizontal: 24,
-  },
-  forgotPassword: {
-    alignSelf: 'flex-end',
-    marginTop: -6,
-    marginBottom: 24,
-    paddingVertical: 6,
-  },
-  forgotPasswordText: {
-    fontSize: 14,
-    color: colors.muted,
-    fontFamily: fonts.sans,
-  },
-  submitButton: {
-    height: 56,
-    backgroundColor: colors.paper,
-    borderRadius: 28,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 8,
-    marginBottom: 24,
-  },
-  submitButtonText: {
-    color: colors.onPaper,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: fonts.sans,
-  },
-  toggleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  toggleText: {
-    fontSize: 14,
-    color: colors.muted,
-    fontFamily: fonts.sans,
-  },
-  toggleLink: {
-    fontSize: 14,
-    color: colors.text,
-    fontWeight: '600',
-    textDecorationLine: 'underline',
-    fontFamily: fonts.sans,
-  },
-  submitButtonDisabled: {
-    opacity: 0.6,
-  },
+  row: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 },
+  link: { color: colors.text, fontSize: 14, fontWeight: '500', textDecorationLine: 'underline', fontFamily: fonts.sans },
+  linkDisabled: { color: colors.faint, textDecorationLine: 'none' },
 });
 
 export default AuthScreen;

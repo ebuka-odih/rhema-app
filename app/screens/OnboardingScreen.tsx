@@ -15,18 +15,14 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requestRecordingPermissionsAsync } from 'expo-audio';
 import { IconArrowLeft, IconArrowRight, IconMic, IconList, IconBible } from '../components/Icons';
 import { colors, fonts, radius, eyebrow } from '../theme/tokens';
+import { PREFERENCES_KEY, RhemaPreferences } from '../services/preferences';
 
 interface OnboardingScreenProps {
     onComplete: () => void;
     onSkip: () => void;
 }
 
-export const PREFERENCES_KEY = 'rhema.preferences';
-export interface RhemaPreferences {
-    church?: string;
-    speaker?: string;
-    translation?: string;
-}
+
 
 const TRANSLATIONS = ['KJV', 'NKJV', 'ESV', 'NIV', 'AMP'];
 const WAVE = [14, 22, 38, 30, 56, 72, 48, 90, 64, 40, 82, 104, 76, 52, 96, 70, 44, 60, 88, 58, 34, 66, 92, 50, 28, 46, 62, 36, 24, 40, 20, 30, 16, 12];

@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useAppFlow } from './hooks/useAppFlow';
+import { useMagicLink } from './hooks/useMagicLink';
 
 // Screens
 import WelcomeScreen from './screens/WelcomeScreen';
@@ -22,10 +23,20 @@ const AppContent: React.FC = () => {
     handleAuthenticated,
     isPending,
   } = useAppFlow();
+  // Opening the emailed sign-in link signs the user in.
+  const magic = useMagicLink(appState === 'MAIN', handleAuthenticated);
+  React.useEffect(() => {
+      if (magic.error) setAppState('AUTH_LOGIN');
+  }, [magic.error]);
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.appContainer}>
-        {isPending || !hasCheckedOnboarding ? (
+        {magic.verifying ? (
+          <View style={styles.centered}>
+            <ActivityIndicator size="large" color={colors.accent} />
+            <Text style={styles.verifyingText}>Signing you in…</Text>
+          </View>
+        ) : isPending || !hasCheckedOnboarding ? (
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
             <ActivityIndicator size="large" color={colors.accent} />
           </View>
@@ -52,8 +63,10 @@ const AppContent: React.FC = () => {
 
             {(appState === 'AUTH_LOGIN' || appState === 'AUTH_SIGNUP') && (
               <AuthScreen
+                key={magic.error ?? 'auth'}
                 initialMode={appState === 'AUTH_LOGIN' ? 'login' : 'signup'}
                 onAuthenticated={handleAuthenticated}
+                initialError={magic.error}
                 onBack={() => setAppState('WELCOME')}
               />
             )}
@@ -79,6 +92,8 @@ const App: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+    centered: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
+    verifyingText: { color: colors.muted, fontSize: 15 },
   container: {
     flex: 1,
     backgroundColor: colors.bg,

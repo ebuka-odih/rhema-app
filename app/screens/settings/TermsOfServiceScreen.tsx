@@ -9,7 +9,7 @@ const TermsOfServiceScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <SettingsHeader title="Terms of Service" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <Text style={styles.lastUpdated}>Last Updated: January 2026</Text>
+                <Text style={styles.lastUpdated}>Last Updated: December 2026</Text>
 
                 <Text style={styles.sectionTitle}>1. Acceptance of Terms</Text>
                 <Text style={styles.text}>
@@ -19,7 +19,7 @@ const TermsOfServiceScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
                 <Text style={styles.sectionTitle}>2. Use of Service</Text>
                 <Text style={styles.text}>
-                    Rhema Daily provides spiritual content, sermon recording tools, and prayer community features.
+                    Rhema Daily provides sermon recording and transcription tools and a Bible reader.
                     You agree to use these services only for lawful purposes and in a way that does not infringe
                     the rights of others.
                 </Text>

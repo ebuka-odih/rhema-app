@@ -15,12 +15,15 @@ use App\Http\Controllers\Api\FastingController;
 use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\BibleBookmarkController;
 use App\Http\Controllers\Api\IapController;
+use App\Http\Controllers\Api\MagicLinkController;
 
 // Public Auth Routes
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/auth/google', [AuthController::class, 'googleLogin']);
 Route::post('/auth/apple', [AuthController::class, 'appleLogin']);
+Route::post('/auth/magic-link', [MagicLinkController::class, 'send'])->middleware('throttle:5,1');
+Route::post('/auth/magic-link/verify', [MagicLinkController::class, 'verify'])->middleware('throttle:10,1');
 Route::post('/password/email', [AuthController::class, 'sendResetLinkEmail'])->middleware('throttle:5,1');
 Route::post('/password/reset', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1');
 
@@ -29,6 +32,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
     Route::delete('/user', [AuthController::class, 'destroy']);
     Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout-all', [AuthController::class, 'logoutAll']);
     Route::patch('/user', [AuthController::class, 'updateProfile']);
     Route::patch('/user/password', [AuthController::class, 'updatePassword']);
     Route::post('/iap/ios/receipt', [IapController::class, 'iosReceipt']);

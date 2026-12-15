@@ -28,108 +28,6 @@ export const authService = {
         await SecureStore.deleteItemAsync(USER_DATA_KEY);
     },
 
-    async login(credentials: any) {
-        try {
-            const response = await fetch(`${API_BASE_URL}login`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(credentials),
-            });
-            const text = await response.text();
-
-            if (!response.ok) {
-                let message = 'Login failed';
-                try {
-                    const data = JSON.parse(text);
-                    message = data.message || message;
-                } catch (e) {
-                    console.error('Failed to parse error JSON:', text.substring(0, 100));
-                }
-                throw new Error(message);
-            }
-
-            const data = JSON.parse(text);
-            await this.setToken(data.access_token);
-            await this.setUser(data.user);
-            notifyListeners({ user: data.user });
-            return { data, error: null };
-        } catch (error: any) {
-            return { data: null, error };
-        }
-    },
-
-    async register(userData: any) {
-        try {
-            const response = await fetch(`${API_BASE_URL}register`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    ...userData,
-                    password_confirmation: userData.password // Laravel expects confirmation
-                }),
-            });
-            const text = await response.text();
-
-            if (!response.ok) {
-                let message = 'Registration failed';
-                try {
-                    const data = JSON.parse(text);
-                    message = data.message || message;
-                } catch (e) {
-                    console.error('Failed to parse error JSON:', text.substring(0, 100));
-                }
-                throw new Error(message);
-            }
-
-            const data = JSON.parse(text);
-            await this.setToken(data.access_token);
-            await this.setUser(data.user);
-            notifyListeners({ user: data.user });
-            return { data, error: null };
-        } catch (error: any) {
-            return { data: null, error };
-        }
-    },
-
-    async googleLogin(token: string) {
-        try {
-            const response = await fetch(`${API_BASE_URL}auth/google`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({ token }),
-            });
-            const text = await response.text();
-
-            if (!response.ok) {
-                let message = 'Google login failed';
-                try {
-                    const data = JSON.parse(text);
-                    message = data.message || message;
-                } catch (e) {
-                    console.error('Failed to parse error JSON:', text.substring(0, 100));
-                }
-                throw new Error(message);
-            }
-
-            const data = JSON.parse(text);
-            await this.setToken(data.access_token);
-            await this.setUser(data.user);
-            notifyListeners({ user: data.user });
-            return { data, error: null };
-        } catch (error: any) {
-            return { data: null, error };
-        }
-    },
-
     async appleLogin(payload: { identityToken: string; fullName?: string; email?: string }) {
         try {
             const response = await fetch(`${API_BASE_URL}auth/apple`, {
@@ -165,6 +63,64 @@ export const authService = {
         } catch (error: any) {
             return { data: null, error };
         }
+    },
+
+    /** Emails a one-time sign-in link and 6-digit code. Returns retryAfter (seconds) when asked too soon. */
+    async requestMagicLink(email: string): Promise<{ error: Error | null; retryAfter?: number }> {
+        try {
+            const response = await fetch(`${API_BASE_URL}auth/magic-link`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({ email: email.trim() }),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                return {
+                    error: new Error(data.message || 'Could not send the sign-in link'),
+                    retryAfter: typeof data.retry_after === 'number' ? data.retry_after : undefined,
+                };
+            }
+            return { error: null };
+        } catch (error: any) {
+            return { error: new Error('No connection. Check your internet and try again.') };
+        }
+    },
+
+    /** Signs in with the emailed code ({email, code}) or the link's token ({token}). */
+    async verifyMagicLink(payload: { email: string; code: string } | { token: string }) {
+        try {
+            const response = await fetch(`${API_BASE_URL}auth/magic-link/verify`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message || 'That link or code is invalid or has expired.');
+            }
+            await this.setToken(data.access_token);
+            await this.setUser(data.user);
+            notifyListeners({ user: data.user });
+            return { data, error: null };
+        } catch (error: any) {
+            // fetch() throws TypeError when offline; don't show "Failed to fetch".
+            if (error instanceof TypeError) {
+                return { data: null, error: new Error('No connection. Check your internet and try again.') };
+            }
+            return { data: null, error };
+        }
+    },
+
+    /** Revokes every session for this account on the server, then signs out here. */
+    async logoutAll() {
+        const token = await this.getToken();
+        const response = await fetch(`${API_BASE_URL}logout-all`, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Authorization': `Bearer ${token}` },
+        });
+        if (!response.ok) throw new Error('Could not sign out of other devices. Try again.');
+        await this.clearAuth();
+        notifyListeners(null);
     },
 
     async logout() {
@@ -289,77 +245,6 @@ export const authService = {
             return { data: null, error };
         }
     },
-
-    async updatePassword(data: any) {
-        const token = await this.getToken();
-        try {
-            const response = await fetch(`${API_BASE_URL}user/password`, {
-                method: 'PATCH',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`,
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(data),
-            });
-            const result = await response.json();
-            if (response.ok) {
-                return { data: result, error: null };
-            }
-            throw new Error(result.message || 'Password update failed');
-        } catch (error: any) {
-            return { data: null, error };
-        }
-    },
-
-    async forgotPassword(email: string) {
-        try {
-            const response = await fetch(`${API_BASE_URL}password/email`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({ email }),
-            });
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Failed to send reset link');
-            }
-
-            return { data, error: null };
-        } catch (error: any) {
-            return { data: null, error };
-        }
-    },
-
-    async resetPassword(creds: any) {
-        try {
-            const response = await fetch(`${API_BASE_URL}password/reset`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    email: creds.email,
-                    token: creds.code,
-                    password: creds.password,
-                    password_confirmation: creds.password_confirmation
-                }),
-            });
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || 'Failed to reset password');
-            }
-
-            return { data, error: null };
-        } catch (error: any) {
-            return { data: null, error };
-        }
-    }
 };
 
 // Simple pub/sub for session changes
@@ -406,15 +291,10 @@ export const useSession = () => {
 
 // Mimic better-auth structure for compatibility in screens
 export const signIn = {
-    email: (creds: any) => authService.login(creds),
-    google: (accessToken: string) => authService.googleLogin(accessToken),
     apple: (payload: { identityToken: string; fullName?: string; email?: string }) => authService.appleLogin(payload),
-    forgotPassword: (email: string) => authService.forgotPassword(email),
-    resetPassword: (creds: any) => authService.resetPassword(creds)
+    magicLink: (email: string) => authService.requestMagicLink(email),
+    verifyMagicLink: (payload: { email: string; code: string } | { token: string }) => authService.verifyMagicLink(payload),
 };
 
-export const signUp = {
-    email: (creds: any) => authService.register(creds)
-};
 
 export const signOut = () => authService.logout();
