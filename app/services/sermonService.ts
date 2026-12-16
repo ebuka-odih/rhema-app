@@ -34,6 +34,36 @@ export const fetchSermons = async (): Promise<Sermon[]> => {
     return Array.isArray(data) ? data.map(mapSermon) : [];
 };
 
+export interface SermonQA {
+    question: string;
+    answer: string;
+}
+
+/** POST /sermons/{id}/ask — answers from the sermon's transcript. Throws with a user-facing message. */
+export const askSermon = async (sermonId: string, question: string, history: SermonQA[]): Promise<string> => {
+    const token = await authService.getToken();
+    let response: Response;
+    try {
+        response = await fetch(`${API_BASE_URL}sermons/${sermonId}/ask`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ question, history: history.slice(-6) }),
+        });
+    } catch {
+        throw new Error('No connection. Check your internet and try again.');
+    }
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 429) throw new Error('Too many questions at once. Wait a minute and try again.');
+    if (!response.ok || typeof data.answer !== 'string') {
+        throw new Error(data.message || 'Could not get an answer right now. Please try again.');
+    }
+    return data.answer;
+};
+
 // ---------- Presentation helpers (no network) ----------
 
 const REFERENCE_REGEX = /\b(?:[123]\s)?[A-Z][a-z]+\.?\s\d+(?::\d+(?:-\d+)?)?\b/g;

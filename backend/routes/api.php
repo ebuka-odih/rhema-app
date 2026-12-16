@@ -16,6 +16,7 @@ use App\Http\Controllers\Api\GroupController;
 use App\Http\Controllers\Api\BibleBookmarkController;
 use App\Http\Controllers\Api\IapController;
 use App\Http\Controllers\Api\MagicLinkController;
+use App\Http\Controllers\Api\SermonAskController;
 
 // Public Auth Routes
 Route::post('/register', [AuthController::class, 'register']);
@@ -43,6 +44,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/sermons', [SermonController::class, 'index']);
     Route::post('/sermons', [SermonController::class, 'store']);
     Route::post('/sermons/{sermon}/reprocess', [SermonController::class, 'reprocess']);
+    Route::post('/sermons/{sermon}/ask', [SermonAskController::class, 'ask'])->middleware('throttle:20,1');
     Route::patch('/sermons/{sermon}', [SermonController::class, 'update']);
     Route::delete('/sermons/{sermon}', [SermonController::class, 'destroy']);
 

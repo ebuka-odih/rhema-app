@@ -3,10 +3,11 @@ import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert, Share } fr
 import { Sermon, SermonTab } from '../../types/sermon';
 import { IconArrowLeft, IconTrash, IconShare, IconBible, IconChevronRight } from '../Icons';
 import { TabNavigator } from './TabNavigator';
+import { SermonAsk } from './SermonAsk';
 import { BibleReferenceHandler } from '../bible/BibleReferenceHandler';
 import { BibleVerseModal } from '../bible/BibleVerseModal';
 import {
-    extractKeyPoints, extractOverview, extractReferences, parseReference, sermonDateParts,
+    extractKeyPoints, extractOverview, extractReferences, parseReference, sermonDateParts, SermonQA,
 } from '../../services/sermonService';
 import { colors, fonts, radius, eyebrow } from '../../theme/tokens';
 
@@ -31,6 +32,9 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
 }) => {
     const [selectedVerse, setSelectedVerse] = React.useState<string | null>(null);
     const [isProcessingInternal, setIsProcessingInternal] = React.useState(false);
+    // Ask thread for this sermon; kept here so it survives tab switches.
+    const [askThread, setAskThread] = React.useState<SermonQA[]>([]);
+    React.useEffect(() => setAskThread([]), [sermon.id]);
 
     const overview = extractOverview(sermon.summary);
     const points = extractKeyPoints(sermon.summary, 5);
@@ -86,7 +90,7 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
                 </View>
             </View>
 
-            <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+            <ScrollView style={styles.flex} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
                 <Text style={styles.meta}>{date} · {sermon.duration}</Text>
                 <Text style={styles.title} accessibilityRole="header">{sermon.title}</Text>
 
@@ -167,6 +171,16 @@ export const SermonDetail: React.FC<SermonDetailProps> = ({
                             ))}
                         </View>
                     )
+                )}
+
+                {activeTab === 'ASK' && (
+                    <SermonAsk
+                        sermonId={sermon.id}
+                        hasTranscript={!!sermon.transcription?.trim() && sermon.status === 'completed'}
+                        thread={askThread}
+                        onThreadChange={setAskThread}
+                        onReferencePress={setSelectedVerse}
+                    />
                 )}
             </ScrollView>
 

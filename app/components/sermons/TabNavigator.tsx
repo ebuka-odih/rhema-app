@@ -14,9 +14,10 @@ const LABELS: Record<SermonTab, string> = {
     SUMMARY: 'Summary',
     TRANSCRIPTION: 'Transcript',
     SCRIPTURES: 'Scriptures',
+    ASK: 'Ask',
 };
 
-export const TabNavigator: React.FC<TabNavigatorProps> = ({ activeTab, onTabChange, tabs = ['SUMMARY', 'TRANSCRIPTION', 'SCRIPTURES'] }) => (
+export const TabNavigator: React.FC<TabNavigatorProps> = ({ activeTab, onTabChange, tabs = ['SUMMARY', 'TRANSCRIPTION', 'SCRIPTURES', 'ASK'] }) => (
     <View style={styles.tabContainer} accessibilityRole="tablist">
         {tabs.map((t) => {
             const on = t === activeTab;
