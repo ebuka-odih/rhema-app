@@ -4,7 +4,7 @@ import { useSession, signOut } from '../services/auth';
 import {
   IconUser, IconSettings, IconBell, IconLock,
   IconShield, IconStar, IconLogout,
-  IconChevronRight, IconArrowLeft, IconShare
+  IconChevronRight, IconArrowLeft, IconShare, IconBible
 } from '../components/Icons';
 import QRCodeScreen from './QRCodeScreen';
 
@@ -16,6 +16,7 @@ import PrivacyScreen from './settings/PrivacyScreen';
 import AboutScreen from './settings/AboutScreen';
 import TermsOfServiceScreen from './settings/TermsOfServiceScreen';
 import PrivacyPolicyScreen from './settings/PrivacyPolicyScreen';
+import SavedVersesScreen from './SavedVersesScreen';
 import { useSubscription } from '../context/SubscriptionContext';
 import { colors, eyebrow, fonts } from '../theme/tokens';
 
@@ -45,14 +46,16 @@ const SettingsItem: React.FC<{
   </TouchableOpacity>
 );
 
-type SettingsView = 'MAIN' | 'PERSONAL_INFO' | 'SECURITY' | 'SUBSCRIPTION' | 'NOTIFICATIONS' | 'PRIVACY' | 'ABOUT' | 'QR_CODE' | 'TERMS_OF_SERVICE' | 'PRIVACY_POLICY';
+type SettingsView = 'MAIN' | 'SAVED_VERSES' | 'PERSONAL_INFO' | 'SECURITY' | 'SUBSCRIPTION' | 'NOTIFICATIONS' | 'PRIVACY' | 'ABOUT' | 'QR_CODE' | 'TERMS_OF_SERVICE' | 'PRIVACY_POLICY';
 
 interface MoreScreenProps {
   entryView?: SettingsView | null;
   onEntryViewHandled?: () => void;
+  /** Opens the Bible tab at a verse. */
+  onOpenVerse?: (book: string, chapter: number, verse: number) => void;
 }
 
-const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHandled }) => {
+const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHandled, onOpenVerse }) => {
   const { data: session } = useSession();
   const { isPro } = useSubscription();
   const user = session?.user;
@@ -82,6 +85,14 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
     );
   };
 
+  if (currentView === 'SAVED_VERSES') {
+    return (
+      <SavedVersesScreen
+        onBack={() => setCurrentView('MAIN')}
+        onOpenVerse={(book, chapter, verse) => onOpenVerse?.(book, chapter, verse)}
+      />
+    );
+  }
   if (currentView === 'PERSONAL_INFO') return <PersonalInfoScreen onBack={() => setCurrentView('MAIN')} />;
   if (currentView === 'SECURITY') return <SecurityScreen onBack={() => setCurrentView('MAIN')} />;
   if (currentView === 'SUBSCRIPTION') return <SubscriptionScreen onBack={() => setCurrentView('MAIN')} />;
@@ -122,6 +133,18 @@ const MoreScreen: React.FC<MoreScreenProps> = ({ entryView = null, onEntryViewHa
                 </View>
               </View>
             </View>
+          </View>
+        </View>
+
+        {/* Library */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Library</Text>
+          <View style={styles.sectionCard}>
+            <SettingsItem
+              icon={<IconBible size={20} color={colors.text} />}
+              label="Saved verses"
+              onPress={() => navigateTo('SAVED_VERSES')}
+            />
           </View>
         </View>
 

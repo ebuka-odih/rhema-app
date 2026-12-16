@@ -102,6 +102,7 @@ export const MainTabs: React.FC<MainTabsProps> = ({ homeSignal }) => {
                     <MoreScreen
                         entryView={moreEntryView}
                         onEntryViewHandled={() => setMoreEntryView(null)}
+                        onOpenVerse={(book, chapter, verse) => goToBible(book, chapter, verse)}
                     />
                 );
             case Tab.HOME:
