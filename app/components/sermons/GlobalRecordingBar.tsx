@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Animated } from 'react-native';
 import { useRecording } from '../../context/RecordingContext';
-import { IconMic } from '../Icons';
+import { colors, fonts } from '../../theme/tokens';
 
 interface GlobalRecordingBarProps {
     onPress: () => void;
@@ -45,16 +45,16 @@ export const GlobalRecordingBar: React.FC<GlobalRecordingBarProps> = ({ onPress 
             activeOpacity={0.9}
             onPress={onPress}
             style={styles.container}
+            accessibilityRole="button"
+            accessibilityLabel="Recording in progress. Open live recording"
         >
             <View style={styles.leftSection}>
                 <Animated.View style={[styles.dot, { opacity: pulseAnim }]} />
-                <Text style={styles.label}>Sermon Recording Active</Text>
+                <Text style={styles.label}>Recording sermon</Text>
             </View>
             <View style={styles.rightSection}>
                 <Text style={styles.timer}>{formatTime(duration)}</Text>
-                <View style={styles.micIcon}>
-                    <IconMic size={14} color="#FFFFFF" />
-                </View>
+                <Text style={styles.open}>Open</Text>
             </View>
         </TouchableOpacity>
     );
@@ -62,37 +62,34 @@ export const GlobalRecordingBar: React.FC<GlobalRecordingBarProps> = ({ onPress 
 
 const styles = StyleSheet.create({
     container: {
-        backgroundColor: '#E8503A',
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.accentGlowInner,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingHorizontal: 16,
-        paddingVertical: 10,
+        minHeight: 48,
         marginHorizontal: 16,
         marginBottom: 8,
-        borderRadius: 12,
-        shadowColor: '#E8503A',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 5,
+        borderRadius: 24,
     },
     leftSection: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
+        gap: 10,
     },
     dot: {
-        width: 8,
-        height: 8,
-        borderRadius: 4,
-        backgroundColor: '#FFFFFF',
+        width: 10,
+        height: 10,
+        borderRadius: 5,
+        backgroundColor: colors.accent,
     },
     label: {
-        color: '#FFFFFF',
-        fontSize: 13,
-        fontWeight: 'bold',
-        letterSpacing: 0.3,
+        color: colors.text,
+        fontSize: 14,
+        fontWeight: '600',
+        fontFamily: fonts.sans,
     },
     rightSection: {
         flexDirection: 'row',
@@ -100,17 +97,15 @@ const styles = StyleSheet.create({
         gap: 12,
     },
     timer: {
-        color: '#FFFFFF',
-        fontSize: 14,
-        fontWeight: '900',
+        color: colors.text,
+        fontSize: 15,
+        fontFamily: fonts.serif,
         fontVariant: ['tabular-nums'],
     },
-    micIcon: {
-        width: 24,
-        height: 24,
-        borderRadius: 12,
-        backgroundColor: 'rgba(255, 255, 255, 0.2)',
-        justifyContent: 'center',
-        alignItems: 'center',
+    open: {
+        color: colors.accent,
+        fontSize: 13,
+        fontWeight: '600',
+        fontFamily: fonts.sans,
     },
 });

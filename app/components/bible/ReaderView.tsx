@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollView, View, Text, StyleSheet, Platform, ActivityIndicator, Pressable, useWindowDimensions } from 'react-native';
+import { fonts } from '../../theme/tokens';
 import * as Haptics from 'expo-haptics';
 import { BibleChapter } from '../../services/bibleService';
 import { BibleHighlight, BibleBookmark } from '../../types';
@@ -154,14 +155,14 @@ const styles = StyleSheet.create({
         padding: 40,
     },
     errorText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 20,
         fontWeight: 'bold',
         textAlign: 'center',
         marginBottom: 12,
     },
     errorSubtext: {
-        color: '#999999',
+        color: '#A39B91',
         fontSize: 16,
         textAlign: 'center',
     },
@@ -173,13 +174,12 @@ const styles = StyleSheet.create({
         paddingBottom: 150,
     },
     chapterTitle: {
-        fontSize: 32,
-        fontWeight: '800', // Heavier weight
-        color: '#FFFFFF',
-        marginBottom: 40,
-        textAlign: 'center',
-        fontFamily: Platform.OS === 'ios' ? 'System' : 'serif', // Cleaner system font
-        letterSpacing: -0.5,
+        fontSize: 40,
+        fontWeight: '400',
+        color: '#F4EFE8',
+        marginBottom: 32,
+        textAlign: 'left',
+        fontFamily: fonts.serif,
     },
     textContainer: {
         maxWidth: 700,
@@ -197,26 +197,26 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(255, 255, 255, 0.03)',
     },
     selectedVerse: {
-        backgroundColor: 'rgba(232, 80, 58, 0.15)',
+        backgroundColor: '#2B2416',
     },
     bibleParagraph: {
-        color: '#E0E0E0',
-        fontFamily: Platform.OS === 'ios' ? 'Georgia' : 'serif',
+        color: '#D9D2C8',
+        fontFamily: fonts.serif,
     },
     textWords: {
-        color: '#E0E0E0',
+        color: '#D9D2C8',
     },
     jesusWords: {
         color: '#FF6B6B', // Softer red
     },
     verseNumber: {
-        color: '#E8503A',
+        color: '#8A8279',
         fontWeight: 'bold',
         fontVariant: ['tabular-nums'], // Monospaced numbers
         opacity: 0.8,
         textAlignVertical: 'top',
     },
     brandVerseNumber: {
-        color: '#888888',
+        color: '#A39B91',
     },
 });

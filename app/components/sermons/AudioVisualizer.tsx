@@ -1,31 +1,28 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { colors } from '../../theme/tokens';
 
 interface AudioVisualizerProps {
     levels: number[];
 }
 
+/** Live waveform: newest levels in coral, older ones fade to the line colour. */
 export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ levels }) => {
+    const mid = (levels.length - 1) / 2;
     return (
-        <View style={styles.visualizerContainer}>
+        <View style={styles.container} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             {levels.map((level, i) => {
-                const normalizedLevel = Math.max(0, Math.min(1, (level + 60) / 60));
-                // Center-out bias: bars in the middle are taller
-                const distFromMid = Math.abs(i - 20) / 20;
-                const scale = 1 - (distFromMid * 0.4);
-                const height = 10 + (normalizedLevel * 160 * scale);
-
+                const normalized = Math.max(0, Math.min(1, (level + 60) / 60));
+                const scale = 1 - (Math.abs(i - mid) / mid) * 0.4;
+                const height = 4 + normalized * 110 * scale;
                 return (
                     <View
                         key={i}
-                        style={[
-                            styles.visualizerBar,
-                            {
-                                height: height,
-                                opacity: 0.2 + (normalizedLevel * 0.8),
-                                backgroundColor: i % 2 === 0 ? '#E8503A' : '#FFD35A'
-                            }
-                        ]}
+                        style={[styles.bar, {
+                            height,
+                            backgroundColor: i > levels.length * 0.7 ? colors.disabled : colors.accent,
+                            opacity: 0.35 + normalized * 0.65,
+                        }]}
                     />
                 );
             })}
@@ -34,20 +31,15 @@ export const AudioVisualizer: React.FC<AudioVisualizerProps> = ({ levels }) => {
 };
 
 const styles = StyleSheet.create({
-    visualizerContainer: {
+    container: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        height: 180,
-        gap: 2,
-        position: 'absolute',
-        top: 40,
-        left: 0,
-        right: 0,
-        paddingHorizontal: 10,
+        height: 120,
+        gap: 3,
     },
-    visualizerBar: {
-        width: 6,
-        borderRadius: 3,
+    bar: {
+        width: 4,
+        borderRadius: 2,
     },
 });

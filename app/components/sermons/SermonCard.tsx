@@ -1,113 +1,66 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Sermon } from '../../types/sermon';
-import { IconMic, IconCalendar, IconChevronRight } from '../Icons';
+import { IconChevronRight } from '../Icons';
+import { extractReferences, sermonDateParts } from '../../services/sermonService';
+import { colors, fonts } from '../../theme/tokens';
 
 interface SermonCardProps {
     sermon: Sermon;
     onPress: () => void;
 }
 
-export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPress }) => (
-    <TouchableOpacity
-        style={styles.sermonCard}
-        onPress={onPress}
-    >
-        <View style={styles.sermonCardContent}>
-            <View style={styles.sermonIcon}>
-                <IconMic size={20} color="#E8503A" />
-            </View>
-            <View style={styles.sermonInfo}>
-                <Text style={styles.sermonTitle}>{sermon.title}</Text>
-                <View style={styles.sermonMeta}>
-                    <IconCalendar size={12} color="#999999" />
-                    <Text style={styles.sermonDate}>{sermon.date}</Text>
-                    <Text style={styles.sermonDot}>•</Text>
-                    <Text style={styles.sermonDuration}>{sermon.duration}</Text>
+export const SermonCard: React.FC<SermonCardProps> = ({ sermon, onPress }) => {
+    const d = sermonDateParts(sermon);
+    const working = sermon.status === 'processing' || sermon.status === 'pending';
+    const failed = sermon.status === 'failed';
+    const refs = extractReferences(sermon);
+    const refLine = refs.length > 2 ? `${refs.slice(0, 2).join(' · ')} · +${refs.length - 2}` : refs.join(' · ');
 
-                    {sermon.status === 'processing' && (
-                        <View style={[styles.statusBadge, styles.statusProcessing]}>
-                            <Text style={styles.statusText}>Analyzing...</Text>
-                        </View>
-                    )}
-                    {sermon.status === 'failed' && (
-                        <View style={[styles.statusBadge, styles.statusFailed]}>
-                            <Text style={styles.statusText}>Failed</Text>
-                        </View>
-                    )}
-                </View>
+    return (
+        <TouchableOpacity style={styles.row} onPress={onPress} activeOpacity={0.75} accessibilityRole="button">
+            <View style={[styles.tile, working && styles.tileWorking]}>
+                {working ? (
+                    <View style={styles.spinner} />
+                ) : (
+                    <>
+                        <Text style={styles.mon}>{d.mon}</Text>
+                        <Text style={styles.day}>{d.day}</Text>
+                    </>
+                )}
             </View>
-            <IconChevronRight size={20} color="#666666" />
-        </View>
-    </TouchableOpacity>
-);
+            <View style={styles.info}>
+                <Text style={styles.title} numberOfLines={1}>{sermon.title}</Text>
+                <Text style={styles.meta} numberOfLines={1}>{sermon.duration}</Text>
+                {working && <Text style={styles.statusWorking}>Transcribing…</Text>}
+                {failed && <Text style={styles.statusFailed}>Transcription failed · tap to retry</Text>}
+                {!working && !failed && !!refLine && <Text style={styles.refs} numberOfLines={1}>{refLine}</Text>}
+            </View>
+            <IconChevronRight size={16} color={colors.faint} />
+        </TouchableOpacity>
+    );
+};
 
 const styles = StyleSheet.create({
-    sermonCard: {
-        backgroundColor: '#1A1A1A',
-        borderRadius: 16,
-        padding: 16,
-        borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
+    row: {
+        flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12,
+        borderBottomWidth: 1, borderBottomColor: colors.lineSoft,
     },
-    sermonCardContent: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
+    tile: {
+        width: 48, height: 48, borderRadius: 14, backgroundColor: colors.surface,
+        alignItems: 'center', justifyContent: 'center',
     },
-    sermonIcon: {
-        width: 44,
-        height: 44,
-        borderRadius: 12,
-        backgroundColor: 'rgba(232, 80, 58, 0.1)',
-        justifyContent: 'center',
-        alignItems: 'center',
+    tileWorking: { backgroundColor: colors.scriptureBg },
+    spinner: {
+        width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.scriptureTrack,
+        borderTopColor: colors.scripture, borderRightColor: colors.scripture,
     },
-    sermonInfo: {
-        flex: 1,
-        gap: 4,
-    },
-    sermonTitle: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        color: '#FFFFFF',
-    },
-    sermonMeta: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 6,
-    },
-    sermonDate: {
-        fontSize: 12,
-        color: '#999999',
-    },
-    sermonDot: {
-        fontSize: 12,
-        color: '#333333',
-    },
-    sermonDuration: {
-        fontSize: 12,
-        color: '#999999',
-    },
-    statusBadge: {
-        paddingHorizontal: 8,
-        paddingVertical: 2,
-        borderRadius: 6,
-        marginLeft: 4,
-    },
-    statusProcessing: {
-        backgroundColor: 'rgba(232, 80, 58, 0.15)',
-    },
-    statusFailed: {
-        backgroundColor: 'rgba(232, 80, 58, 0.1)',
-        borderWidth: 1,
-        borderColor: 'rgba(232, 80, 58, 0.2)',
-    },
-    statusText: {
-        fontSize: 10,
-        fontWeight: 'bold',
-        color: '#E8503A',
-        textTransform: 'uppercase',
-        letterSpacing: 0.5,
-    },
+    mon: { fontSize: 10, color: colors.faint, fontFamily: fonts.sans },
+    day: { fontSize: 16, fontWeight: '600', color: colors.text, fontFamily: fonts.sans },
+    info: { flex: 1, minWidth: 0 },
+    title: { fontSize: 15, fontWeight: '500', color: colors.text, fontFamily: fonts.sans },
+    meta: { marginTop: 3, fontSize: 12, color: colors.muted, fontFamily: fonts.sans },
+    refs: { marginTop: 3, fontSize: 12, color: colors.scripture, fontFamily: fonts.sans },
+    statusWorking: { marginTop: 3, fontSize: 12, color: colors.scripture, fontFamily: fonts.sans },
+    statusFailed: { marginTop: 3, fontSize: 12, color: colors.accent, fontFamily: fonts.sans },
 });

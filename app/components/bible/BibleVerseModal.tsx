@@ -83,7 +83,7 @@ export const BibleVerseModal: React.FC<BibleVerseModalProps> = ({
                     <View style={styles.header}>
                         <Text style={styles.referenceTitle}>{reference}</Text>
                         <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                            <IconClose size={24} color="#999999" />
+                            <IconClose size={24} color="#A39B91" />
                         </TouchableOpacity>
                     </View>
 
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     modalContainer: {
         width: '100%',
         maxHeight: '60%',
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 24,
         overflow: 'hidden',
         borderWidth: 1,
@@ -138,7 +138,7 @@ const styles = StyleSheet.create({
     referenceTitle: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     closeButton: {
         padding: 4,
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     verseText: {
         fontSize: 18,
         lineHeight: 28,
-        color: '#CCCCCC',
+        color: '#D9D2C8',
         fontStyle: 'italic',
     },
     errorText: {
@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
     },
     readFullText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontWeight: 'bold',
         fontSize: 16,
     },

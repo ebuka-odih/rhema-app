@@ -58,4 +58,9 @@ return [
         'shared_secret' => env('APPLE_SHARED_SECRET'),
     ],
 
+    'rhema' => [
+        // Custom URL scheme of the mobile app (app.json "scheme"); used by the sign-in link page.
+        'app_scheme' => env('RHEMA_APP_SCHEME', 'wordflow'),
+    ],
+
 ];

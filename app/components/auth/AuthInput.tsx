@@ -1,16 +1,19 @@
 import React from 'react';
-import { View, Text, TextInput, StyleSheet, TextInputProps } from 'react-native';
+import { View, Text, TextInput, StyleSheet, TextInputProps, Platform } from 'react-native';
+import { colors, eyebrow, fonts, radius } from '../../theme/tokens';
 
 interface AuthInputProps extends TextInputProps {
     label: string;
 }
 
-export const AuthInput: React.FC<AuthInputProps> = ({ label, ...props }) => (
+export const AuthInput: React.FC<AuthInputProps> = ({ label, editable, ...props }) => (
     <View style={styles.inputGroup}>
-        <Text style={styles.label}>{label}</Text>
+        <Text style={[eyebrow, styles.label]}>{label.toUpperCase()}</Text>
         <TextInput
-            style={styles.input}
-            placeholderTextColor="#666666"
+            style={[styles.input, editable === false && styles.inputLocked]}
+            placeholderTextColor={colors.faint}
+            accessibilityLabel={label}
+            editable={editable}
             {...props}
         />
     </View>
@@ -18,22 +21,24 @@ export const AuthInput: React.FC<AuthInputProps> = ({ label, ...props }) => (
 
 const styles = StyleSheet.create({
     inputGroup: {
-        marginBottom: 20,
+        marginBottom: 18,
     },
     label: {
-        fontSize: 14,
-        fontWeight: '600',
-        color: '#FFFFFF',
         marginBottom: 8,
     },
     input: {
-        backgroundColor: '#1A1A1A',
+        height: 52,
+        backgroundColor: colors.surface,
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
-        borderRadius: 12,
+        borderColor: colors.line,
+        borderRadius: radius.md,
         paddingHorizontal: 16,
-        paddingVertical: 14,
-        fontSize: 16,
-        color: '#FFFFFF',
+        fontSize: 15,
+        color: colors.text,
+        fontFamily: fonts.sans,
+        ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as any) : null),
+    },
+    inputLocked: {
+        color: colors.muted,
     },
 });

@@ -1,9 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert, ActivityIndicator } from 'react-native';
-import { IconArrowLeft, IconBell, IconClock, IconMessage, IconActivity } from '../../components/Icons';
+import { IconBell, IconMessage, IconActivity } from '../../components/Icons';
 import { useSession, authService } from '../../services/auth';
 import { notificationService } from '../../services/notificationService';
 import { cacheService } from '../../services/cacheService';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors, fonts } from '../../theme/tokens';
 
 interface NotificationToggleProps {
     icon: React.ReactNode;
@@ -23,9 +25,11 @@ const NotificationToggle: React.FC<NotificationToggleProps> = ({ icon, title, de
             </View>
         </View>
         <Switch
-            trackColor={{ false: '#333333', true: '#E8503A' }}
-            thumbColor={isEnabled ? '#FFFFFF' : '#999999'}
-            ios_backgroundColor="#333333"
+            trackColor={{ false: colors.line, true: colors.accent }}
+            thumbColor={isEnabled ? colors.text : colors.muted}
+            // react-native-web paints the 'on' knob teal unless told otherwise.
+            {...({ activeThumbColor: colors.text } as object)}
+            ios_backgroundColor={colors.line}
             onValueChange={onToggle}
             value={isEnabled}
         />
@@ -38,6 +42,7 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
 
     const [settings, setSettings] = React.useState({
         dailyAffirmations: user?.settings?.dailyAffirmations ?? true,
+        // Kept so saving doesn't wipe values set by older versions; no longer shown.
         prayerReminders: user?.settings?.prayerReminders ?? true,
         journalPrompts: user?.settings?.journalPrompts ?? false,
         appUpdates: user?.settings?.appUpdates ?? true,
@@ -88,46 +93,24 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
 
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Notifications</Text>
-                <View style={{ width: 40 }} />
-            </View>
+            <SettingsHeader title="Notifications" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 <Text style={styles.sectionHeader}>Daily Engagement</Text>
                 <View style={styles.card}>
                     <NotificationToggle
-                        icon={<IconBell size={20} color="#E8503A" />}
+                        icon={<IconBell size={20} color={colors.accent} />}
                         title="Daily Affirmations"
                         description="Receive your morning scripture and affirmation"
                         isEnabled={settings.dailyAffirmations}
                         onToggle={() => toggle('dailyAffirmations')}
-                    />
-                    <View style={styles.divider} />
-                    <NotificationToggle
-                        icon={<IconClock size={20} color="#E8503A" />}
-                        title="Prayer Reminders"
-                        description="Alerts for your scheduled prayer times"
-                        isEnabled={settings.prayerReminders}
-                        onToggle={() => toggle('prayerReminders')}
-                    />
-                    <View style={styles.divider} />
-                    <NotificationToggle
-                        icon={<IconActivity size={20} color="#E8503A" />}
-                        title="Journal Prompts"
-                        description="Get inspired to reflect on your day"
-                        isEnabled={settings.journalPrompts}
-                        onToggle={() => toggle('journalPrompts')}
                     />
                 </View>
 
                 <Text style={styles.sectionHeader}>System & Marketing</Text>
                 <View style={styles.card}>
                     <NotificationToggle
-                        icon={<IconMessage size={20} color="#E8503A" />}
+                        icon={<IconMessage size={20} color={colors.accent} />}
                         title="App Updates"
                         description="Important news about features and fixes"
                         isEnabled={settings.appUpdates}
@@ -135,7 +118,7 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
                     />
                     <View style={styles.divider} />
                     <NotificationToggle
-                        icon={<IconActivity size={20} color="#E8503A" />}
+                        icon={<IconActivity size={20} color={colors.accent} />}
                         title="Marketing & Tips"
                         description="Personalized growth tips and offers"
                         isEnabled={settings.marketing}
@@ -149,7 +132,7 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
                     disabled={loading}
                 >
                     {loading ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color={colors.onPaper} />
                     ) : (
                         <Text style={styles.saveButtonText}>Save Preferences</Text>
                     )}
@@ -164,28 +147,7 @@ const NotificationSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#111111',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#FFFFFF',
+        backgroundColor: colors.bg,
     },
     content: {
         padding: 20,
@@ -193,18 +155,18 @@ const styles = StyleSheet.create({
     sectionHeader: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#666666',
+        color: colors.faint,
         textTransform: 'uppercase',
         letterSpacing: 1,
         marginBottom: 12,
         marginLeft: 4,
     },
     card: {
-        backgroundColor: '#111111',
+        backgroundColor: colors.surface,
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
+        borderColor: colors.lineSoft,
         marginBottom: 24,
     },
     toggleItem: {
@@ -234,11 +196,11 @@ const styles = StyleSheet.create({
     toggleTitle: {
         fontSize: 16,
         fontWeight: '600',
-        color: '#FFFFFF',
+        color: colors.text,
     },
     toggleDescription: {
         fontSize: 12,
-        color: '#666666',
+        color: colors.faint,
     },
     divider: {
         height: 1,
@@ -246,17 +208,18 @@ const styles = StyleSheet.create({
         marginLeft: 68,
     },
     saveButton: {
-        backgroundColor: '#E8503A',
+        backgroundColor: colors.paper,
         height: 56,
-        borderRadius: 16,
+        borderRadius: 28,
         justifyContent: 'center',
         alignItems: 'center',
         marginTop: 12,
     },
     saveButtonText: {
-        color: '#FFFFFF',
+        color: colors.onPaper,
         fontSize: 16,
-        fontWeight: 'bold',
+        fontWeight: '600',
+        fontFamily: fonts.sans,
     },
 });
 

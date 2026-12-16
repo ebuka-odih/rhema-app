@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-end',
     },
     selectorModal: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderTopLeftRadius: 32,
         borderTopRightRadius: 32,
         height: '60%',
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     },
     selectorTabs: {
         flexDirection: 'row',
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
         borderRadius: 12,
         padding: 4,
     },
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
         borderRadius: 8,
     },
     selectorTabTextActive: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 12,
         fontWeight: 'bold',
     },
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
         padding: 4,
     },
     closeBtnText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 20,
     },
     selectionItem: {
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
     },
     selectionItemText: {
         fontSize: 16,
-        color: '#999999',
+        color: '#A39B91',
     },
     selectionItemTextActive: {
         color: '#E8503A',

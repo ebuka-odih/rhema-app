@@ -1,26 +1,21 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { IconArrowLeft } from '../../components/Icons';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors } from '../../theme/tokens';
 
 const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>Privacy Policy</Text>
-                <View style={{ width: 40 }} />
-            </View>
+            <SettingsHeader title="Privacy Policy" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-                <Text style={styles.lastUpdated}>Last Updated: January 2026</Text>
+                <Text style={styles.lastUpdated}>Last Updated: December 2026</Text>
 
                 <Text style={styles.sectionTitle}>1. Information We Collect</Text>
                 <Text style={styles.text}>
                     We collect information you provide directly to us when you create an account,
                     such as your name, email address, and profile preferences. We also collect content
-                    you create, such as sermon notes and prayer requests.
+                    you create, such as sermon recordings, transcripts and Bible highlights.
                 </Text>
 
                 <Text style={styles.sectionTitle}>2. How We Use Information</Text>
@@ -33,8 +28,6 @@ const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 <Text style={styles.text}>
                     We do not share your personal information with third parties except as described in
                     this policy, such as with your consent or to comply with legal obligations.
-                    In community features (like prayer groups), your profile information may be
-                    visible to other participants based on your privacy settings.
                 </Text>
 
                 <Text style={styles.sectionTitle}>4. Data Security</Text>
@@ -74,48 +67,27 @@ const PrivacyPolicyScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#111111',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#FFFFFF',
+        backgroundColor: colors.bg,
     },
     content: {
         padding: 24,
     },
     lastUpdated: {
         fontSize: 13,
-        color: '#666666',
+        color: colors.faint,
         marginBottom: 24,
     },
     sectionTitle: {
         fontSize: 18,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: colors.text,
         marginTop: 24,
         marginBottom: 12,
     },
     text: {
         fontSize: 15,
         lineHeight: 24,
-        color: '#999999',
+        color: colors.muted,
         marginBottom: 16,
     },
     footer: {
@@ -125,7 +97,7 @@ const styles = StyleSheet.create({
     },
     footerText: {
         fontSize: 12,
-        color: '#333333',
+        color: colors.line,
         fontWeight: '600',
         letterSpacing: 1,
     },

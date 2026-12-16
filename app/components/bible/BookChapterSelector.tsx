@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
         justifyContent: 'flex-end',
     },
     selectorModal: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderTopLeftRadius: 32,
         borderTopRightRadius: 32,
         height: '80%',
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     },
     selectorTabs: {
         flexDirection: 'row',
-        backgroundColor: '#0D0D0D',
+        backgroundColor: '#0B0A09',
         borderRadius: 12,
         padding: 4,
     },
@@ -165,18 +165,18 @@ const styles = StyleSheet.create({
         backgroundColor: '#E8503A',
     },
     selectorTabText: {
-        color: '#999999',
+        color: '#A39B91',
         fontSize: 12,
         fontWeight: 'bold',
     },
     selectorTabTextActive: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     closeBtn: {
         padding: 8,
     },
     closeBtnText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 20,
     },
     selectionItem: {
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(232, 80, 58, 0.05)',
     },
     sectionHeader: {
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         paddingVertical: 12,
         paddingHorizontal: 24,
         borderBottomWidth: 1,
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     },
     selectionItemText: {
         fontSize: 16,
-        color: '#999999',
+        color: '#A39B91',
     },
     selectionItemTextActive: {
         color: '#E8503A',
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
     },
     chapterCountLabel: {
         fontSize: 12,
-        color: '#666666',
+        color: '#8A8279',
     },
     chapterGrid: {
         flexDirection: 'row',
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#E8503A',
     },
     chapterGridText: {
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         fontSize: 16,
         fontWeight: '600',
     },

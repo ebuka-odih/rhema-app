@@ -97,6 +97,5 @@ export enum Tab {
   HOME = 'Home',
   BIBLE = 'Read',
   RECORD = 'Record',
-  JOURNEY = 'Journey',
   MORE = 'More'
 }

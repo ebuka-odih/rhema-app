@@ -4,11 +4,14 @@ import { setAudioModeAsync, requestRecordingPermissionsAsync } from 'expo-audio'
 import { authService } from '../services/auth';
 import { API_BASE_URL } from '../services/apiConfig';
 import { useRecording } from '../context/RecordingContext';
-import { IconPlus } from '../components/Icons';
+import { IconMic } from '../components/Icons';
+import { fetchSermons as fetchSermonList } from '../services/sermonService';
+import { BibleOrigin } from './BibleScreen';
+import { colors } from '../theme/tokens';
 import { useSubscription } from '../context/SubscriptionContext';
 
 // Types
-import { ViewState, Sermon } from '../types/sermon';
+import { ViewState, Sermon, SermonTab } from '../types/sermon';
 
 // Components
 import { SermonList } from '../components/sermons/SermonList';
@@ -17,11 +20,29 @@ import { SermonRecorder } from '../components/sermons/SermonRecorder';
 import { RecordingPaywall } from '../components/sermons/RecordingPaywall';
 
 interface RecordScreenProps {
-  onNavigateToBible?: (book: string, chapter: number, verse?: number) => void;
+  onNavigateToBible?: (book: string, chapter: number, verse?: number, origin?: BibleOrigin) => void;
   onNavigateToSubscription?: () => void;
+  /** True when the user tapped the centre Record button; cleared via onRecordRequestHandled. */
+  recordRequested?: boolean;
+  onRecordRequestHandled?: () => void;
+  /** Opens this sermon's detail view once the list has loaded; cleared via onOpenSermonHandled. */
+  openSermonId?: string;
+  onOpenSermonHandled?: () => void;
+  /** True when the Sermons tab was tapped while already open; cleared via onListRequestHandled. */
+  listRequested?: boolean;
+  onListRequestHandled?: () => void;
 }
 
-const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNavigateToSubscription }) => {
+const RecordScreen: React.FC<RecordScreenProps> = ({
+  onNavigateToBible,
+  onNavigateToSubscription,
+  recordRequested,
+  onRecordRequestHandled,
+  openSermonId,
+  onOpenSermonHandled,
+  listRequested,
+  onListRequestHandled,
+}) => {
   const {
     isPro,
     isRevenueCatSupported,
@@ -57,7 +78,7 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
   const [error, setError] = useState<string | null>(null);
   const [sermonTitle, setSermonTitle] = useState('');
   const [currentSermonId, setCurrentSermonId] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'SUMMARY' | 'TRANSCRIPTION'>('SUMMARY');
+  const [activeTab, setActiveTab] = useState<SermonTab>('SUMMARY');
 
   const [sermons, setSermons] = useState<Sermon[]>([]);
   const [isLoadingSermons, setIsLoadingSermons] = useState(false);
@@ -70,6 +91,41 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
     }
   }, [isRecording]);
 
+  // Pending requests are handled once the sermon list has loaded, so the
+  // free-plan daily limit check sees today's real count.
+  const [hasLoadedSermons, setHasLoadedSermons] = useState(false);
+
+  // Centre "Record" button: open the recorder (paywall/limit checks still apply).
+  useEffect(() => {
+    if (!recordRequested) return;
+    if (isRecording) {
+      setView('RECORD');
+      onRecordRequestHandled?.();
+      return;
+    }
+    if (!hasLoadedSermons) return;
+    onRecordRequestHandled?.();
+    handleCreateRecordingPress();
+  }, [recordRequested, hasLoadedSermons, isRecording]);
+
+  // Sermons tab tapped again: back to the list (same as the recorder's back button).
+  useEffect(() => {
+    if (!listRequested) return;
+    setView('LIST');
+    onListRequestHandled?.();
+  }, [listRequested]);
+
+  // Open a specific sermon (from Home or from the Bible's "back to sermon").
+  useEffect(() => {
+    if (!openSermonId || !hasLoadedSermons) return;
+    const found = sermons.find((s) => s.id === openSermonId);
+    if (found) {
+      setSelectedSermon(found);
+      setView('DETAIL');
+    }
+    onOpenSermonHandled?.();
+  }, [openSermonId, hasLoadedSermons, sermons]);
+
   // Fetch sermons from backend
   useEffect(() => {
     if (view === 'LIST') {
@@ -80,32 +136,12 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
   const fetchSermons = async () => {
     setIsLoadingSermons(true);
     try {
-      const token = await authService.getToken();
-      const response = await fetch(`${API_BASE_URL}sermons`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Accept': 'application/json',
-        },
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        const mappedSermons = data.map((s: any) => ({
-          id: s.id.toString(),
-          title: s.title,
-          date: new Date(s.created_at).toLocaleDateString(),
-          createdAt: s.created_at,
-          duration: s.duration_seconds ? formatTime(s.duration_seconds) : '0:00',
-          transcription: s.transcription,
-          summary: s.summary,
-          status: s.status
-        }));
-        setSermons(mappedSermons);
-      }
+      setSermons(await fetchSermonList());
     } catch (err) {
       console.error('Failed to fetch sermons:', err);
     } finally {
       setIsLoadingSermons(false);
+      setHasLoadedSermons(true);
     }
   };
 
@@ -447,10 +483,13 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
             isLoading={isLoadingSermons}
             onSelectSermon={(sermon) => { setSelectedSermon(sermon); setView('DETAIL'); }}
           />
-          <TouchableOpacity style={styles.fab} onPress={() => {
-            handleCreateRecordingPress();
-          }}>
-            <IconPlus size={32} color="#FFFFFF" />
+          <TouchableOpacity
+            style={styles.fab}
+            onPress={() => { handleCreateRecordingPress(); }}
+            accessibilityRole="button"
+            accessibilityLabel="Record a sermon"
+          >
+            <IconMic size={26} color={colors.onAccent} />
           </TouchableOpacity>
         </View>
       )}
@@ -462,7 +501,8 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
           onBack={() => setView('LIST')}
           onDelete={handleDelete}
           onTabChange={setActiveTab}
-          onNavigateToBible={onNavigateToBible}
+          onNavigateToBible={(book, chapter, verse) =>
+            onNavigateToBible?.(book, chapter, verse, { sermonId: selectedSermon.id, sermonTitle: selectedSermon.title })}
           onReprocess={handleReprocess}
         />
       )}
@@ -490,7 +530,7 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
           onTitleChange={setSermonTitle}
           onTabChange={setActiveTab}
           onBack={() => { setView('LIST'); }}
-          onNavigateToBible={onNavigateToBible}
+          onNavigateToBible={(book, chapter, verse) => onNavigateToBible?.(book, chapter, verse)}
         />
       )}
 
@@ -520,23 +560,20 @@ const RecordScreen: React.FC<RecordScreenProps> = ({ onNavigateToBible, onNaviga
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D0D0D',
+    backgroundColor: colors.bg,
   },
   fab: {
     position: 'absolute',
     bottom: 24,
-    right: 24,
-    backgroundColor: '#E8503A',
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+    right: 20,
+    backgroundColor: colors.accent,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#E8503A',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 8,
+    borderWidth: 6,
+    borderColor: colors.accentGlowInner,
   },
 });
 

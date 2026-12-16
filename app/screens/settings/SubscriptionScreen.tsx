@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, SafeAreaView, ScrollView, StyleSheet, Text, T
 import { IconArrowLeft, IconCheck, IconStar } from '../../components/Icons';
 import { useSubscription } from '../../context/SubscriptionContext';
 import { REVENUECAT_PACKAGE_IDS, type RevenueCatPackageId } from '../../services/revenuecat';
+import { colors, fonts } from '../../theme/tokens';
 
 const PLAN_ORDER: RevenueCatPackageId[] = [
     REVENUECAT_PACKAGE_IDS.monthly,
@@ -156,7 +157,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <SafeAreaView style={styles.safeArea}>
                 <View style={styles.screen}>
                     <TouchableOpacity style={styles.backButton} onPress={onBack}>
-                        <IconArrowLeft size={20} color="#FFFFFF" />
+                        <IconArrowLeft size={20} color={colors.text} />
                         <Text style={styles.backText}>Back</Text>
                     </TouchableOpacity>
                     <View style={styles.unsupportedWrap}>
@@ -172,13 +173,13 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         <SafeAreaView style={styles.safeArea}>
             <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
                 <TouchableOpacity style={styles.backButton} onPress={onBack}>
-                    <IconArrowLeft size={20} color="#FFFFFF" />
+                    <IconArrowLeft size={20} color={colors.text} />
                     <Text style={styles.backText}>Back</Text>
                 </TouchableOpacity>
 
                 <View style={styles.hero}>
                     <View style={styles.heroBadge}>
-                        <IconStar size={14} color="#F8C948" />
+                        <IconStar size={14} color={colors.scripture} />
                         <Text style={styles.heroBadgeText}>RHEMA DAILY PRO</Text>
                     </View>
                     <Text style={styles.heroTitle}>Upgrade Your Subscription</Text>
@@ -205,7 +206,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                     <Text style={styles.cardTitle}>Plans</Text>
                     {!isRevenueCatReady || isLoadingCustomerInfo ? (
                         <View style={styles.loadingRow}>
-                            <ActivityIndicator color="#F8C948" />
+                            <ActivityIndicator color={colors.scripture} />
                             <Text style={styles.loadingText}>Loading offerings...</Text>
                         </View>
                     ) : availablePackages.length === 0 ? (
@@ -234,7 +235,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                                             <Text style={styles.planPrice}>{pkg.product.priceString}</Text>
                                             {selected && (
                                                 <View style={styles.selectedPill}>
-                                                    <IconCheck size={12} color="#0D0D0D" />
+                                                    <IconCheck size={12} color={colors.bg} />
                                                 </View>
                                             )}
                                         </View>
@@ -250,7 +251,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         disabled={!selectedPackage || loadingAction !== null || !isRevenueCatReady}
                     >
                         {loadingAction === 'purchase' ? (
-                            <ActivityIndicator color="#0D0D0D" />
+                            <ActivityIndicator color={colors.bg} />
                         ) : (
                             <Text style={styles.primaryButtonText}>
                                 Continue with {selectedPackageId ? PLAN_LABELS[selectedPackageId] : 'Plan'}
@@ -267,7 +268,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         disabled={loadingAction !== null || !isRevenueCatReady}
                     >
                         {loadingAction === 'restore'
-                            ? <ActivityIndicator color="#FFFFFF" />
+                            ? <ActivityIndicator color={colors.text} />
                             : <Text style={styles.secondaryButtonText}>Restore Purchases</Text>
                         }
                     </TouchableOpacity>
@@ -278,7 +279,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         disabled={loadingAction !== null || !isRevenueCatReady}
                     >
                         {loadingAction === 'paywall'
-                            ? <ActivityIndicator color="#FFFFFF" />
+                            ? <ActivityIndicator color={colors.text} />
                             : <Text style={styles.secondaryButtonText}>Show RevenueCat Paywall</Text>
                         }
                     </TouchableOpacity>
@@ -290,7 +291,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             disabled={loadingAction !== null || !isRevenueCatReady}
                         >
                             {loadingAction === 'customer-center'
-                                ? <ActivityIndicator color="#FFFFFF" />
+                                ? <ActivityIndicator color={colors.text} />
                                 : <Text style={styles.secondaryButtonText}>Open Customer Center</Text>
                             }
                         </TouchableOpacity>
@@ -304,7 +305,7 @@ const SubscriptionScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
-        backgroundColor: '#0A0A0A',
+        backgroundColor: colors.bg,
     },
     screen: {
         flex: 1,
@@ -321,7 +322,7 @@ const styles = StyleSheet.create({
         marginBottom: 16,
     },
     backText: {
-        color: '#FFFFFF',
+        color: colors.text,
         fontSize: 15,
         fontWeight: '600',
     },
@@ -345,20 +346,20 @@ const styles = StyleSheet.create({
         marginBottom: 12,
     },
     heroBadgeText: {
-        color: '#F8C948',
+        color: colors.scripture,
         fontSize: 11,
         fontWeight: '800',
         letterSpacing: 0.8,
     },
     heroTitle: {
-        color: '#FFFFFF',
-        fontSize: 28,
-        lineHeight: 32,
-        fontWeight: '900',
+        color: colors.text,
+        fontSize: 34,
+        lineHeight: 38,
+        fontFamily: fonts.serif,
         marginBottom: 8,
     },
     heroSubtitle: {
-        color: '#C5C5C5',
+        color: colors.textSoft,
         fontSize: 15,
         lineHeight: 22,
     },
@@ -371,7 +372,7 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     statusTitle: {
-        color: '#FFFFFF',
+        color: colors.text,
         fontSize: 18,
         fontWeight: '700',
         marginBottom: 4,
@@ -394,7 +395,7 @@ const styles = StyleSheet.create({
         marginBottom: 14,
     },
     cardTitle: {
-        color: '#FFFFFF',
+        color: colors.text,
         fontSize: 18,
         fontWeight: '700',
         marginBottom: 12,
@@ -410,7 +411,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
     emptyText: {
-        color: '#C5C5C5',
+        color: colors.textSoft,
         fontSize: 14,
         lineHeight: 20,
         marginBottom: 12,
@@ -422,7 +423,7 @@ const styles = StyleSheet.create({
     planCard: {
         borderRadius: 14,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.1)',
+        borderColor: colors.line,
         backgroundColor: 'rgba(255,255,255,0.03)',
         padding: 14,
         flexDirection: 'row',
@@ -430,11 +431,11 @@ const styles = StyleSheet.create({
         justifyContent: 'space-between',
     },
     planCardSelected: {
-        borderColor: '#F8C948',
+        borderColor: colors.scripture,
         backgroundColor: 'rgba(248, 201, 72, 0.1)',
     },
     planTitle: {
-        color: '#FFFFFF',
+        color: colors.text,
         fontSize: 16,
         fontWeight: '700',
         marginBottom: 2,
@@ -448,7 +449,7 @@ const styles = StyleSheet.create({
         gap: 6,
     },
     planPrice: {
-        color: '#F8C948',
+        color: colors.scripture,
         fontSize: 15,
         fontWeight: '700',
     },
@@ -456,19 +457,19 @@ const styles = StyleSheet.create({
         width: 20,
         height: 20,
         borderRadius: 10,
-        backgroundColor: '#F8C948',
+        backgroundColor: colors.scripture,
         justifyContent: 'center',
         alignItems: 'center',
     },
     primaryButton: {
         height: 52,
         borderRadius: 14,
-        backgroundColor: '#F8C948',
+        backgroundColor: colors.scripture,
         justifyContent: 'center',
         alignItems: 'center',
     },
     primaryButtonText: {
-        color: '#0D0D0D',
+        color: colors.bg,
         fontSize: 16,
         fontWeight: '800',
     },
@@ -483,7 +484,7 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     secondaryButtonText: {
-        color: '#FFFFFF',
+        color: colors.text,
         fontSize: 14,
         fontWeight: '700',
     },
@@ -494,9 +495,10 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     unsupportedTitle: {
-        color: '#FFFFFF',
-        fontSize: 20,
-        fontWeight: '800',
+        color: colors.text,
+        fontSize: 26,
+        lineHeight: 30,
+        fontFamily: fonts.serif,
         textAlign: 'center',
         marginBottom: 10,
     },

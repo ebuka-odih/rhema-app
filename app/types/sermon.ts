@@ -10,3 +10,5 @@ export interface Sermon {
 }
 
 export type ViewState = 'LIST' | 'DETAIL' | 'RECORD';
+
+export type SermonTab = 'SUMMARY' | 'TRANSCRIPTION' | 'SCRIPTURES' | 'ASK';

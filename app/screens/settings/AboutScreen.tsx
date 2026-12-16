@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Image, Linking } from 'react-native';
-import { IconArrowLeft, IconChevronRight, IconStar, IconShield, IconLock } from '../../components/Icons';
+import { IconChevronRight, IconStar, IconShield, IconLock } from '../../components/Icons';
+import { SettingsHeader } from '../../components/settings/SettingsHeader';
+import { colors } from '../../theme/tokens';
 
 const AboutScreen: React.FC<{
     onBack: () => void;
@@ -9,13 +11,7 @@ const AboutScreen: React.FC<{
 }> = ({ onBack, onToS, onPrivacy }) => {
     return (
         <View style={styles.container}>
-            <View style={styles.header}>
-                <TouchableOpacity onPress={onBack} style={styles.backButton}>
-                    <IconArrowLeft size={24} color="#FFFFFF" />
-                </TouchableOpacity>
-                <Text style={styles.headerTitle}>About Rhema Daily</Text>
-                <View style={{ width: 40 }} />
-            </View>
+            <SettingsHeader title="About Rhema Daily" onBack={onBack} />
 
             <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
                 <View style={styles.logoSection}>
@@ -38,31 +34,31 @@ const AboutScreen: React.FC<{
                     <TouchableOpacity style={styles.cardItem} onPress={() => { }}>
                         <View style={styles.cardItemLeft}>
                             <View style={styles.iconContainer}>
-                                <IconStar size={20} color="#FFFFFF" />
+                                <IconStar size={20} color={colors.text} />
                             </View>
                             <Text style={styles.cardItemLabel}>Rate Us</Text>
                         </View>
-                        <IconChevronRight size={20} color="#666666" />
+                        <IconChevronRight size={20} color={colors.faint} />
                     </TouchableOpacity>
                     <View style={styles.divider} />
                     <TouchableOpacity style={styles.cardItem} onPress={onToS}>
                         <View style={styles.cardItemLeft}>
                             <View style={styles.iconContainer}>
-                                <IconShield size={20} color="#FFFFFF" />
+                                <IconShield size={20} color={colors.text} />
                             </View>
                             <Text style={styles.cardItemLabel}>Terms of Service</Text>
                         </View>
-                        <IconChevronRight size={20} color="#666666" />
+                        <IconChevronRight size={20} color={colors.faint} />
                     </TouchableOpacity>
                     <View style={styles.divider} />
                     <TouchableOpacity style={styles.cardItem} onPress={onPrivacy}>
                         <View style={styles.cardItemLeft}>
                             <View style={styles.iconContainer}>
-                                <IconLock size={20} color="#FFFFFF" />
+                                <IconLock size={20} color={colors.text} />
                             </View>
                             <Text style={styles.cardItemLabel}>Privacy Policy</Text>
                         </View>
-                        <IconChevronRight size={20} color="#666666" />
+                        <IconChevronRight size={20} color={colors.faint} />
                     </TouchableOpacity>
                 </View>
 
@@ -86,28 +82,7 @@ const AboutScreen: React.FC<{
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#000000',
-    },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 16,
-        paddingTop: 20,
-        paddingBottom: 16,
-    },
-    backButton: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        backgroundColor: '#111111',
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    headerTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        color: '#FFFFFF',
+        backgroundColor: colors.bg,
     },
     content: {
         padding: 24,
@@ -120,27 +95,27 @@ const styles = StyleSheet.create({
         width: 100,
         height: 100,
         borderRadius: 24,
-        backgroundColor: '#111111',
+        backgroundColor: colors.surface,
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.1)',
+        borderColor: colors.line,
         marginBottom: 16,
     },
     logoText: {
         fontSize: 40,
         fontWeight: 'bold',
-        color: '#E8503A',
+        color: colors.accent,
     },
     appName: {
         fontSize: 24,
         fontWeight: '800',
-        color: '#FFFFFF',
+        color: colors.text,
         marginBottom: 4,
     },
     versionText: {
         fontSize: 14,
-        color: '#666666',
+        color: colors.faint,
     },
     section: {
         marginBottom: 32,
@@ -148,15 +123,15 @@ const styles = StyleSheet.create({
     sectionText: {
         fontSize: 16,
         lineHeight: 24,
-        color: '#999999',
+        color: colors.muted,
         textAlign: 'center',
     },
     card: {
-        backgroundColor: '#111111',
+        backgroundColor: colors.surface,
         borderRadius: 20,
         overflow: 'hidden',
         borderWidth: 1,
-        borderColor: 'rgba(255, 255, 255, 0.05)',
+        borderColor: colors.lineSoft,
         marginBottom: 40,
     },
     cardItem: {
@@ -174,13 +149,13 @@ const styles = StyleSheet.create({
         width: 36,
         height: 36,
         borderRadius: 10,
-        backgroundColor: '#1A1A1A',
+        backgroundColor: colors.surface,
         justifyContent: 'center',
         alignItems: 'center',
     },
     cardItemLabel: {
         fontSize: 16,
-        color: '#FFFFFF',
+        color: colors.text,
         fontWeight: '500',
     },
     divider: {
@@ -195,12 +170,12 @@ const styles = StyleSheet.create({
     footerTitle: {
         fontSize: 16,
         fontWeight: '700',
-        color: '#FFFFFF',
+        color: colors.text,
         marginBottom: 8,
     },
     footerText: {
         fontSize: 14,
-        color: '#666666',
+        color: colors.faint,
         textAlign: 'center',
         fontStyle: 'italic',
         marginBottom: 24,
@@ -208,13 +183,13 @@ const styles = StyleSheet.create({
     },
     productOfText: {
         fontSize: 14,
-        color: '#999999',
+        color: colors.muted,
         fontWeight: '600',
         marginBottom: 8,
     },
     copyrightText: {
         fontSize: 12,
-        color: '#333333',
+        color: colors.line,
     },
 });
 

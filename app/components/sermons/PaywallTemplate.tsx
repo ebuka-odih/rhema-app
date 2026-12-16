@@ -1,6 +1,7 @@
 import React from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { IconCheck, IconChevronRight, IconClose, IconStar } from '../Icons';
+import { colors, fonts } from '../../theme/tokens';
 
 interface PaywallTemplateProps {
     onClose: () => void;
@@ -23,7 +24,7 @@ interface PaywallTemplateProps {
 const BenefitItem: React.FC<{ text: string }> = ({ text }) => (
     <View style={styles.benefitRow}>
         <View style={styles.checkBubble}>
-            <IconCheck size={14} color="#0D0D0D" />
+            <IconCheck size={13} color={colors.onAccent} />
         </View>
         <Text style={styles.benefitText}>{text}</Text>
     </View>
@@ -47,8 +48,6 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
     footerText,
 }) => (
     <View style={styles.container}>
-        <View style={styles.backgroundGlowTop} />
-        <View style={styles.backgroundGlowBottom} />
 
         <ScrollView
             showsVerticalScrollIndicator={false}
@@ -56,14 +55,14 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
             bounces={false}
         >
             <View style={styles.header}>
-                <TouchableOpacity onPress={onClose} style={styles.closeButton}>
-                    <IconClose size={20} color="#FFFFFF" />
+                <TouchableOpacity onPress={onClose} style={styles.closeButton} accessibilityLabel="Close" accessibilityRole="button">
+                    <IconClose size={20} color={colors.text} />
                 </TouchableOpacity>
             </View>
 
             <View style={styles.heroCard}>
                 <View style={styles.badge}>
-                    <IconStar size={14} color="#F8C948" />
+                    <IconStar size={14} color={colors.scripture} />
                     <Text style={styles.badgeText}>PRO UNLOCK</Text>
                 </View>
 
@@ -91,11 +90,11 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
                 disabled={primaryLoading}
             >
                 {primaryLoading ? (
-                    <ActivityIndicator color="#0D0D0D" />
+                    <ActivityIndicator color={colors.onAccent} />
                 ) : (
                     <>
                         <Text style={styles.primaryCtaText}>{primaryLabel}</Text>
-                        <IconChevronRight size={20} color="#0D0D0D" />
+                        <IconChevronRight size={18} color={colors.onAccent} />
                     </>
                 )}
             </TouchableOpacity>
@@ -107,7 +106,7 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
                     disabled={secondaryLoading}
                 >
                     {secondaryLoading ? (
-                        <ActivityIndicator color="#FFFFFF" />
+                        <ActivityIndicator color={colors.text} />
                     ) : (
                         <Text style={styles.secondaryCtaText}>{secondaryLabel}</Text>
                     )}
@@ -122,180 +121,156 @@ export const PaywallTemplate: React.FC<PaywallTemplateProps> = ({
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#0A0A0A',
+        backgroundColor: colors.bg,
         paddingHorizontal: 20,
     },
     scrollContent: {
         paddingBottom: 28,
     },
-    backgroundGlowTop: {
-        position: 'absolute',
-        top: -120,
-        left: -40,
-        width: 280,
-        height: 280,
-        borderRadius: 140,
-        backgroundColor: 'rgba(232, 80, 58, 0.22)',
-    },
-    backgroundGlowBottom: {
-        position: 'absolute',
-        right: -80,
-        bottom: -120,
-        width: 300,
-        height: 300,
-        borderRadius: 150,
-        backgroundColor: 'rgba(248, 201, 72, 0.14)',
-    },
     header: {
-        alignItems: 'flex-start',
-        marginTop: 8,
-        marginBottom: 10,
+        alignItems: 'flex-end',
+        paddingTop: 12,
     },
     closeButton: {
-        width: 36,
-        height: 36,
-        borderRadius: 18,
-        backgroundColor: 'rgba(255,255,255,0.12)',
-        justifyContent: 'center',
+        width: 44,
+        height: 44,
+        borderRadius: 22,
+        backgroundColor: colors.surface,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     heroCard: {
-        backgroundColor: 'rgba(17, 17, 17, 0.92)',
-        borderRadius: 20,
-        padding: 20,
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.08)',
-        marginBottom: 14,
+        marginTop: 16,
+        marginBottom: 24,
     },
     badge: {
         alignSelf: 'flex-start',
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        backgroundColor: 'rgba(248, 201, 72, 0.14)',
-        borderRadius: 999,
-        paddingHorizontal: 10,
-        paddingVertical: 6,
-        marginBottom: 12,
+        paddingHorizontal: 12,
+        height: 30,
+        borderRadius: 15,
+        backgroundColor: colors.scriptureBg,
+        marginBottom: 18,
     },
     badgeText: {
-        color: '#F8C948',
+        color: colors.scripture,
         fontSize: 11,
-        fontWeight: '800',
-        letterSpacing: 0.8,
+        fontWeight: '600',
+        letterSpacing: 1,
+        fontFamily: fonts.sans,
     },
     title: {
-        color: '#FFFFFF',
-        fontSize: 30,
-        lineHeight: 34,
-        fontWeight: '900',
-        letterSpacing: -0.7,
-        marginBottom: 10,
+        fontFamily: fonts.serif,
+        fontSize: 36,
+        lineHeight: 40,
+        color: colors.text,
+        marginBottom: 12,
     },
     subtitle: {
-        color: '#C5C5C5',
         fontSize: 15,
         lineHeight: 22,
+        color: colors.muted,
+        fontFamily: fonts.sans,
     },
     countdownText: {
-        color: '#F8C948',
+        marginTop: 12,
         fontSize: 13,
-        fontWeight: '700',
-        marginTop: 10,
+        color: colors.scripture,
+        fontWeight: '500',
+        fontFamily: fonts.sans,
     },
     benefitsCard: {
-        backgroundColor: 'rgba(17, 17, 17, 0.92)',
-        borderRadius: 20,
-        paddingHorizontal: 18,
-        paddingVertical: 16,
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.08)',
-        marginBottom: 14,
-        gap: 11,
+        backgroundColor: colors.surface,
+        borderRadius: 22,
+        padding: 18,
+        gap: 14,
+        marginBottom: 16,
     },
     benefitRow: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 10,
+        gap: 12,
     },
     checkBubble: {
-        width: 22,
-        height: 22,
-        borderRadius: 11,
-        backgroundColor: '#F8C948',
-        justifyContent: 'center',
+        width: 24,
+        height: 24,
+        borderRadius: 12,
+        backgroundColor: colors.accent,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     benefitText: {
-        color: '#F5F5F5',
-        fontSize: 15,
-        fontWeight: '500',
         flex: 1,
+        fontSize: 15,
+        lineHeight: 21,
+        color: colors.text,
+        fontFamily: fonts.sans,
     },
     offerCard: {
-        backgroundColor: 'rgba(17, 17, 17, 0.95)',
-        borderRadius: 16,
-        borderWidth: 1,
-        borderColor: '#F8C948',
-        paddingHorizontal: 16,
-        paddingVertical: 14,
-        marginBottom: 14,
+        backgroundColor: colors.paper,
+        borderRadius: 22,
+        padding: 18,
+        marginBottom: 20,
     },
     offerTitle: {
-        color: '#FFFFFF',
-        fontSize: 20,
-        fontWeight: '800',
-        marginBottom: 2,
+        fontFamily: fonts.serif,
+        fontSize: 24,
+        color: colors.onPaper,
     },
     offerPrice: {
-        color: '#F8C948',
-        fontSize: 16,
-        fontWeight: '700',
-        marginBottom: 4,
+        marginTop: 4,
+        fontSize: 15,
+        fontWeight: '600',
+        color: colors.onPaper,
+        fontFamily: fonts.sans,
     },
     offerSubtext: {
-        color: '#D1D1D1',
+        marginTop: 4,
         fontSize: 14,
-        lineHeight: 20,
+        color: colors.onPaperMuted,
+        fontFamily: fonts.sans,
     },
     primaryCta: {
-        height: 58,
-        borderRadius: 16,
-        backgroundColor: '#F8C948',
+        height: 56,
+        borderRadius: 28,
+        backgroundColor: colors.accent,
         flexDirection: 'row',
-        justifyContent: 'center',
         alignItems: 'center',
-        gap: 8,
-        marginBottom: 10,
+        justifyContent: 'center',
+        gap: 6,
     },
     primaryCtaText: {
-        color: '#0D0D0D',
-        fontSize: 18,
-        fontWeight: '800',
+        color: colors.onAccent,
+        fontSize: 16,
+        fontWeight: '600',
+        fontFamily: fonts.sans,
     },
     secondaryCta: {
         height: 52,
-        borderRadius: 14,
-        backgroundColor: 'rgba(255,255,255,0.08)',
+        marginTop: 10,
+        borderRadius: 26,
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.2)',
-        justifyContent: 'center',
+        borderColor: colors.line,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     secondaryCtaText: {
-        color: '#FFFFFF',
+        color: colors.text,
         fontSize: 15,
-        fontWeight: '700',
+        fontWeight: '500',
+        fontFamily: fonts.sans,
     },
     buttonDisabled: {
-        opacity: 0.65,
+        opacity: 0.6,
     },
     footerText: {
-        marginTop: 14,
-        color: '#8E8E8E',
+        marginTop: 16,
         textAlign: 'center',
         fontSize: 12,
         lineHeight: 18,
-        paddingHorizontal: 20,
+        color: colors.faint,
+        fontFamily: fonts.sans,
     },
 });

@@ -62,7 +62,7 @@ export const BibleShareModal: React.FC<BibleShareModalProps> = ({
                     <View style={styles.header}>
                         <Text style={styles.headerTitle}>Share Scripture</Text>
                         <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
-                            <IconClose size={24} color="#FFFFFF" />
+                            <IconClose size={24} color="#F4EFE8" />
                         </TouchableOpacity>
                     </View>
 
@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     },
     modalContent: {
         width: width * 0.9,
-        backgroundColor: '#1A1A1A',
+        backgroundColor: '#161412',
         borderRadius: 24,
         padding: 24,
         borderWidth: 1,
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
     headerTitle: {
         fontSize: 20,
         fontWeight: '800',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
     },
     closeBtn: {
         padding: 4,
@@ -166,7 +166,7 @@ const styles = StyleSheet.create({
         aspectRatio: 1,
         borderRadius: 20,
         overflow: 'hidden',
-        backgroundColor: '#222',
+        backgroundColor: '#1F1C19',
     },
     cardBackground: {
         position: 'absolute',
@@ -187,14 +187,14 @@ const styles = StyleSheet.create({
     },
     quoteMark: {
         fontSize: 48,
-        color: '#FFD35A',
+        color: '#E9C46A',
         fontWeight: 'bold',
         marginBottom: -20,
         opacity: 0.6,
     },
     scriptureText: {
         fontSize: 18,
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         textAlign: 'center',
         lineHeight: 26,
         fontWeight: '600',
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     },
     referenceText: {
         fontSize: 14,
-        color: '#FFD35A',
+        color: '#E9C46A',
         fontWeight: '700',
         marginTop: 20,
         opacity: 0.9,
@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     footerBrand: {
         fontSize: 10,
         fontWeight: '900',
-        color: '#FFFFFF',
+        color: '#F4EFE8',
         letterSpacing: 2,
         marginHorizontal: 12,
         opacity: 0.6,
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
     controlLabel: {
         fontSize: 12,
         fontWeight: '700',
-        color: '#666666',
+        color: '#8A8279',
         marginBottom: 12,
         textTransform: 'uppercase',
         letterSpacing: 1,
@@ -254,14 +254,14 @@ const styles = StyleSheet.create({
         borderColor: 'transparent',
     },
     activeBgThumb: {
-        borderColor: '#FFD35A',
+        borderColor: '#E9C46A',
     },
     thumbImage: {
         width: '100%',
         height: '100%',
     },
     shareBtn: {
-        backgroundColor: '#FFD35A',
+        backgroundColor: '#E9C46A',
         flexDirection: 'row',
         height: 56,
         borderRadius: 16,
